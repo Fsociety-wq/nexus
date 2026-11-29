@@ -16,6 +16,7 @@ DEFAULTS: dict[str, Any] = {
     'version': 1, 'theme': 'dark', 'accent': '#ef655b', 'panelPosition': 'top',
     'panelHeight': 60, 'animations': 'balanced', 'reducedMotion': False, 'doNotDisturb': False,
     'showPinnedApps': True, 'showDesktopClock': True, 'showPanelDate': True, 'clockFormat': '24h',
+    'desktopMotif': 'orbit', 'clockStyle': 'dots', 'iconStyle': 'symbolic', 'roundness': 26,
     'favorites': ['kitty', 'org.kde.dolphin', 'firefox'], 'recents': [], 'rememberRecents': True,
 }
 LOCK_TIMEOUT=3.0
@@ -33,10 +34,11 @@ def validate(data: Any) -> dict[str, Any]:
     unknown=set(data)-set(DEFAULTS)
     if unknown: raise ConfigError('Unknown setting: '+', '.join(sorted(unknown)))
     result=copy.deepcopy(DEFAULTS);result.update(data)
-    for key,choices in {'theme': ('dark','light'), 'panelPosition': ('top','bottom'), 'animations': ('off','balanced','enhanced'), 'clockFormat': ('24h','12h')}.items():
+    for key,choices in {'theme': ('dark','light'), 'panelPosition': ('top','bottom'), 'animations': ('off','balanced','enhanced'), 'clockFormat': ('24h','12h'), 'desktopMotif': ('orbit','grid','quiet'), 'clockStyle': ('dots','plain'), 'iconStyle': ('symbolic','original')}.items():
         if result[key] not in choices: raise ConfigError(f'Invalid {key}.')
     if not isinstance(result['accent'],str) or not re.fullmatch(r'#[0-9a-fA-F]{6}',result['accent']): raise ConfigError('Accent must be #RRGGBB.')
     if type(result['panelHeight']) is not int or not 48<=result['panelHeight']<=80: raise ConfigError('Panel height must be 48–80.')
+    if type(result['roundness']) is not int or not 12<=result['roundness']<=32: raise ConfigError('Roundness must be 12–32.')
     for key in ('reducedMotion','rememberRecents','showPinnedApps','showDesktopClock','showPanelDate','doNotDisturb'):
         if type(result[key]) is not bool: raise ConfigError(f'{key} must be boolean.')
     for key,limit in [('favorites',24),('recents',20)]:

@@ -10,7 +10,7 @@ sys.path.insert(0,str(ROOT))
 from nothing.session import build_environment,stop_group
 
 
-def main():
+def main(startup_log=None):
     parser=argparse.ArgumentParser(description=__doc__)
     group=parser.add_mutually_exclusive_group()
     group.add_argument('--nested',action='store_true',help='default: private nested development session')
@@ -49,9 +49,9 @@ def main():
         if subprocess.run([sys.executable,str(ROOT/'scripts/check-deps'),'--session'],env=env).returncode:return 1
     state=Path(env['NOTHING_SHELL_DEV_HOME'])/'logs' if nested else Path(os.environ.get('XDG_STATE_HOME',str(Path.home()/'.local/state')))/'nothing-shell'
     state.mkdir(parents=True,exist_ok=True,mode=0o700)
-    log_path=state/(datetime.now().strftime('%Y%m%d-%H%M%S-%f')+'.log')
+    log_path=startup_log or state/(datetime.now().strftime('%Y%m%d-%H%M%S-%f')+'.log')
     print('Nothing Shell log: '+str(log_path),flush=True)
-    with log_path.open('w') as log:
+    with log_path.open('a') as log:
         child=subprocess.Popen(command,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
         interrupted=False
         class StopRequested(Exception):pass
@@ -72,6 +72,8 @@ def main():
         for line in log_path.read_text(errors='replace').splitlines()[-6:]:print(line,file=sys.stderr)
     return code
 if __name__=='__main__':
-    try:sys.exit(main())
+    try:
+        from nothing.startup_log import run
+        sys.exit(run(main,ROOT))
     except (OSError,subprocess.TimeoutExpired) as exc:
         print('Nothing Shell launch failed: '+str(exc)+'\nRun scripts/doctor for diagnostics.',file=sys.stderr);sys.exit(2)

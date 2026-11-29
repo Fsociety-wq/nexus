@@ -60,3 +60,21 @@ class NothingShellTests(unittest.TestCase):
             with patch('nothing_shell_page.SYSTEM_ENTRY',root/'system-entry.desktop'),patch('nothing_shell_page.Path.home',return_value=root),patch('nothing_shell_page.shutil.which',side_effect=lambda name:'/usr/bin/'+name),patch('nothing_shell_page.QMessageBox.question',return_value=QMessageBox.StandardButton.No) as question,patch.object(page,'run') as run:
                 page.register_session();question.assert_called_once();run.assert_not_called()
             page.deleteLater()
+    def test_known_old_registration_can_be_repaired_only_after_confirmation(self):
+        from nothing_shell_page import NothingShellPage
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);command=str(root/'.local/bin/nothing-session')
+            staged=root/'.local/share/wayland-sessions/nothing-shell.desktop';staged.parent.mkdir(parents=True)
+            staged.write_text('[Desktop Entry]\nName=Nothing Shell\nExec='+command+'\n')
+            target=root/'system-entry.desktop';target.write_text(staged.read_text().replace('Exec='+command,'Exec="'+command+'"'))
+            manifest=root/'.local/share/nothing-shell/installation.json';manifest.parent.mkdir(parents=True)
+            manifest.write_text(json.dumps({'files':{'share/wayland-sessions/nothing-shell.desktop':hashlib.sha256(staged.read_bytes()).hexdigest()}}))
+            page=NothingShellPage(None)
+            with patch('nothing_shell_page.SYSTEM_ENTRY',target),patch('nothing_shell_page.Path.home',return_value=root),patch('nothing_shell_page.shutil.which',side_effect=lambda name:'/usr/bin/'+name),patch('nothing_shell_page.QMessageBox.question',return_value=QMessageBox.StandardButton.No) as question,patch.object(page,'run') as run:
+                page.register_session();question.assert_called_once();run.assert_not_called()
+                question.reset_mock();question.return_value=QMessageBox.StandardButton.Yes
+                page.register_session();run.assert_called_once()
+                self.assertEqual(run.call_args.args[0][-2:],[str(staged),str(target)])
+                run.reset_mock();question.reset_mock();target.write_text('[Desktop Entry]\nExec=/unrelated-session\n')
+                page.register_session();question.assert_not_called();run.assert_not_called()
+            page.deleteLater()

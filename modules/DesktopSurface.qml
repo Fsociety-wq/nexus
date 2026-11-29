@@ -13,6 +13,8 @@ Rectangle {
     // Static vector geometry: no continuous wallpaper animation or shader polling.
     Canvas {
         anchors.fill: parent
+        property string motif: Settings.values.desktopMotif
+        onMotifChanged: requestPaint()
         property color lineColor: Theme.border
         onLineColorChanged: requestPaint()
         onWidthChanged: requestPaint()
@@ -20,6 +22,16 @@ Rectangle {
         onPaint: {
             const c = getContext('2d');
             c.reset();
+            if (motif === 'quiet') return;
+            if (motif === 'grid') {
+                c.fillStyle = lineColor;
+                const step = Math.max(36, Math.min(width, height) / 18);
+                for (let y = step; y < height; y += step)
+                    for (let x = step; x < width; x += step) {
+                        c.beginPath(); c.arc(x, y, 1, 0, Math.PI * 2); c.fill();
+                    }
+                return;
+            }
             c.strokeStyle = lineColor;
             c.lineWidth = 1;
             const cx = width * .72, cy = height * .56, r = Math.min(width, height) * .3;
@@ -59,9 +71,18 @@ Rectangle {
             font.pixelSize: 13
         }
         DotClock {
+            visible: Settings.values.clockStyle !== 'plain'
             text: Qt.formatDateTime(clock.date, PanelLayout.timePattern(Settings.values.clockFormat))
             Layout.preferredWidth: Math.min(400, desktop.width * .38)
             Layout.preferredHeight: Math.min(108, desktop.width * .105)
+        }
+        Text {
+            visible: Settings.values.clockStyle === 'plain'
+            text: Qt.formatDateTime(clock.date, PanelLayout.timePattern(Settings.values.clockFormat))
+            color: Theme.text
+            font.family: Theme.mono
+            font.pixelSize: Math.min(92, desktop.width * .085)
+            font.weight: Font.Light
         }
         Caption {
             text: Qt.formatDateTime(clock.date, 'dddd, d MMMM')

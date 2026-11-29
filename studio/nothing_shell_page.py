@@ -19,10 +19,12 @@ class NothingShellPage(QWidget):
         self.check=QPushButton('Перевірити комп’ютер');self.check.clicked.connect(self.check_system);layout.addWidget(self.check)
         self.try_button=QPushButton('Спробувати у вікні');self.try_button.setProperty('role','primary');self.try_button.clicked.connect(self.try_shell);layout.addWidget(self.try_button)
         self.install=QPushButton('Установити окремий сеанс для мого користувача');self.install.clicked.connect(self.install_shell);layout.addWidget(self.install)
+        self.upgrade=QPushButton('Оновити встановлену оболонку · з резервною копією');self.upgrade.clicked.connect(self.upgrade_shell);layout.addWidget(self.upgrade)
+        self.last_log=QPushButton('Показати журнал останнього входу');self.last_log.clicked.connect(self.show_startup_log);layout.addWidget(self.last_log)
         self.remove=QPushButton('Прибрати локальне встановлення');self.remove.clicked.connect(self.uninstall_shell);layout.addWidget(self.remove)
         self.register=QPushButton('Додати Nothing Shell до меню входу · адміністратор');self.register.clicked.connect(self.register_session);layout.addWidget(self.register)
         self.output=QPlainTextEdit();self.output.setReadOnly(True);self.output.setMinimumHeight(180);self.output.document().setMaximumBlockCount(400);layout.addWidget(self.output)
-        hint=QLabel('Порядок: перевірка → тест у вікні → установлення → додавання до меню входу. Останній крок додає один файл сеансу через Polkit і потребує твого підтвердження. Типовий вхід не змінюється. Після виходу з KDE можна обрати Nothing Shell у SDDM. Версія preview: повні живі перевірки ще не завершені.')
+        hint=QLabel('Порядок: перевірка → тест у вікні → установлення → додавання до меню входу. Останній крок додає один файл сеансу через Polkit і потребує твого підтвердження. Типовий вхід не змінюється. Заверши сеанс KDE (не блокуй екран і не перемикай користувача), потім обери Nothing Shell у менеджері входу. Версія preview: повні живі перевірки ще не завершені.')
         hint.setWordWrap(True);hint.setObjectName('Subtitle');layout.addWidget(hint);layout.addStretch()
         QApplication.instance().aboutToQuit.connect(self.shutdown)
         self.timeout=QTimer(self);self.timeout.setSingleShot(True);self.timeout.timeout.connect(self.timed_out)
@@ -54,6 +56,23 @@ class NothingShellPage(QWidget):
     def install_shell(self):
         if self.test_process is not None:self.log('Спочатку заверши тестовий сеанс.');return
         try:root=self.source();self.run(['python3',str(root/'scripts/install-local')],'установлення сеансу')
+        except (OSError,ValueError,KeyError) as exc:self.log(str(exc))
+    def upgrade_shell(self):
+        if self.test_process is not None:self.log('Спочатку заверши тестовий сеанс.');return
+        try:root=self.source();self.run(['python3',str(root/'scripts/install-local'),'--upgrade'],'оновлення сеансу зі збереженням попередніх файлів')
+        except (OSError,ValueError,KeyError) as exc:self.log(str(exc))
+    def show_startup_log(self):
+        directory=Path(os.environ.get('XDG_STATE_HOME',str(Path.home()/'.local/state')))/'nothing-shell'
+        try:
+            status=json.loads((directory/'last-start.json').read_text())
+            name=status['log']
+            if not isinstance(name,str) or Path(name).name!=name or not name.endswith('.log'):raise ValueError('Некоректний шлях журналу.')
+            path=directory/name
+            if path.is_symlink():raise ValueError('Посилання замість журналу не читається.')
+            with path.open('rb') as stream:
+                stream.seek(max(0,path.stat().st_size-24000));text=stream.read(24000).decode(errors='replace')
+            self.log('Останній вхід: код '+str(status['exitCode'])+' · '+str(path)+'\n'+text)
+        except FileNotFoundError:self.log('Новий журнал ще не створено. Онови локальне встановлення. Якщо вхід не доходить до запуску, перевір запис сеансу та журнал менеджера входу.')
         except (OSError,ValueError,KeyError) as exc:self.log(str(exc))
     def uninstall_shell(self):
         if self.test_process is not None:self.log('Спочатку заверши тестовий сеанс.');return
@@ -92,9 +111,20 @@ class NothingShellPage(QWidget):
             expected=manifest['files']['share/wayland-sessions/nothing-shell.desktop']
             if staged.is_symlink() or hashlib.sha256(staged.read_bytes()).hexdigest()!=expected:raise ValueError('Запис сеансу змінився після встановлення. Перевстанови локальний пакет перед реєстрацією.')
         except (OSError,ValueError,KeyError) as exc:self.log(str(exc));return
-        if target.exists() or target.is_symlink():self.log('Системний запис уже існує. Його не буде перезаписано: '+str(target));return
+        replacing=False
+        if target.is_symlink():self.log('Системний запис є посиланням. Автоматична заміна недоступна.');return
+        if target.exists():
+            try:
+                current=target.read_text();desired=staged.read_text()
+                if current==desired:self.log('Запис меню входу вже актуальний.');return
+                command=str(Path.home()/'.local/bin/nothing-session')
+                # Repair only our previous exact template, never another session.
+                known=desired.replace('Exec='+command+'\n','Exec="'+command+'"\n')
+                if current!=known:self.log('Невідомий системний запис не буде перезаписано.');return
+                replacing=True
+            except OSError as exc:self.log(str(exc));return
         pkexec=shutil.which('pkexec');installer=shutil.which('install')
         if not pkexec or not installer:self.log('Потрібні pkexec і install для цього кроку.');return
-        answer=QMessageBox.question(self,'Додати сеанс входу?', 'Буде додано лише /usr/share/wayland-sessions/nothing-shell.desktop.\nНалаштування KDE й типовий вхід не зміняться. Polkit попросить авторизацію адміністратора.\nПродовжити?',QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,QMessageBox.StandardButton.No)
+        answer=QMessageBox.question(self,'Додати сеанс входу?', ('Буде оновлено відомий попередній запис' if replacing else 'Буде додано запис')+' лише /usr/share/wayland-sessions/nothing-shell.desktop.\nНалаштування KDE й типовий вхід не зміняться. Polkit попросить авторизацію адміністратора.\nПродовжити?',QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,QMessageBox.StandardButton.No)
         if answer!=QMessageBox.StandardButton.Yes:return
         self.run([pkexec,installer,'--mode=644','--no-target-directory',str(staged),str(target)],'додавання сеансу до меню входу',120000)

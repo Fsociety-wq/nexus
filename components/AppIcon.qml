@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import "../themes"
+import "../services"
 
 // Original symbolic artwork for common apps. Unknown apps keep their own icon
 // so similar-looking launch targets remain identifiable.
@@ -9,6 +10,7 @@ Rectangle {
     property string desktopId: ''
     property string appIcon: ''
     readonly property string symbol: {
+        if (Settings.values.iconStyle === 'original') return '';
         const id = desktopId.toLowerCase().replace(/\.desktop$/, '');
         const groups = {
             folder: ['org.kde.dolphin', 'org.gnome.nautilus', 'thunar'],

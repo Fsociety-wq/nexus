@@ -11,6 +11,8 @@ import "../components"
 ShellRoot {
     id: root
     property string page: ''
+    property string displayPage: ''
+    onPageChanged: { if (page !== '') displayPage = page; }
     property var activeScreen: Quickshell.screens[0] ?? null
     function toggle(name, screen) {
         activeScreen = screen || activeScreen;
@@ -20,6 +22,9 @@ ShellRoot {
         target: 'nothing'
         function launcher(): void {
             root.toggle('launcher', Quickshell.screens.find(s => Hyprland.monitorFor(s)?.focused) || root.activeScreen);
+        }
+        function style(): void {
+            root.toggle('design', Quickshell.screens.find(s => Hyprland.monitorFor(s)?.focused) || root.activeScreen);
         }
         function preferences(): void {
             root.toggle('settings', root.activeScreen);
@@ -94,7 +99,7 @@ ShellRoot {
     }
     PanelWindow {
         id: popup
-        visible: root.page !== '' && root.activeScreen !== null
+        visible: root.displayPage !== '' && root.activeScreen !== null
         screen: root.activeScreen
         color: 'transparent'
         anchors {
@@ -106,7 +111,7 @@ ShellRoot {
         exclusionMode: ExclusionMode.Ignore
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.namespace: 'nothing-popup'
-        WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+        WlrLayershell.keyboardFocus: root.page === '' ? WlrKeyboardFocus.None : WlrKeyboardFocus.Exclusive
         Rectangle {
             anchors.fill: parent
             color: '#60000000'
@@ -118,7 +123,7 @@ ShellRoot {
         Surface {
             id: card
             width: Math.min(680, parent.width - 40)
-            height: Math.min(root.page === 'workspaces' ? 380 : 680, parent.height - 80)
+            height: Math.min(root.displayPage === 'workspaces' ? 380 : 680, parent.height - 80)
             anchors.centerIn: parent
             focus: true
             Keys.onEscapePressed: root.page = ''
@@ -128,13 +133,14 @@ ShellRoot {
             }
             RevealMotion {
                 surface: card
-                shown: popup.visible
+                shown: root.page !== '' && root.activeScreen !== null
+                onConcealed: { if (root.page === '' || root.activeScreen === null) root.displayPage = ''; }
             }
             ModuleFrame {
                 anchors.fill: parent
                 anchors.margins: 24
                 active: popup.visible
-                moduleSource: root.page === 'launcher' ? '../modules/Launcher.qml' : root.page === 'settings' ? '../modules/Preferences.qml' : root.page === 'workspaces' ? '../modules/WorkspacePicker.qml' : root.page === 'session' ? '../modules/SessionPanel.qml' : root.page === 'notifications' ? '../modules/NotificationCenter.qml' : '../modules/StatusPanel.qml'
+                moduleSource: root.displayPage === 'launcher' ? '../modules/Launcher.qml' : root.displayPage === 'settings' ? '../modules/Preferences.qml' : root.displayPage === 'workspaces' ? '../modules/WorkspacePicker.qml' : root.displayPage === 'session' ? '../modules/SessionPanel.qml' : root.displayPage === 'notifications' ? '../modules/NotificationCenter.qml' : root.displayPage === 'design' ? '../modules/DesignLab.qml' : '../modules/StatusPanel.qml'
                 onCloseRequested: root.page = ''
                 onPageRequested: page => root.page = page
             }

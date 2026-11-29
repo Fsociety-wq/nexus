@@ -17,6 +17,10 @@ Singleton {
             showDesktopClock: true,
             showPanelDate: true,
             clockFormat: '24h',
+            desktopMotif: 'orbit',
+            clockStyle: 'dots',
+            iconStyle: 'symbolic',
+            roundness: 26,
             favorites: [],
             recents: [],
             rememberRecents: true
@@ -74,7 +78,7 @@ Singleton {
             data = parsed;
             if (data.releaseVersion)
                 releaseVersion = data.releaseVersion;
-            const expected = request.args[0] === 'launch' ? data.launched === true : !!data.config;
+            const expected = request.args[0] === 'launch' ? data.launched === true : request.args[0] === 'design' ? !data.error : !!data.config;
             okay = code === 0 && !data.error && expected && !failure;
             if (!okay)
                 throw new Error(failure || data.error || 'Command failed (' + code + ').');

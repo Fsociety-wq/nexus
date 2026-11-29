@@ -14,7 +14,7 @@ def build_environment(root: Path,nested: bool,environ: Mapping[str,str]|None=Non
     root=root.absolute();env['NOTHING_SHELL_ROOT']=str(root)
     quickshell=shutil.which('quickshell',path=env.get('PATH')) or 'quickshell'
     env['NOTHING_SHELL_QS_COMMAND']=shlex.join([quickshell,'--no-duplicate','-p',str(root)])
-    for key,method in [('NOTHING_SHELL_LAUNCHER_COMMAND','launcher'),('NOTHING_SHELL_PREFERENCES_COMMAND','preferences')]:
+    for key,method in [('NOTHING_SHELL_LAUNCHER_COMMAND','launcher'),('NOTHING_SHELL_PREFERENCES_COMMAND','preferences'),('NOTHING_SHELL_DESIGN_COMMAND','style')]:
         env[key]=shlex.join([quickshell,'ipc','-p',str(root),'call','nothing',method])
     env['NOTHING_SHELL_SERVICES_COMMAND']=shlex.join(['python3',str(root/'scripts/session-services')])
     env['NOTHING_SHELL_LOCK_COMMAND']=shlex.join(['hyprlock','--config',str(root/'session/hyprlock.conf')])
@@ -32,6 +32,13 @@ def build_environment(root: Path,nested: bool,environ: Mapping[str,str]|None=Non
         # Do not reuse parent activation/session tokens or single-instance apps.
         for key in ('DBUS_SESSION_BUS_ADDRESS','DBUS_STARTER_ADDRESS','DBUS_STARTER_BUS_TYPE','HYPRLAND_INSTANCE_SIGNATURE','DESKTOP_STARTUP_ID','XDG_ACTIVATION_TOKEN'):
             env.pop(key,None)
+    from . import config
+    location=Path(env.get('NOTHING_SHELL_CONFIG_HOME') or env.get('NEXUS_CONFIG_HOME') or Path(env.get('XDG_CONFIG_HOME',str(Path.home()/'.config')))/'nothing-shell')/'settings.json'
+    try:appearance=config.read(location)
+    except config.ConfigError:appearance=config.DEFAULTS
+    env['NOTHING_SHELL_ANIMATIONS']='off' if appearance['reducedMotion'] else appearance['animations']
+    env['NOTHING_SHELL_ACCENT']=appearance['accent'][1:]
+    env['NOTHING_SHELL_ROUNDNESS']=str(appearance['roundness']//2)
     return env
 
 

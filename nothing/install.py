@@ -1,6 +1,6 @@
 """Managed local installation. Refuses conflicts; uninstall preserves edited files."""
 from __future__ import annotations
-import hashlib,json,os,shutil,sys,tempfile,uuid
+import hashlib,json,os,re,shutil,sys,tempfile,uuid
 from pathlib import Path
 
 PAYLOAD=('VERSION','packaging','shell.qml','shell','components','modules','services','config','themes','assets','hypr','session','scripts','nothing','README.md','LICENSE','docs')
@@ -39,7 +39,8 @@ def install(source: Path,prefix: Path) -> Path:
         desktop.parent.mkdir(parents=True,exist_ok=True)
         # Desktop Exec quoting follows desktop-entry syntax, not shell syntax.
         command=str(prefix/'bin/nothing-session').replace('\\','\\\\').replace('"','\\"').replace('`','\\`').replace('$','\\$').replace('%','%%')
-        desktop.write_text((source/'session/nothing-shell.desktop.in').read_text().replace('@SESSION_EXEC@','"'+command+'"'))
+        entry_command=command if re.fullmatch(r'[/A-Za-z0-9_.@+-]+',command) else '"'+command+'"'
+        desktop.write_text((source/'session/nothing-shell.desktop.in').read_text().replace('@SESSION_EXEC@',entry_command))
         created.append(desktop)
         files={str(path.relative_to(prefix)):sha(path) for path in [*release.rglob('*'),*targets,desktop] if path.is_file()}
         created.append(manifest);manifest.write_text(json.dumps({'version':1,'appVersion':(source/'VERSION').read_text().strip(),'files':files},indent=2))
@@ -76,3 +77,33 @@ def uninstall(prefix: Path) -> list[str]:
         try:base.rmdir()
         except OSError:pass
     return preserved
+
+def upgrade(source: Path,prefix: Path) -> Path:
+    """Replace only a verified managed installation, keeping a complete rollback copy."""
+    prefix=prefix.absolute();base=prefix/'share/nothing-shell';manifest=base/'installation.json'
+    safe_parent(manifest,prefix)
+    data=json.loads(manifest.read_text())
+    if data.get('version')!=1 or not isinstance(data.get('files'),dict) or not data['files']:
+        raise ValueError('Invalid installation manifest; upgrade stopped.')
+    fixed=[prefix/'bin/nothing-shell',prefix/'bin/nothing-session',prefix/'share/wayland-sessions/nothing-shell.desktop']
+    app=base/'app'
+    for relative,digest in data['files'].items():
+        target=prefix/relative;safe_parent(target,prefix)
+        if '..' in Path(relative).parts or (target not in fixed and app not in target.parents):raise ValueError('Unexpected managed path.')
+        if not target.is_file() or sha(target)!=digest:raise ValueError('Managed file changed; keep your edits before upgrading: '+str(target))
+    if not all(str(p.relative_to(prefix)) in data['files'] for p in fixed) or not (app/'VERSION').is_file():
+        raise ValueError('Incomplete installation; upgrade stopped.')
+    if any(p.is_symlink() for p in app.rglob('*')):raise ValueError('Symlinks found in installed app; upgrade stopped.')
+    backup=base/('.previous-'+uuid.uuid4().hex);backup.mkdir(mode=0o700)
+    moved=[]
+    try:
+        for original in [app,*fixed,manifest]:
+            destination=backup/original.relative_to(prefix);destination.parent.mkdir(parents=True,exist_ok=True)
+            original.rename(destination);moved.append((original,destination))
+        return install(source,prefix)
+    except Exception:
+        for original,saved in reversed(moved):
+            if original.exists():raise RuntimeError('Upgrade stopped. Previous files remain in '+str(backup))
+            saved.rename(original)
+        shutil.rmtree(backup)
+        raise

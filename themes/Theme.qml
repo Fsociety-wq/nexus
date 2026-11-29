@@ -12,8 +12,8 @@ Singleton {
     readonly property color text: dark ? '#f4f4f0' : '#17181b'
     readonly property color muted: dark ? '#a5a7ad' : '#5e6067'
     readonly property color accent: Settings.values.accent
-    readonly property int corner: 26
-    readonly property int smallCorner: 14
+    readonly property int corner: Settings.values.roundness ?? 26
+    readonly property int smallCorner: Math.max(8, Math.round(corner * .54))
     readonly property bool motion: !Settings.values.reducedMotion && Settings.values.animations !== 'off'
     readonly property string sans: 'Noto Sans'
     readonly property string mono: 'DejaVu Sans Mono'

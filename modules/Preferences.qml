@@ -7,6 +7,7 @@ import "../components"
 
 Item {
     id: root
+    signal pageRequested(string page)
     signal closeRequested
     ColumnLayout {
         anchors.fill: parent
@@ -53,6 +54,11 @@ Item {
                 Caption {
                     text: 'NOTHING SHELL / ' + Settings.releaseVersion
                     font.family: Theme.mono
+                }
+                NButton {
+                    text: 'Style lab · опиши свій стиль'
+                    Layout.fillWidth: true
+                    onClicked: root.pageRequested('design')
                 }
                 RowLayout {
                     Layout.fillWidth: true

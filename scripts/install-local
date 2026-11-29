@@ -2,10 +2,12 @@
 from pathlib import Path
 import argparse,os,sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from nothing.install import install,uninstall
+from nothing.install import install,uninstall,upgrade
 p=argparse.ArgumentParser(description='Install Nothing Shell locally; never modifies /usr or the default session.')
+p.add_argument('--upgrade',action='store_true',help='verify managed files, preserve a rollback copy and replace local payload')
 p.add_argument('--prefix',type=Path,default=Path.home()/'.local');p.add_argument('--uninstall',action='store_true');p.add_argument('--dry-run',action='store_true')
 a=p.parse_args()
+if a.upgrade and a.uninstall:p.error("Choose upgrade or uninstall.")
 if os.geteuid()==0:p.error('Use this installer as your regular user.')
 try:
     if a.dry_run:
@@ -14,7 +16,7 @@ try:
         kept=uninstall(a.prefix);print('Removed unchanged managed files. User settings are preserved.')
         for path in kept:print('Preserved modified file: '+path)
     else:
-        entry=install(Path(__file__).resolve().parents[1],a.prefix)
+        entry=(upgrade if a.upgrade else install)(Path(__file__).resolve().parents[1],a.prefix)
         print('Local installation ready. Run '+str(a.prefix/'bin/nothing-shell')+' to nest inside KDE.')
         print('Staged session entry: '+str(entry))
         print('SDDM normally reads /usr/share/wayland-sessions. This script does not register there, change defaults, or enable services. See docs/INSTALL.md.')

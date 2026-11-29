@@ -17,5 +17,9 @@
     "firefox"
   ],
   "recents": [],
-  "rememberRecents": true
+  "rememberRecents": true,
+  "desktopMotif": "orbit",
+  "clockStyle": "dots",
+  "iconStyle": "symbolic",
+  "roundness": 26
 }

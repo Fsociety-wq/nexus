@@ -1,19 +1,26 @@
 import QtQuick
 import Quickshell
+import QtTest
+import "../modules"
 import "../components"
 import "../services"
 import "../themes"
 
 ShellRoot {
     FloatingWindow {
+        id: window
         visible: true
-        implicitWidth: 440
-        implicitHeight: 160
+        implicitWidth: 700
+        implicitHeight: 740
         AppIcon { id: known; desktopId: 'org.kde.dolphin.desktop' }
         AppIcon { id: unknown; desktopId: 'org.example.unfamiliar.desktop'; x: 50 }
         DotClock { id: clock; text: '12:59 PM'; y: 55 }
         Item { id: card; width: 20; height: 20 }
         RevealMotion { id: motion; surface: card }
+        TestCase { id: input; name: 'DesignInput'; when: false; optional: true }
+        DesignLab { id: lab; width: 640; height: 680; visible: false }
+        property int concealedCount: 0
+        Connections { target: motion; function onConcealed() { window.concealedCount++; } }
         Timer {
             running: true
             repeat: true
@@ -41,9 +48,37 @@ ShellRoot {
                     check(!motion.running, 'reduce motion prevents reveal');
                     Settings.setValue('theme', 'light');
                     clock.text = '01:00 AM';
-                } else {
+                } else if (stage === 3) {
                     check(!Theme.dark, 'light theme');
                     check(clock.available, 'clock render context');
+                    lab.visible = true;
+                    lab.promptField.text = 'темна, блакитний, панель знизу, оригінальні іконки';
+                    lab.inspect();
+                } else if (stage === 4) {
+                    check(lab.proposal !== null && lab.proposal.changes.panelPosition === 'bottom', 'design preview');
+                    check(Settings.values.theme === 'light', 'preview does not apply');
+                    input.mouseClick(input.findChild(lab, 'nothing-design-apply'));
+                } else if (stage === 5) {
+                    check(Settings.values.theme === 'dark' && Settings.values.panelPosition === 'bottom', 'apply from UI');
+                    check(known.symbol === '', 'original app icon mode');
+                    Settings.execute(['design', 'undo']);
+                } else if (stage === 6) {
+                    check(Settings.values.theme === 'light' && Settings.values.panelPosition === 'top', 'design undo');
+                    Settings.setValue('reducedMotion', false);
+                    Settings.setValue('animations', 'balanced');
+                } else if (stage === 7) {
+                    motion.shown = false;
+                    check(motion.running, 'exit transition starts');
+                } else if (stage === 8) {
+                    if (motion.running) return;
+                    check(card.opacity === 0 && window.concealedCount > 0, 'exit finishes hidden');
+                    motion.shown = true;
+                } else if (stage === 9) {
+                    motion.shown = false;
+                    motion.shown = true;
+                } else {
+                    if (motion.running) return;
+                    check(card.opacity === 1 && card.scale === 1, 'rapid reopen settles');
                     console.log('VISUAL_PASS'); Qt.quit();
                 }
                 ++stage;

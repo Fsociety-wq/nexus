@@ -25,7 +25,7 @@ The installer creates:
 - `~/.local/share/wayland-sessions/nothing-shell.desktop` — **staged** session definition;
 - `~/.local/share/nothing-shell/installation.json` — hashes for managed files.
 
-It refuses existing conflicting files. It does not modify Plasma, `~/.config/hypr`, `/usr`, services or login-manager defaults. Set `--prefix /absolute/path` to test elsewhere. This initial installer does not do in-place upgrades: uninstall the managed payload first, inspect any preserved edits, then install again. Personal settings remain separate.
+It refuses existing conflicting files. It does not modify Plasma, `~/.config/hypr`, `/usr`, services or login-manager defaults. Set `--prefix /absolute/path` to test elsewhere. For an existing managed installation, run `./scripts/install-local --upgrade` from the new source. It verifies every managed file before replacing anything, preserves a complete `.previous-*` rollback copy under the managed application directory and restores it if replacement fails. Edited managed files cause the update to stop; personal settings are separate. Personal settings remain separate.
 
 ## Separate login session
 
@@ -66,3 +66,16 @@ Standalone startup validates the extra dependency set with `scripts/check-deps -
 The session menu checks logind capabilities and uses ordinary interactive authorization for suspend/reboot/poweroff. Reboot, poweroff and logout require confirmation. Physical power actions are unavailable in nested mode. If service access is unavailable, controls stay disabled or show the service error. Locking is scoped to the current display; a nested lock does not lock the parent KDE session.
 
 Suspend is intentionally disabled in v0.1 until secure lock-before-sleep handoff is verified; the shell does not claim an automatic locking policy. Explicit lock, logout, reboot and poweroff remain capability-guarded.
+
+
+## preview.3 login repair
+
+Use **Log Out / End Session** in KDE, rather than Lock or Switch User. Plasma Login Manager can reactivate the already-running session on its VT after authentication instead of starting another session. During investigation the selected Nothing Shell session returned to the KDE VT and did not invoke the shell launcher; this does not demonstrate a compositor crash.
+
+The generated login entry now leaves simple executable paths unquoted. This avoids literal quote characters with login wrappers that finish with `exec $@`. Complex paths remain quoted according to desktop-entry syntax; installing under a simple path is recommended for login-manager compatibility.
+
+Desktop Studio now offers **Оновити встановлену оболонку** and **Показати журнал останнього входу**. After a local upgrade, use **Додати Nothing Shell до меню входу** to repair the old system entry. It replaces only our exact previous template after confirmation and Polkit authorization. An unfamiliar entry or symlink is refused. No code in the local upgrade writes `/usr` or changes the default session.
+
+Early startup failures are saved with mode 0600 to `~/.local/state/nothing-shell/*.log`, before dependency checks or Hyprland startup, with a `last-start.json` status marker. If no new log appears, the manager never invoked the launcher. `scripts/check-deps --session` treats missing portal/authentication/lock companions as warnings rather than preventing the basic desktop from starting; the corresponding features still require those packages.
+
+Native login, PAM, GPU and real Wayland animation acceptance must be tested outside this sandbox. Preserve Plasma as a recovery option. Upgrade backups contain the old managed app and wrappers, not your personal configuration; keep them until you have verified the update.

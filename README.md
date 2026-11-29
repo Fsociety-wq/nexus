@@ -2,7 +2,7 @@
 
 An original, modular Qt 6 / QML desktop shell built with **Quickshell** on **Hyprland**. Target: Arch Linux and EndeavourOS. This is a desktop shell, not a distribution, ISO or replacement package manager.
 
-**Status: v0.1.0-preview.2, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
+**Status: v0.1.0-preview.3, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
 
 ## Start alongside KDE
 
@@ -143,7 +143,7 @@ The repository distribution can also include `studio/`, the existing Ukrainian d
 See [v0.1 release notes](docs/RELEASE-0.1.md) before installing an independent session. The bundled archive contains only the standalone shell; the repository's Studio source is separate to avoid recursive release bundles.
 
 
-Latest preview artifacts are available under [releases/v0.1.0-preview.2](releases/v0.1.0-preview.2/). This is a source preview; Native Wayland acceptance remains pending.
+Latest preview artifacts are available under [releases/v0.1.0-preview.3](releases/v0.1.0-preview.3/). This is a source preview; Native Wayland acceptance remains pending.
 
 
 ### Visual refinement · preview.2
@@ -153,3 +153,18 @@ Original circular monochrome app symbols, a dotted desktop clock and softer surf
 Launcher/session cards and notification toasts have short entrance transitions; buttons respond to pressing and launcher selection fades smoothly. Reduced Motion and Off disable these effects; enabling Reduced Motion also settles an active reveal immediately. There are no continuous animation timers, GPU blur passes or new background processes. The clock repaints on minute, geometry and palette changes. This describes resource behavior, not a measured FPS improvement.
 
 Offscreen captures of the real shared QML components: [dark](docs/screenshots/refined-dark.png), [light](docs/screenshots/refined-light.png). They do not demonstrate a live Wayland session.
+
+
+### Style lab · preview.3
+
+Open **Preferences → Style lab**, or **Super+Shift+Space** inside Nothing Shell. Pick Signal, Paper, Quiet or Orbit, or describe a style in Ukrainian, Russian or English, for example: `темна, блакитний, панель знизу, м’які кути, плавні анімації`. Review the exact field changes and press Apply. Appearance updates are atomic, and Undo preserves unrelated settings. If the same appearance fields were edited later, Undo refuses to overwrite them.
+
+This is an offline phrase grammar, **not an LLM**. It requires no model, network service or persistent inference process. Unknown words may be ignored and the UI always shows the exact proposal before applying. It supports palette, light/dark mode, panel position/density, corners, motion, clock style, icon style and original desktop motifs. It does not install themes, execute commands, download wallpapers or change KDE.
+
+**Style capsules** (`NS1-…`) transfer appearance settings between machines. They do not include app history, favorites, notes, files or programs. Paste a capsule into Style lab and preview it before applying.
+
+Menu entrance/exit animations preserve their position when toggled rapidly. Keyboard focus is released as soon as a menu closes; the surface unloads after the exit transition. Reduced Motion settles either direction immediately. Validated motion, accent and rounding settings also configure this shell's Hyprland instance at startup and request a live update when saved; live compositor acceptance remains pending.
+
+For login fixes and managed updates, see [INSTALL](docs/INSTALL.md). A session selected while switching users can return to an existing KDE session: fully log out of KDE before testing the separate session.
+
+[Style lab offscreen capture](docs/screenshots/style-lab.png) shows the real QML page and pending proposal; it does not establish native-session acceptance.

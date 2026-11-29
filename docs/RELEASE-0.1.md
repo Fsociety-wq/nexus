@@ -1,4 +1,4 @@
-# Nothing Shell 0.1.0-preview.2
+# Nothing Shell 0.1.0-preview.3
 
 This first preview can be launched as an independent Hyprland login session. It also remains testable as a nested window alongside KDE. It is not a stable release candidate: live Wayland, PAM locking, portal/screencast and hardware acceptance remain pending in this restricted development environment.
 
@@ -48,3 +48,15 @@ Suspend is intentionally disabled in v0.1 until secure lock-before-sleep handoff
 - Added real-QML regression coverage for known/unknown app identities, clock rendering, themes and motion cancellation.
 
 Native Wayland, frame timing and hardware acceptance remain pending. No new performance benchmark is claimed.
+
+
+## preview.3 · Style lab and startup recovery
+
+- Offline text recipes, four presets, precise preview, atomic apply and guarded one-step undo. This is a deterministic grammar, not an AI model.
+- Portable validated appearance capsules, symbolic/original icon choice, dotted/plain clock, orbit/grid/quiet background and adjustable corners.
+- Bidirectional menu transitions, rapid-toggle continuity and immediate keyboard-focus release; Super+Shift+Space opens Style lab.
+- Validated Hyprland appearance initialization and bounded, session-scoped live update requests; actual compositor behavior awaits native testing.
+- Login-manager command compatibility fix for simple paths, early failure logs and nonfatal optional companion diagnostics.
+- Verified local upgrade with rollback copy; Studio can inspect the last log and request a confirmed repair of the recognized previous system session entry.
+
+The inspected login-manager journal returned to an existing KDE VT without starting Nothing Shell. Fully end the KDE session before selecting the independent shell. System registration changes require separate administrator confirmation and are not made by a local upgrade.

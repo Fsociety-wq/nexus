@@ -7,11 +7,12 @@ OPTIONAL={'dolphin':'dolphin','wpctl':'wireplumber','brightnessctl':'brightnessc
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--json',action='store_true');parser.add_argument('--session',action='store_true');args=parser.parse_args()
     required={name:{'found':bool(shutil.which(name)),'package':package} for name,package in REQUIRED.items()}
+    companions={}
     if args.session:
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
         from nothing.session_services import service_plan
-        for item in service_plan():required[item['name']]={'found':item['available'],'package':'polkit-kde-agent / xdg-desktop-portal and backends'}
-        for name in ('gdbus','hyprlock'):required[name]={'found':bool(shutil.which(name)),'package':'glib2 / hyprlock'}
+        for item in service_plan():companions[item['name']]={'found':item['available'],'package':'polkit-kde-agent / xdg-desktop-portal and backends'}
+        for name in ('gdbus','hyprlock'):companions[name]={'found':bool(shutil.which(name)),'package':'glib2 / hyprlock'}
     optional={name:bool(shutil.which(name) or name=='xdg-desktop-portal-hyprland' and Path('/usr/lib/xdg-desktop-portal-hyprland').exists()) for name in OPTIONAL}
     warnings=[]
     if required['Hyprland']['found']:
@@ -24,7 +25,9 @@ def main():
         if match and tuple(map(int,match.groups()))<(0,3,2):required['quickshell']['found']=False
         if 'must be rebuilt' in result.stdout+result.stderr:warnings.append('Installed Quickshell was built against another Qt version. Rebuild/update quickshell before real-session testing.')
     if not os.environ.get('WAYLAND_DISPLAY'):warnings.append('No parent Wayland session: nested development requires a Wayland desktop.')
-    out={'required':required,'optional':optional,'warnings':warnings}
+    for name,item in companions.items():
+        if not item['found']:warnings.append('Optional session companion unavailable: '+name+'. Core desktop can start; related integration will be unavailable.')
+    out={'companions':companions,'required':required,'optional':optional,'warnings':warnings}
     if args.json:print(json.dumps(out,indent=2))
     else:
         for key,value in required.items():print(('OK      ' if value['found'] else 'MISSING ')+key+' — '+value['package'])
