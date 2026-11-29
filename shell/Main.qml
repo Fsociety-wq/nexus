@@ -1,0 +1,178 @@
+import QtQuick
+import Quickshell
+import Quickshell.Io
+import Quickshell.Wayland
+import Quickshell.Hyprland
+import "../modules"
+import "../services"
+import "../themes"
+import "../components"
+
+ShellRoot {
+    id: root
+    property string page: ''
+    property var activeScreen: Quickshell.screens[0] ?? null
+    function toggle(name, screen) {
+        activeScreen = screen || activeScreen;
+        page = page === name ? '' : name;
+    }
+    IpcHandler {
+        target: 'nothing'
+        function launcher(): void {
+            root.toggle('launcher', Quickshell.screens.find(s => Hyprland.monitorFor(s)?.focused) || root.activeScreen);
+        }
+        function preferences(): void {
+            root.toggle('settings', root.activeScreen);
+        }
+        function health(): string {
+            return JSON.stringify({
+                screens: Quickshell.screens.length,
+                settingsReady: Settings.loaded,
+                settingsPending: Settings.pending,
+                page: root.page,
+                apps: Apps.entries.length,
+                windows: Desktop.windows.length,
+                hyprland: Desktop.connected,
+                error: Settings.error
+            });
+        }
+        function close(): void {
+            root.page = '';
+        }
+        function quit(): void {
+            Qt.quit();
+        }
+    }
+    // One background + one exclusive-zone panel per connected display.
+    Variants {
+        model: Quickshell.screens
+        Scope {
+            required property var modelData
+            PanelWindow {
+                screen: modelData
+                anchors {
+                    top: true
+                    bottom: true
+                    left: true
+                    right: true
+                }
+                exclusionMode: ExclusionMode.Ignore
+                WlrLayershell.layer: WlrLayer.Background
+                WlrLayershell.namespace: 'nothing-desktop'
+                WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+                DesktopSurface {
+                    anchors.fill: parent
+                }
+            }
+            PanelWindow {
+                id: panel
+                screen: modelData
+                color: 'transparent'
+                implicitHeight: Settings.values.panelHeight
+                anchors {
+                    left: true
+                    right: true
+                    top: Settings.values.panelPosition === 'top'
+                    bottom: Settings.values.panelPosition === 'bottom'
+                }
+                margins {
+                    left: 12
+                    right: 12
+                    top: 8
+                    bottom: 8
+                }
+                WlrLayershell.layer: WlrLayer.Top
+                WlrLayershell.namespace: 'nothing-panel'
+                WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+                BarContent {
+                    anchors.fill: parent
+                    hostWindow: panel
+                    onOpenRequested: page => root.toggle(page, panel.screen)
+                }
+            }
+        }
+    }
+    PanelWindow {
+        id: popup
+        visible: root.page !== '' && root.activeScreen !== null
+        screen: root.activeScreen
+        color: 'transparent'
+        anchors {
+            top: true
+            bottom: true
+            left: true
+            right: true
+        }
+        exclusionMode: ExclusionMode.Ignore
+        WlrLayershell.layer: WlrLayer.Overlay
+        WlrLayershell.namespace: 'nothing-popup'
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+        Rectangle {
+            anchors.fill: parent
+            color: '#60000000'
+            MouseArea {
+                anchors.fill: parent
+                onClicked: root.page = ''
+            }
+        }
+        Surface {
+            id: card
+            width: Math.min(680, parent.width - 40)
+            height: Math.min(root.page === 'workspaces' ? 380 : 680, parent.height - 80)
+            anchors.centerIn: parent
+            focus: true
+            Keys.onEscapePressed: root.page = ''
+            MouseArea {
+                anchors.fill: parent
+                onClicked: {}
+            }
+            opacity: popup.visible ? 1 : 0
+            Behavior on opacity {
+                NumberAnimation {
+                    duration: Theme.duration
+                }
+            }
+            ModuleFrame {
+                anchors.fill: parent
+                anchors.margins: 24
+                active: popup.visible
+                moduleSource: root.page === 'launcher' ? '../modules/Launcher.qml' : root.page === 'settings' ? '../modules/Preferences.qml' : root.page === 'workspaces' ? '../modules/WorkspacePicker.qml' : root.page === 'session' ? '../modules/SessionPanel.qml' : root.page === 'notifications' ? '../modules/NotificationCenter.qml' : '../modules/StatusPanel.qml'
+                onCloseRequested: root.page = ''
+                onPageRequested: page => root.page = page
+            }
+        }
+    }
+    PanelWindow {
+        visible: Notices.latest !== null && root.activeScreen !== null
+        screen: root.activeScreen
+        color: 'transparent'
+        anchors {
+            top: true
+            right: true
+        }
+        margins {
+            top: Settings.values.panelPosition === 'top' ? Settings.values.panelHeight + 20 : 20
+            right: 16
+        }
+        implicitWidth: Math.min(380, (root.activeScreen?.width || 400) - 32)
+        implicitHeight: toast.implicitHeight
+        exclusionMode: ExclusionMode.Ignore
+        WlrLayershell.layer: WlrLayer.Overlay
+        WlrLayershell.namespace: 'nothing-notification'
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+        NotificationCard {
+            id: toast
+            anchors.fill: parent
+            entry: Notices.latest || ({})
+        }
+    }
+    Connections {
+        target: Quickshell
+        function onScreensChanged() {
+            if (Quickshell.screens.indexOf(root.activeScreen) < 0) {
+                root.page = '';
+                root.activeScreen = Quickshell.screens[0] ?? null;
+            }
+        }
+    }
+}

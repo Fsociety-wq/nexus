@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+"""Start companions only after Hyprland has exported its Wayland socket."""
+import json,os,signal,sys,select
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from nothing.session_services import service_plan,start_services
+from nothing.session import stop_group
+if '--plan' in sys.argv:
+    print(json.dumps(service_plan(),indent=2));sys.exit(0)
+if os.geteuid()==0:sys.exit('Session services must not run as root.')
+if not os.environ.get('HYPRLAND_INSTANCE_SIGNATURE') or os.environ.get('NOTHING_SHELL_SESSION_KIND')!='standalone':sys.exit('Companions are started only inside a Nothing Shell standalone session.')
+class StopRequested(Exception):pass
+def stop(*_):raise StopRequested()
+signal.signal(signal.SIGTERM,stop);signal.signal(signal.SIGINT,stop)
+children=[];pidfd=None
+try:
+    lock=Path(os.environ['XDG_RUNTIME_DIR'])/'hypr'/os.environ['HYPRLAND_INSTANCE_SIGNATURE']/'hyprland.lock'
+    compositor=int(lock.read_text().splitlines()[0]);pidfd=os.pidfd_open(compositor)
+    start_services(sys.stdout,os.environ.copy(),children)
+    select.select([pidfd],[],[])  # Exit when this compositor exits; no background polling.
+except StopRequested:pass
+except (OSError,RuntimeError,ValueError) as exc:print(str(exc),file=sys.stderr)
+finally:
+    signal.signal(signal.SIGTERM,signal.SIG_IGN);signal.signal(signal.SIGINT,signal.SIG_IGN)
+    for child in children:stop_group(child)
+    if pidfd is not None:os.close(pidfd)

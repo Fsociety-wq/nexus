@@ -1,0 +1,9 @@
+BarContent 1.0 BarContent.qml
+DesktopSurface 1.0 DesktopSurface.qml
+Launcher 1.0 Launcher.qml
+StatusPanel 1.0 StatusPanel.qml
+Preferences 1.0 Preferences.qml
+WorkspacePicker 1.0 WorkspacePicker.qml
+SessionPanel 1.0 SessionPanel.qml
+NotificationCard 1.0 NotificationCard.qml
+NotificationCenter 1.0 NotificationCenter.qml

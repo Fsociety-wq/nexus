@@ -1,0 +1,90 @@
+[
+  {
+    "file": "catppuccin-mocha.jpg",
+    "repository": "catppuccin/kde",
+    "caption": "Mocha · темна тема",
+    "source": "https://raw.githubusercontent.com/catppuccin/kde/main/Resources/LookAndFeel/Catppuccin-Mocha-Global/contents/previews/fullscreenpreview.jpg",
+    "license": "MIT",
+    "sha256": "15a66930508b53da350ad24eab5c096559bb8160466756469e18e58b1759eeb1"
+  },
+  {
+    "file": "catppuccin-latte.jpg",
+    "repository": "catppuccin/kde",
+    "caption": "Latte · світла тема",
+    "source": "https://raw.githubusercontent.com/catppuccin/kde/main/Resources/LookAndFeel/Catppuccin-Latte-Global/contents/previews/fullscreenpreview.jpg",
+    "license": "MIT",
+    "sha256": "89122b032d919e67afe105088393c966af20c09d16a5e35128c8e9e1215f3413"
+  },
+  {
+    "file": "whitesur-dark.png",
+    "repository": "vinceliuice/WhiteSur-kde",
+    "caption": "Темний варіант",
+    "source": "https://raw.githubusercontent.com/vinceliuice/WhiteSur-kde/master/preview-dark.png",
+    "license": "GPL-3.0",
+    "sha256": "c1609f38925c506afe7e56f462f3cd1255a37eda8a6a0d73339a97bf2c9f63ff"
+  },
+  {
+    "file": "whitesur-light.png",
+    "repository": "vinceliuice/WhiteSur-kde",
+    "caption": "Світлий варіант",
+    "source": "https://raw.githubusercontent.com/vinceliuice/WhiteSur-kde/master/preview.png",
+    "license": "GPL-3.0",
+    "sha256": "142852f17752c07911727f3fa46d4a176711b51954c3b3e9436016c1dbf16719"
+  },
+  {
+    "file": "orchis-dark.jpg",
+    "repository": "vinceliuice/Orchis-kde",
+    "caption": "Orchis Dark",
+    "source": "https://raw.githubusercontent.com/vinceliuice/Orchis-kde/main/plasma/look-and-feel/com.github.vinceliuice.Orchis-dark/contents/previews/fullscreenpreview.jpg",
+    "license": "GPL-3.0",
+    "sha256": "92874722d149ddd6dcc13b214b17ba50bee3e03a6eb310ed1e70a02c2e974f02"
+  },
+  {
+    "file": "hyde-mocha.png",
+    "repository": "HyDE-Project/HyDE",
+    "caption": "Catppuccin Mocha",
+    "source": "https://raw.githubusercontent.com/HyDE-Project/HyDE/master/Source/assets/theme_mocha_1.png",
+    "license": "GPL-3.0",
+    "sha256": "857e4dbc51a78c83e91a39dde8862387c907f707ad3ebfd97b87e47bb60ee1fc"
+  },
+  {
+    "file": "hyde-frosted.png",
+    "repository": "HyDE-Project/HyDE",
+    "caption": "Frosted Glass",
+    "source": "https://raw.githubusercontent.com/HyDE-Project/HyDE/master/Source/assets/theme_frosted_1.png",
+    "license": "GPL-3.0",
+    "sha256": "b3b6914190342c7e76e53b3393667ebf3616ac2451fb49b183716993821f5a4a"
+  },
+  {
+    "file": "tahoe-dock.png",
+    "repository": "asmindev/tahoe-dotfiles",
+    "caption": "Плаваючий док",
+    "source": "https://raw.githubusercontent.com/asmindev/tahoe-dotfiles/main/docs/screenshots/dock.png",
+    "license": "Дивись репозиторій",
+    "sha256": "8f14f1c7dfdece2d20bdbe6656c06b9cbfa956001c6d65287ab06941f328fbeb"
+  },
+  {
+    "file": "tahoe-frosted.png",
+    "repository": "asmindev/tahoe-dotfiles",
+    "caption": "Матові іконки · темний варіант",
+    "source": "https://raw.githubusercontent.com/asmindev/tahoe-dotfiles/main/docs/screenshots/settings-frosted-dark.png",
+    "license": "Дивись репозиторій",
+    "sha256": "7ecd8669f0b2e7846232a73989d1cbdec4970908be9c960a379cd7b051e27eb2"
+  },
+  {
+    "file": "layan.jpg",
+    "repository": "vinceliuice/Layan-kde",
+    "caption": "Робочий стіл Layan",
+    "source": "https://raw.githubusercontent.com/vinceliuice/Layan-kde/master/plasma/look-and-feel/com.github.vinceliuice.Layan/contents/previews/fullscreenpreview.jpg",
+    "license": "GPL-3.0",
+    "sha256": "308258c6ce91b61872dfcfd31d88e4b1ba4e7606b1a6a7d10c396dcf959e3ba2"
+  },
+  {
+    "file": "kool-menu.png",
+    "repository": "LinuxBeginnings/Hyprland-Dots",
+    "caption": "Silvia · меню завершення сеансу",
+    "source": "https://raw.githubusercontent.com/LinuxBeginnings/Hyprland-Dots/main/assets/silvia_wlogout_preview.png",
+    "license": "GPL-3.0",
+    "sha256": "ea74b929fba341bf3676b3a394b1aca469639fec502338dc20857c7d2bf9b093"
+  }
+]

@@ -1,0 +1,146 @@
+# Nothing Shell · v0.1 preview
+
+An original, modular Qt 6 / QML desktop shell built with **Quickshell** on **Hyprland**. Target: Arch Linux and EndeavourOS. This is a desktop shell, not a distribution, ISO or replacement package manager.
+
+**Status: v0.1.0-preview.1, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
+
+## Start alongside KDE
+
+From the project directory:
+
+```sh
+./scripts/check-deps
+./scripts/doctor
+./scripts/nothing-start --check
+./scripts/dev
+```
+
+`dev` starts an explicitly configured nested Hyprland under a private development D-Bus session. It uses `.dev/config/settings.json` and `.dev/logs/`. It does not read/write your existing Hyprland configuration, start plasmashell, import activation variables into the KDE session, install packages or change the default login session. The parent desktop remains KDE/KWin; Hyprland is a nested compositor window, not a second compositor for the same physical seat. Nested mode deliberately disables libseat seat acquisition so it cannot take the DRM seat from KDE.
+
+**Exit the nested session:** Super+Shift+Escape while it has focus, close its host window, or Ctrl+C in the terminal that launched it. KDE may intercept some Super shortcuts; click the Nothing Shell launcher button if necessary. Never use a global `pkill Hyprland`/`pkill quickshell` command to clean up.
+
+Minimum implementation target: **Hyprland 0.57+ (Lua API), Quickshell 0.3.2+, Qt 6**, Python 3, GLib/GIO, Kitty. Dolphin is the file manager shortcut. The exact tested dependency versions and limitations are in [docs/VERIFICATION.md](docs/VERIFICATION.md).
+
+## Implemented foundation
+
+- One desktop background layer and one floating panel per connected screen, using Wayland layer-shell; panel exclusivity leaves room for application windows.
+- Original monochrome vector background and iconography; dark/light themes and five accents.
+- Application discovery from desktop entries, ranked multiword search (case/diacritic insensitive), categories, favorites, recent applications with a clear action, mouse selection and keyboard navigation.
+- Desktop entries launched by **GLib/GIO**, including its Exec parsing, field-code processing, working directories and terminal handling. Entry text is never evaluated as a shell command. Launch errors remain visible in the launcher.
+- Adaptive panel with a moving numeric workspace strip: the active workspace among 1–10 stays visible, including on compact layouts. Clicking the active workspace (or right-clicking a workspace button) opens the full picker; number keys work inside it. Running-window activation and display hotplug lifecycle handling remain wired to Hyprland.
+- Live NetworkManager, PipeWire, UPower and StatusNotifier integrations from Quickshell; missing services show an unavailable state. Volume and mute controls are functional when a sink exists. Tray activation/context menus use StatusNotifier/DBusMenu.
+- Standalone private-bus session, managed polkit/portal companions, explicit hyprlock configuration, basic notifications/DND/history and guarded session/power menu. See [v0.1 release notes](docs/RELEASE-0.1.md) for scope and unverified native paths.
+- Minute-aligned 12/24-hour clock/date, optional large desktop clock and date, and optional favorite-app shortcuts on wide panels. No per-frame desktop polling; hiding the desktop clock stops its clock timer.
+- Preferences for palette, accent, top/bottom panel, height, favorite shortcuts, clock format/visibility, interface motion, reduced motion and recent-app privacy. Atomic, validated, versioned JSON with a lock for concurrent updates. Reset preserves the original file.
+- Explicit development launcher, dependency checks, read-only config verification, reversible user installation and a staged Wayland session entry.
+
+System indicators and window-management actions are wired to real services. Their behavior with live D-Bus services, an actual Hyprland compositor, monitor hotplug and hardware still needs integration testing. Offscreen tests do not prove Wayland focus, layer exclusivity, rendering performance or hardware behavior.
+
+## Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| Super+Space | Toggle application launcher |
+| Super+Comma | Toggle foundation preferences |
+| Super+Ctrl+R | Request restart of this Nothing Shell shell only |
+| Super+Enter | Kitty |
+| Super+E | Dolphin |
+| Super+L | Lock this session with hyprlock |
+| Super+Q | Close focused window |
+| Super+V | Toggle floating/tiling for focused window |
+| Super+F | Toggle fullscreen |
+| Super+1…0 | Workspace 1…10 |
+| Super+Shift+1…0 | Move window to workspace |
+| Super+arrows | Directional window focus |
+| Super+left/right mouse drag | Move/resize a window |
+| Alt+Shift | English/Ukrainian keyboard layout |
+| Super+Shift+Escape | Exit this Hyprland session |
+
+Inside launcher search: Up/Down select, Page Up/Down jump through results, Enter launches, Escape closes, Ctrl+D toggles the selected favorite, and Ctrl+1/2/3 selects All/Favorites/Recent. Exact/prefix name matches rank above keyword matches; query words can appear in a different order.
+
+These configure Hyprland; Nothing Shell does not replace the compositor's window manager. The default workflow uses dwindle tiling plus individual floating windows. Full Desktop/Developer profiles are Milestone 3 work.
+
+## Tests
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+The tests use temporary configuration/data/runtime directories. They cover corruption preservation, defaults/migration, concurrent updates, GIO argument handling, the real QML launcher/preferences/status modules, light/dark palette updates, reduced motion, favorites/recents, installer conflicts, uninstall preservation, QML parsing and Hyprland's configuration validator. Socket capability is reported separately; a skip is not a successful live compositor test.
+
+To render the real components in a test window (no Wayland layer-shell):
+
+```sh
+NOTHING_SHELL_ROOT="$PWD" NOTHING_SHELL_CONFIG_HOME="$PWD/.dev/config" \
+QT_QUICK_CONTROLS_STYLE=Basic quickshell -p test-shell.qml
+```
+
+The harness exits after rendering. `NOTHING_SHELL_CAPTURE=/absolute/path.png` optionally saves a frame. This is a test harness for the same modules, not an alternative implementation or a substitute for the real desktop.
+
+## Installation and recovery
+
+See [docs/INSTALL.md](docs/INSTALL.md). No installation or login-manager modification happens merely by checking out or testing this repository.
+
+## Architecture
+
+| Directory | Responsibility |
+|---|---|
+| `shell/` | Screen lifecycle, layer-shell surfaces, popup keyboard focus, IPC |
+| `components/` | Accessible buttons, surfaces and typography |
+| `modules/` | Panel, launcher, desktop, system panel, foundation preferences |
+| `services/` | Settings queue, app model, Hyprland and system services |
+| `nothing/` | Typed Python configuration, GIO launch and install utilities |
+| `themes/` | Shared design tokens and motion preferences |
+| `assets/` | Original SVGs; no proprietary Nothing art |
+| `hypr/` | Separate Lua compositor configuration |
+| `session/` | Wayland session template |
+| `scripts/` | Development, diagnostics, installation and CLI |
+| `tests/` | Automated tests, native QML harness |
+| `docs/` | Setup, verification, design and roadmap |
+
+There is no Python background polling service. The Python launch supervisor waits for the compositor without a polling loop; configuration and app-launch helpers are transient. Qt service bindings are event driven. The clock updates once per minute and the wallpaper repaints only on geometry/theme changes. The notification expiry timer runs only while expiring notifications or a toast exist; companion lifetime is event-driven through pidfd. Noto Sans and DejaVu Sans Mono are requested from system fonts (with Qt fallback); proprietary Nothing fonts and bundled commercial artwork are not used.
+
+## Next milestones
+
+See [docs/ROADMAP.md](docs/ROADMAP.md). Comprehensive quick settings, wallpaper selection, widget framework, overview, profiles, automatic idle-lock policy and full settings application are **not implemented**. The v0.1 preview adds basic notifications, explicit locking and source/Arch packaging; their live acceptance remains pending. There are no decorative buttons claiming to provide them.
+
+MIT license for original project code and assets; dependencies retain their own licenses. Nothing Shell is an independent project with no affiliation to Nothing, KDE, Hyprland or the distributions.
+
+
+## Foundation recovery tools
+
+`./scripts/doctor` checks supported versions, runs a minimal real Quickshell config in a temporary offscreen environment, detects Quickshell/Qt build warnings and checks socket capabilities. `--json` prints a report containing no preferences, recent app history or raw logs. It never installs packages or enables services. Exit 2 means a required capability is blocked; this is not a successful live-session test.
+
+The launcher closes only after confirmed helper success. Settings/history operations share one ordered queue, so a late app-launch response cannot overwrite a newer preference. Failure to save recent history after a successful launch is a warning rather than a false app-launch failure. Settings locks time out instead of waiting forever; malformed helper responses preserve the previous state and release the queue.
+
+Lazy popup panels have an error screen with **Retry panel** and **Close** if their QML module fails to load. This does not protect against syntax errors in startup imports or compositor failures. Super+Ctrl+R invokes `scripts/restart-shell` inside Hyprland; it selects only this project's Quickshell config, waits for its endpoint to disappear and starts with duplicate protection. The command is tested with isolated executable fixtures; its live compositor behavior remains part of the acceptance gate.
+
+
+## Compact panels and clock preferences
+
+The panel adjusts to its logical Qt width. Compact layouts shorten the clock and reduce labels while retaining launcher, sound/status and preferences access. The workspace strip shows one, three or five numeric workspaces centered around the current one; use the full picker for workspaces outside that strip. It prefers the active workspace reported for the panel’s monitor. This per-monitor service binding still requires live multi-monitor verification.
+
+Favorite app shortcuts use the existing launcher favorites (up to three to six visible on wide panels, depending on width). They use the same GIO launch/error path as the launcher. Extra favorites remain available in the launcher. The tray has a bounded horizontal viewport instead of pushing controls offscreen; it can be dragged sideways, and focusing a tray item brings it into view.
+
+Preferences add **Show favorite app shortcuts**, **Show date**, **12/24-hour clock** and **Show the large desktop clock**. Preferences and the workspace picker are scrollable on short windows, with a persistent themed scrollbar when content overflows. New version-1 fields receive defaults when reading older configurations; existing values are preserved and the file is not rewritten just by reading it.
+
+Offscreen geometry tests cover widths 480–3840 logical pixels with a synthetic dense tray/favorites list and both clock formats. These are layout checks, not measurements of native 4K rendering speed or hardware services.
+
+
+## Renamed from NEXUS
+
+The public name, source folder, new commands, session entry, IPC target and default installation/configuration paths now use **Nothing Shell** / `nothing-shell`. Use `scripts/nothing-start`, `scripts/nothingctl` and `NOTHING_SHELL_*` environment variables. The old project folder is a compatibility symlink in this workspace; old `nexus-start` / `nexusctl` command wrappers remain available.
+
+If the new default settings file does not exist, the configuration reader can load the previous `~/.config/nexus-shell/settings.json` without changing it. The next explicit save copies the validated settings to `~/.config/nothing-shell/settings.json`; the old file is preserved. An explicit legacy `NEXUS_CONFIG_HOME` is also honored. Development `.dev/` settings stay with the renamed project directory. Previously installed copies are not rewritten automatically; their own installer remains the uninstall path for those old copies.
+
+For the first computer test, stay inside KDE Wayland, run `scripts/doctor`, resolve any missing dependencies or Quickshell/Qt build mismatch, then run `scripts/dev`. This is a nested experimental test, not a default login-session replacement. Leave with Super+Shift+Escape or Ctrl+C in the launching terminal.
+
+
+## Companion Desktop Studio
+
+The repository distribution can also include `studio/`, the existing Ukrainian desktop-customization app, with Nothing Shell v0.1 bundled under **Інше → Nothing Shell**. Launch it with `./studio/run.sh --studio` after installing its PySide6 dependency. It supports checking, testing, installing and removing the local preview. Its system-session registration action shows the exact single-file change and requests administrator authorization. It does not switch the default login session.
+
+See [v0.1 release notes](docs/RELEASE-0.1.md) before installing an independent session. The bundled archive contains only the standalone shell; the repository's Studio source is separate to avoid recursive release bundles.
+
+
+First preview artifacts are available under [releases/v0.1.0-preview.1](releases/v0.1.0-preview.1/). This is a source preview; Native Wayland acceptance remains pending.

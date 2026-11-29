@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Isolated launch, explicit compositor config, private development D-Bus session."""
+from __future__ import annotations
+import argparse,json,os,shlex,shutil,signal,subprocess,sys
+from datetime import datetime
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+
+sys.path.insert(0,str(ROOT))
+from nothing.session import build_environment,stop_group
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    group=parser.add_mutually_exclusive_group()
+    group.add_argument('--nested',action='store_true',help='default: private nested development session')
+    group.add_argument('--session',action='store_true',help='separate login session; refuses to replace an active compositor')
+    group.add_argument('--shell-only',action='store_true',help='run the UI in an existing Hyprland session, explicitly')
+    parser.add_argument('--check',action='store_true',help='verify dependencies and Lua config without launching')
+    parser.add_argument('--dry-run',action='store_true')
+    args=parser.parse_args()
+    if os.geteuid()==0:parser.error('Nothing Shell must not run as root.')
+    nested=not(args.session or args.shell_only)
+    env=build_environment(ROOT,nested)
+    if args.session:
+        env['NOTHING_SHELL_SESSION_KIND']='standalone'
+        env['NOTHING_SHELL_PRIVATE_BUS']='1'
+        env['XDG_CURRENT_DESKTOP']='NothingShell:Hyprland'
+        env['XDG_CONFIG_DIRS']=str(ROOT/'session/xdg')+':'+os.environ.get('XDG_CONFIG_DIRS','/etc/xdg')
+        for key in ('DBUS_SESSION_BUS_ADDRESS','DBUS_STARTER_ADDRESS','DBUS_STARTER_BUS_TYPE','DESKTOP_STARTUP_ID','XDG_ACTIVATION_TOKEN'):
+            env.pop(key,None)
+        for key in ('HYPRLAND_NO_SD_VARS','HYPRLAND_NO_SD_NOTIFY','HYPRLAND_NO_SD_TARGET'):env[key]='1'
+    if nested:env['NOTHING_SHELL_PRIVATE_BUS']='1'
+    if args.check:
+        deps=subprocess.run([sys.executable,str(ROOT/'scripts/check-deps')]+(['--session'] if args.session else []),env=env)
+        if deps.returncode:return deps.returncode
+        return subprocess.run(['Hyprland','--verify-config','-c',str(ROOT/'hypr/hyprland.lua')],env=env).returncode
+    if args.session and any(os.environ.get(k) for k in ('WAYLAND_DISPLAY','DISPLAY','HYPRLAND_INSTANCE_SIGNATURE')):
+        parser.error('--session is for a login manager/TTY. Use --nested inside KDE.')
+    if args.shell_only and not os.environ.get('HYPRLAND_INSTANCE_SIGNATURE'):parser.error('--shell-only requires an existing Hyprland session.')
+    if nested and not os.environ.get('WAYLAND_DISPLAY'):parser.error('--nested requires a running parent Wayland desktop.')
+    command=['quickshell','--no-duplicate','-p',str(ROOT)] if args.shell_only else ['Hyprland','-c',str(ROOT/'hypr/hyprland.lua')]
+    if nested or args.session:command=['dbus-run-session','--',*command]
+    if args.dry_run:
+        print(json.dumps({'command':command,'config':env.get('NOTHING_SHELL_CONFIG_HOME','XDG_CONFIG_HOME/nothing-shell'),'compositorConfig':str(ROOT/'hypr/hyprland.lua'),'privateBus':nested or args.session},indent=2));return 0
+    for executable in (command[0],'quickshell','Hyprland'):
+        if not shutil.which(executable):parser.error('Missing '+executable+'. Run scripts/check-deps for the installation plan.')
+    if args.session and not args.dry_run:
+        if subprocess.run([sys.executable,str(ROOT/'scripts/check-deps'),'--session'],env=env).returncode:return 1
+    state=Path(env['NOTHING_SHELL_DEV_HOME'])/'logs' if nested else Path(os.environ.get('XDG_STATE_HOME',str(Path.home()/'.local/state')))/'nothing-shell'
+    state.mkdir(parents=True,exist_ok=True,mode=0o700)
+    log_path=state/(datetime.now().strftime('%Y%m%d-%H%M%S-%f')+'.log')
+    print('Nothing Shell log: '+str(log_path),flush=True)
+    with log_path.open('w') as log:
+        child=subprocess.Popen(command,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+        interrupted=False
+        class StopRequested(Exception):pass
+        def stop(signum,frame):
+            raise StopRequested()
+        signal.signal(signal.SIGINT,stop);signal.signal(signal.SIGTERM,stop)
+        try:child.wait()
+        except StopRequested:interrupted=True
+        finally:
+            # No polling loop. Ignore repeated interrupts only during bounded cleanup.
+            signal.signal(signal.SIGINT,signal.SIG_IGN);signal.signal(signal.SIGTERM,signal.SIG_IGN)
+        result=stop_group(child)
+        code=child.returncode if child.returncode is not None else 1
+        if interrupted:code=130
+    if code and not interrupted:
+        print('Session failed ('+str(code)+'). Inspect '+str(log_path),file=sys.stderr)
+        print('Run scripts/doctor for dependency and socket diagnostics.',file=sys.stderr)
+        for line in log_path.read_text(errors='replace').splitlines()[-6:]:print(line,file=sys.stderr)
+    return code
+if __name__=='__main__':
+    try:sys.exit(main())
+    except (OSError,subprocess.TimeoutExpired) as exc:
+        print('Nothing Shell launch failed: '+str(exc)+'\nRun scripts/doctor for diagnostics.',file=sys.stderr);sys.exit(2)

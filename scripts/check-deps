@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Read-only dependency diagnostics. Never installs packages or changes services."""
+import argparse,json,os,re,shutil,subprocess,sys
+from pathlib import Path
+REQUIRED={'Hyprland':'hyprland (>=0.57, Lua API)','hyprctl':'hyprland','quickshell':'quickshell (>=0.3.2)','python3':'python','dbus-run-session':'dbus','kitty':'kitty','gio':'glib2'}
+OPTIONAL={'dolphin':'dolphin','wpctl':'wireplumber','brightnessctl':'brightnessctl','hyprlock':'hyprlock (before using this as a daily session)','xdg-desktop-portal-hyprland':'xdg-desktop-portal-hyprland'}
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--json',action='store_true');parser.add_argument('--session',action='store_true');args=parser.parse_args()
+    required={name:{'found':bool(shutil.which(name)),'package':package} for name,package in REQUIRED.items()}
+    if args.session:
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+        from nothing.session_services import service_plan
+        for item in service_plan():required[item['name']]={'found':item['available'],'package':'polkit-kde-agent / xdg-desktop-portal and backends'}
+        for name in ('gdbus','hyprlock'):required[name]={'found':bool(shutil.which(name)),'package':'glib2 / hyprlock'}
+    optional={name:bool(shutil.which(name) or name=='xdg-desktop-portal-hyprland' and Path('/usr/lib/xdg-desktop-portal-hyprland').exists()) for name in OPTIONAL}
+    warnings=[]
+    if required['Hyprland']['found']:
+        result=subprocess.run(['Hyprland','--version'],capture_output=True,text=True,timeout=10)
+        match=re.search(r'Hyprland (\d+)\.(\d+)',result.stdout)
+        if not match or tuple(map(int,match.groups()))<(0,57):required['Hyprland']['found']=False
+    if required['quickshell']['found']:
+        result=subprocess.run(['quickshell','--version'],capture_output=True,text=True,timeout=10)
+        match=re.search(r'quickshell\s+(\d+)\.(\d+)\.(\d+)',result.stdout,re.I)
+        if match and tuple(map(int,match.groups()))<(0,3,2):required['quickshell']['found']=False
+        if 'must be rebuilt' in result.stdout+result.stderr:warnings.append('Installed Quickshell was built against another Qt version. Rebuild/update quickshell before real-session testing.')
+    if not os.environ.get('WAYLAND_DISPLAY'):warnings.append('No parent Wayland session: nested development requires a Wayland desktop.')
+    out={'required':required,'optional':optional,'warnings':warnings}
+    if args.json:print(json.dumps(out,indent=2))
+    else:
+        for key,value in required.items():print(('OK      ' if value['found'] else 'MISSING ')+key+' — '+value['package'])
+        for message in warnings:print('WARNING '+message)
+        print('Optional: '+', '.join(name for name,found in optional.items() if not found))
+        print('Arch dependency plan: sudo pacman -S --needed hyprland quickshell qt6-declarative qt6-wayland glib2 dbus kitty dolphin')
+        print('No packages or services have been changed.')
+    return int(any(not row['found'] for row in required.values()))
+if __name__=='__main__':sys.exit(main())

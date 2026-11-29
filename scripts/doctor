@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""Diagnose dependencies and nested-session capabilities without modifying the desktop."""
+import argparse,json,sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from nothing.diagnostics import collect,report
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--json',action='store_true',help='print a shareable report without settings/history, addresses or logs')
+args=parser.parse_args();data=report(collect())
+if args.json:print(json.dumps(data,indent=2))
+else:
+    for check in data['checks']:
+        print(f"{check['status'].upper():7} {check['name']}: {check['message']}")
+        if check['remedy']:print('        '+check['remedy'])
+    print('No packages, desktop configuration or services have been changed.')
+sys.exit(0 if data['readyForNestedTest'] else 2)

@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Small JSON CLI used by the QML shell; argv is never sent to a shell."""
+from pathlib import Path
+import argparse,json,os,sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from nothing import config
+from nothing.launch import launch
+
+def response(data):
+    data['releaseVersion']=(Path(__file__).resolve().parents[1]/'VERSION').read_text().strip()
+    print(json.dumps(data))
+
+def main():
+    parser=argparse.ArgumentParser()
+    sub=parser.add_subparsers(dest='command',required=True)
+    cfg=sub.add_parser('config');cfg.add_argument('action',choices=['get','set','reset']);cfg.add_argument('key',nargs='?');cfg.add_argument('value',nargs='?')
+    run=sub.add_parser('launch');run.add_argument('desktop_id')
+    actions=sub.add_parser('session');actions.add_argument('action',choices=['capabilities','lock','logout','suspend','reboot','poweroff']);actions.add_argument('--confirm',action='store_true')
+    args=parser.parse_args()
+    try:
+        if args.command=='session':
+            from nothing.actions import capabilities,perform
+            if args.action=='capabilities':response({'capabilities':capabilities()})
+            else:perform(args.action,Path(__file__).resolve().parents[1],confirmed=args.confirm);response({'okay':True})
+            return 0
+        if args.command=='launch':
+            launch(args.desktop_id)
+            try:data=config.recent(args.desktop_id)
+            except (config.ConfigError,OSError) as exc:
+                response({'launched':True,'warning':str(exc)});return 0
+            response({'launched':True,'config':data});return 0
+        if args.action=='get':data=config.read()
+        elif args.action=='reset':data=config.reset()
+        else:
+            if args.key is None or args.value is None:raise ValueError('config set requires a key and JSON value.')
+            data=config.change(args.key,json.loads(args.value))
+        response({'config':data});return 0
+    except (ValueError,OSError,RuntimeError) as exc:
+        response({'error':str(exc)});return 1
+if __name__=='__main__':sys.exit(main())

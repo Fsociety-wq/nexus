@@ -1,0 +1,98 @@
+import QtQuick
+import QtQuick.Layouts
+import Quickshell
+import "../themes"
+import "../services"
+import "../services/PanelLayout.js" as PanelLayout
+import "../components"
+
+Rectangle {
+    id: desktop
+    color: Theme.background
+    readonly property bool clockVisible: clockBlock.visible
+    // Static vector geometry: no continuous wallpaper animation or shader polling.
+    Canvas {
+        anchors.fill: parent
+        property color lineColor: Theme.border
+        onLineColorChanged: requestPaint()
+        onWidthChanged: requestPaint()
+        onHeightChanged: requestPaint()
+        onPaint: {
+            const c = getContext('2d');
+            c.reset();
+            c.strokeStyle = lineColor;
+            c.lineWidth = 1;
+            const cx = width * .72, cy = height * .56, r = Math.min(width, height) * .3;
+            c.beginPath();
+            c.arc(cx, cy, r, -Math.PI * .75, Math.PI * .75);
+            c.stroke();
+            c.beginPath();
+            c.arc(cx, cy, r * .76, -Math.PI * .75, Math.PI * .75);
+            c.stroke();
+            c.fillStyle = lineColor;
+            for (let y = 0; y < 12; y++)
+                for (let x = 0; x < 15; x++) {
+                    c.beginPath();
+                    c.arc(cx - r * .65 + x * 18, cy - r * .45 + y * 18, 1, 0, Math.PI * 2);
+                    c.fill();
+                }
+        }
+    }
+    Rectangle {
+        width: 10
+        height: 10
+        radius: 5
+        color: Theme.accent
+        x: parent.width * .72
+        y: parent.height * .28
+    }
+    ColumnLayout {
+        id: clockBlock
+        visible: Settings.values.showDesktopClock
+        anchors.left: parent.left
+        anchors.leftMargin: Math.max(40, parent.width * .065)
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 16
+        Caption {
+            text: 'N O T H I N G   /   S H E L L'
+            font.family: Theme.mono
+            font.pixelSize: 13
+        }
+        Text {
+            text: Qt.formatDateTime(clock.date, PanelLayout.timePattern(Settings.values.clockFormat))
+            color: Theme.text
+            font.family: Theme.mono
+            font.pixelSize: Math.min(100, desktop.width * .085)
+            font.weight: Font.Light
+        }
+        Caption {
+            text: Qt.formatDateTime(clock.date, 'dddd, d MMMM')
+            font.pixelSize: 16
+        }
+        Rectangle {
+            color: Theme.accent
+            Layout.preferredWidth: 42
+            Layout.preferredHeight: 3
+            radius: 2
+        }
+        Caption {
+            text: 'SPACE TO THINK.\nSUPER + SPACE  /  APPLICATIONS'
+            font.family: Theme.mono
+            lineHeight: 1.7
+            font.pixelSize: 10
+        }
+    }
+    SystemClock {
+        id: clock
+        enabled: Settings.values.showDesktopClock
+        precision: SystemClock.Minutes
+    }
+    Caption {
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.margins: 30
+        text: '01 / FOUNDATION'
+        font.family: Theme.mono
+        font.pixelSize: 10
+    }
+}

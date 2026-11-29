@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Id": "local.seasonal.dotline",
+    "Name": "Dotline · Nothing-inspired",
+    "Description": "Original monochrome theme with red accents, inspired by Nothing OS. Independent project.",
+    "Version": "2.0.0",
+    "License": "MIT",
+    "Authors": [
+      {
+        "Name": "Desktop Studio"
+      }
+    ]
+  },
+  "KPackageStructure": "Plasma/LookAndFeel"
+}

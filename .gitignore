@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.dev/
+.pytest_cache/
+coverage/
+*.log
+core
+core.*
+
+dist/

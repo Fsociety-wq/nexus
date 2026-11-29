@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+from pathlib import Path
+import argparse,os,sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from nothing.install import install,uninstall
+p=argparse.ArgumentParser(description='Install Nothing Shell locally; never modifies /usr or the default session.')
+p.add_argument('--prefix',type=Path,default=Path.home()/'.local');p.add_argument('--uninstall',action='store_true');p.add_argument('--dry-run',action='store_true')
+a=p.parse_args()
+if os.geteuid()==0:p.error('Use this installer as your regular user.')
+try:
+    if a.dry_run:
+        print(('Remove managed files under ' if a.uninstall else 'Install app, two wrappers, and a staged Wayland session under ')+str(a.prefix));sys.exit(0)
+    if a.uninstall:
+        kept=uninstall(a.prefix);print('Removed unchanged managed files. User settings are preserved.')
+        for path in kept:print('Preserved modified file: '+path)
+    else:
+        entry=install(Path(__file__).resolve().parents[1],a.prefix)
+        print('Local installation ready. Run '+str(a.prefix/'bin/nothing-shell')+' to nest inside KDE.')
+        print('Staged session entry: '+str(entry))
+        print('SDDM normally reads /usr/share/wayland-sessions. This script does not register there, change defaults, or enable services. See docs/INSTALL.md.')
+except (OSError,ValueError) as exc:p.exit(1,str(exc)+'\n')

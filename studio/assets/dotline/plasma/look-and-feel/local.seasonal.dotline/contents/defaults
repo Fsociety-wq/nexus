@@ -1,0 +1,15 @@
+[kdeglobals][KDE]
+widgetStyle=Breeze
+
+[kdeglobals][General]
+ColorScheme=SeasonalDotline
+
+[kdeglobals][Icons]
+Theme=seasonal-dotline
+
+[plasmarc][Theme]
+name=seasonal-dotline
+
+[kwinrc][org.kde.kdecoration2]
+library=org.kde.breeze
+theme=Breeze

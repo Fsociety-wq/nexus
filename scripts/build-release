@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""Build a reproducible source bundle; exclude personal configs, caches and Git data."""
+import gzip,hashlib,io,json,os,re,sys,tarfile
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from nothing.install import PAYLOAD
+version=(ROOT/'VERSION').read_text().strip()
+if not re.fullmatch(r'[0-9A-Za-z.+-]+',version):sys.exit('Invalid release version.')
+out=Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'dist';out.mkdir(parents=True,exist_ok=True)
+name='nothing-shell-'+version;archive=out/(name+'.tar.gz')
+entries=[]
+for relative in (*PAYLOAD,'tests','test-shell.qml','functional-test.qml','recovery-test.qml','panel-test.qml','session-test.qml'):
+    source=ROOT/relative
+    if not source.exists():continue
+    for path in sorted(source.rglob('*')) if source.is_dir() else [source]:
+        if any(part in ('__pycache__','.dev','.git','dist') for part in path.relative_to(ROOT).parts) or path.suffix=='.pyc':continue
+        if path.is_symlink():sys.exit('Symlink is not allowed in a release: '+str(path))
+        if path.is_file():entries.append(path)
+with archive.open('wb') as raw,gzip.GzipFile(filename='',mode='wb',fileobj=raw,mtime=0) as compressed,tarfile.open(fileobj=compressed,mode='w') as tar:
+    for path in sorted(set(entries)):
+        data=path.read_bytes();item=tarfile.TarInfo(name+'/'+path.relative_to(ROOT).as_posix())
+        item.size=len(data);item.mtime=0;item.mode=0o755 if os.access(path,os.X_OK) else 0o644
+        tar.addfile(item,io.BytesIO(data))
+digest=hashlib.sha256(archive.read_bytes()).hexdigest()
+metadata={'version':version,'archive':archive.name,'sha256':digest,'channel':'preview','nativeAcceptance':'pending'}
+(out/'release.json').write_text(json.dumps(metadata,indent=2)+'\n')
+(out/(archive.name+'.sha256')).write_text(digest+'  '+archive.name+'\n')
+template=ROOT/'packaging/arch/PKGBUILD.in'
+if template.exists():(out/'PKGBUILD').write_text(template.read_text().replace('@VERSION@',version.replace('-','_')).replace('@ARCHIVE@',archive.name).replace('@DIRECTORY@',name).replace('@SHA256@',digest))
+print(json.dumps(metadata))

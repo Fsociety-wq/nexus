@@ -1,0 +1,59 @@
+import QtQuick
+import Quickshell
+import "../modules"
+import "../services"
+import "../themes"
+
+ShellRoot {
+    FloatingWindow {
+        id: window
+        implicitWidth: 1280
+        implicitHeight: 800
+        visible: true
+        color: Theme.background
+        Item {
+            id: view
+            anchors.fill: parent
+            DesktopSurface {
+                anchors.fill: parent
+            }
+            BarContent {
+                id: bar
+                x: 12
+                y: 8
+                width: parent.width - 24
+                height: 60
+                hostWindow: window
+            }
+            Rectangle {
+                id: card
+                width: 680
+                height: Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'workspaces' ? 380 : 640
+                anchors.centerIn: parent
+                color: Theme.surface
+                radius: 20
+                border.color: Theme.border
+                Loader {
+                    id: page
+                    anchors.fill: parent
+                    anchors.margins: 24
+                    source: Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'settings' ? '../modules/Preferences.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'workspaces' ? '../modules/WorkspacePicker.qml' : '../modules/Launcher.qml'
+                }
+            }
+        }
+        Timer {
+            interval: 1500
+            running: true
+            onTriggered: {
+                console.log('NOTHING_SHELL_HARNESS_READY apps=' + Apps.entries.length + ' theme=' + Theme.dark);
+                if (Quickshell.env('NOTHING_SHELL_CAPTURE'))
+                    view.grabToImage(result => {
+                        result.saveToFile(Quickshell.env('NOTHING_SHELL_CAPTURE'));
+                        Qt.quit();
+                    });
+                else
+                    Qt.quit();
+            }
+        }
+    }
+}

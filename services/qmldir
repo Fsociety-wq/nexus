@@ -1,0 +1,5 @@
+singleton Settings 1.0 Settings.qml
+singleton Apps 1.0 Apps.qml
+singleton Desktop 1.0 Desktop.qml
+singleton SystemStatus 1.0 SystemStatus.qml
+singleton Notices 1.0 Notices.qml

@@ -1,0 +1,12 @@
+{
+  "KPackageStructure": "KWin/Effect",
+  "KPlugin": {
+    "Id": "seasonal-dotline-motion", "Name": "Dotline Motion",
+    "Description": "Original gentle window and dialog transitions for Dotline",
+    "Version": "1.0.0", "License": "MIT", "EnabledByDefault": false,
+    "Category": "Window Open/Close Animation", "Authors": [{"Name": "Desktop Studio"}]
+  },
+  "X-Plasma-API": "javascript",
+  "X-KWin-Exclusive-Category": "toplevel-open-close-animation",
+  "X-KDE-Ordering": 59
+}

@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Live M1 smoke gate. Run in a normal KDE Wayland terminal, outside a socket sandbox."""
+import json,os,signal,socket,subprocess,sys,tempfile,time
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+
+def run(command,env=None):
+    p=subprocess.run(command,env=env,capture_output=True,text=True,timeout=5)
+    if p.returncode:raise RuntimeError(p.stderr.strip() or p.stdout.strip() or str(command))
+    return p.stdout
+
+def main():
+    if not os.environ.get('WAYLAND_DISPLAY'):print('SKIP: run inside KDE Wayland.');return 77
+    # Check capability before starting a compositor. A denial is a skip, not a pass.
+    with tempfile.TemporaryDirectory() as d:
+        probe=socket.socket(socket.AF_UNIX)
+        try:probe.bind(str(Path(d)/'probe'))
+        except PermissionError:print('SKIP: Unix socket creation is blocked; run outside the execution sandbox.');return 77
+        finally:probe.close()
+    before={p.name for p in (Path(os.environ['XDG_RUNTIME_DIR'])/'hypr').glob('*')}
+    process=subprocess.Popen([sys.executable,str(ROOT/'scripts/nothing-start'),'--nested'],start_new_session=True)
+    signature=None
+    try:
+        deadline=time.monotonic()+30
+        while time.monotonic()<deadline:
+            if process.poll() is not None:raise RuntimeError('Nested launcher exited; inspect .dev/logs.')
+            fresh=[p for p in (Path(os.environ['XDG_RUNTIME_DIR'])/'hypr').glob('*') if p.name not in before and (p/'hyprland.lock').exists()]
+            if len(fresh)==1:
+                signature=fresh[0].name;break
+            time.sleep(.2)
+        if not signature:raise RuntimeError('Could not identify a unique new nested compositor instance.')
+        ctl=['hyprctl','-i',signature]
+        env=os.environ.copy();env['HYPRLAND_INSTANCE_SIGNATURE']=signature
+        lock=Path(os.environ['XDG_RUNTIME_DIR'])/'hypr'/signature/'hyprland.lock'
+        lines=lock.read_text().splitlines()
+        if len(lines)<2:raise RuntimeError('Nested compositor lock does not contain a Wayland socket.')
+        env['WAYLAND_DISPLAY']=lines[1]
+        ipc=['quickshell','ipc','-p',str(ROOT),'call','nothing']
+        health=None
+        while time.monotonic()<deadline:
+            try:
+                health=json.loads(run([*ipc,'health'],env))
+                if health['hyprland'] and health['settingsReady'] and not health.get('settingsPending',False) and health['screens']>0:break
+            except (RuntimeError,ValueError):pass
+            time.sleep(.2)
+        if not health or not health['hyprland'] or not health['settingsReady']:raise RuntimeError('Nothing Shell shell did not become ready.')
+        if health['error']:raise RuntimeError(health['error'])
+        if not health['apps']:raise RuntimeError('No desktop applications discovered.')
+        run([*ctl,'dispatch','hl.dsp.focus({workspace=2})'])
+        time.sleep(.3)
+        active=json.loads(run([*ctl,'-j','activeworkspace']))
+        if active.get('id')!=2:raise RuntimeError('Workspace dispatcher did not activate workspace 2.')
+        run([*ipc,'launcher'],env)
+        if json.loads(run([*ipc,'health'],env)).get('page')!='launcher':raise RuntimeError('Launcher IPC did not open the panel.')
+        run([*ipc,'close'],env)
+        if json.loads(run([*ipc,'health'],env)).get('page')!='':raise RuntimeError('Close IPC did not close the panel.')
+        errors=run([*ctl,'configerrors']).strip()
+        if errors and errors!='ok':raise RuntimeError('Hyprland config errors: '+errors)
+        print('PASS: nested compositor, shell IPC, desktop entries, settings, screens and workspace switching.')
+        print('Still perform docs/VERIFICATION.md manual checks for focus/keyboard, tray, audio, hotplug and actual performance.')
+        return 0
+    except (RuntimeError,OSError,ValueError,subprocess.TimeoutExpired) as exc:
+        print('FAIL: '+str(exc),file=sys.stderr);return 1
+    finally:
+        # nothing-start forwards termination only to its own private compositor group.
+        process.terminate()
+        try:process.wait(timeout=6)
+        except subprocess.TimeoutExpired:os.killpg(process.pid,signal.SIGKILL)
+if __name__=='__main__':sys.exit(main())

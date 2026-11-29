@@ -1,0 +1,155 @@
+{
+  "checked": "2026-11-28",
+  "fonts": [
+    {
+      "id": "jetbrains",
+      "family": "JetBrains Mono",
+      "repo": "JetBrains/JetBrainsMono",
+      "package": "ttf-jetbrains-mono",
+      "description": "Моноширинний шрифт для термінала й коду.",
+      "license": "OFL-1.1 / умови у джерелі"
+    },
+    {
+      "id": "firacode",
+      "family": "Fira Code",
+      "repo": "tonsky/FiraCode",
+      "package": "ttf-fira-code",
+      "description": "Моноширинний шрифт із програмістськими лігатурами.",
+      "license": "OFL-1.1 / умови у джерелі"
+    },
+    {
+      "id": "inter",
+      "family": "Inter",
+      "repo": "rsms/inter",
+      "package": "inter-font",
+      "description": "Читабельний шрифт для інтерфейсу.",
+      "license": "OFL-1.1 / умови у джерелі"
+    },
+    {
+      "id": "sourcecode",
+      "family": "Source Code Pro",
+      "repo": "adobe-fonts/source-code-pro",
+      "package": "adobe-source-code-pro-fonts",
+      "description": "Стриманий моноширинний шрифт Adobe.",
+      "license": "OFL-1.1 / умови у джерелі"
+    },
+    {
+      "id": "plex",
+      "family": "IBM Plex Sans",
+      "repo": "IBM/plex",
+      "package": "ttf-ibm-plex",
+      "description": "Родина Sans, Serif і Mono з підтримкою багатьох мов.",
+      "license": "OFL-1.1 / умови у джерелі"
+    },
+    {
+      "id": "iosevka",
+      "family": "Iosevka",
+      "repo": "be5invis/Iosevka",
+      "package": "ttc-iosevka",
+      "description": "Компактний шрифт для коду та терміналів.",
+      "license": "OFL-1.1 / умови у джерелі"
+    },
+    {
+      "id": "noto",
+      "family": "Noto Sans",
+      "repo": "notofonts/notofonts.github.io",
+      "package": "noto-fonts",
+      "description": "Універсальна родина з широким мовним покриттям.",
+      "license": "OFL-1.1 / умови у джерелі"
+    },
+    {
+      "id": "nerd",
+      "family": "JetBrainsMono Nerd Font",
+      "repo": "ryanoasis/nerd-fonts",
+      "package": "ttf-jetbrains-mono-nerd",
+      "description": "JetBrains Mono з додатковими символами Nerd Fonts.",
+      "license": "OFL-1.1 / умови у джерелі"
+    }
+  ],
+  "theme_analysis": [
+    {
+      "id": "catppuccin-kde",
+      "name": "Catppuccin KDE",
+      "repo": "catppuccin/kde",
+      "status": "adapter",
+      "analysis": "Є адаптер майстра; залежності й варіант перевіряються до застосування."
+    },
+    {
+      "id": "whitesur-kde",
+      "name": "WhiteSur KDE",
+      "repo": "vinceliuice/WhiteSur-kde",
+      "status": "adapter",
+      "analysis": "Є адаптер майстра; залежності й варіант перевіряються до застосування."
+    },
+    {
+      "id": "orchis-kde",
+      "name": "Orchis KDE",
+      "repo": "vinceliuice/Orchis-kde",
+      "status": "adapter",
+      "analysis": "Є адаптер майстра; залежності й варіант перевіряються до застосування."
+    },
+    {
+      "id": "layan-kde",
+      "name": "Layan KDE",
+      "repo": "vinceliuice/Layan-kde",
+      "status": "adapter",
+      "analysis": "Є адаптер майстра; залежності й варіант перевіряються до застосування."
+    },
+    {
+      "id": "fluent-kde",
+      "name": "Fluent KDE",
+      "repo": "vinceliuice/Fluent-kde",
+      "status": "modern",
+      "analysis": "metadata.json містить категорію Global Themes (Plasma 6)."
+    },
+    {
+      "id": "colloid-kde",
+      "name": "Colloid KDE",
+      "repo": "vinceliuice/Colloid-kde",
+      "status": "modern",
+      "analysis": "Глобальний пакет має сучасний metadata.json; сумісність окремих компонентів перевіряється під час встановлення."
+    },
+    {
+      "id": "mactahoe-theme",
+      "name": "MacTahoe KDE Theme",
+      "repo": "vinceliuice/MacTahoe-kde",
+      "status": "modern",
+      "analysis": "metadata.json явно позначає Global Themes (Plasma 6)."
+    },
+    {
+      "id": "lavanda-kde",
+      "name": "Lavanda KDE",
+      "repo": "vinceliuice/Lavanda-kde",
+      "status": "modern",
+      "analysis": "metadata.json явно позначає Global Themes (Plasma 6)."
+    },
+    {
+      "id": "sweet-kde",
+      "name": "Sweet · класична версія",
+      "repo": "EliverLara/Sweet-kde",
+      "status": "legacy",
+      "analysis": "Корінь репозиторію містить metadata.desktop без metadata.json. Автоматичне застосування як теми Plasma 6 вимкнене."
+    },
+    {
+      "id": "nordic-kde",
+      "name": "Nordic · класична версія",
+      "repo": "EliverLara/Nordic-kde",
+      "status": "legacy",
+      "analysis": "Корінь репозиторію містить metadata.desktop без metadata.json. Для Plasma 6 потрібен сумісний порт."
+    },
+    {
+      "id": "materia-kde",
+      "name": "Materia KDE · Plasma 5",
+      "repo": "PapirusDevelopmentTeam/materia-kde",
+      "status": "legacy",
+      "analysis": "README прямо описує Plasma 5. Автоматичне застосування до Plasma 6 вимкнене."
+    },
+    {
+      "id": "monterey-kde",
+      "name": "Monterey KDE · перевір сумісність",
+      "repo": "vinceliuice/Monterey-kde",
+      "status": "legacy",
+      "analysis": "Очікуваний сучасний metadata.json глобального пакета не знайдений. Лише каталог та інструкція автора."
+    }
+  ]
+}

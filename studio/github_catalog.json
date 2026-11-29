@@ -1,0 +1,685 @@
+{
+  "checked": "2026-11-28",
+  "entries": [
+    {
+      "id": "catppuccin-kde",
+      "name": "Catppuccin KDE",
+      "repo": "catppuccin/kde",
+      "environment": "KDE",
+      "kind": "Тема",
+      "description": "Пастельна палітра: Latte, Frappé, Macchiato й Mocha. Кольори, оформлення Plasma та декорації.",
+      "requirements": "KDE Plasma; для 5.27 і нижче автор пропонує старий реліз v0.2.5. Для твого Plasma 6 дивись поточний README.",
+      "license": "MIT",
+      "preview": "https://raw.githubusercontent.com/catppuccin/kde/main/Resources/LookAndFeel/Catppuccin-Mocha-Global/contents/previews/fullscreenpreview.jpg",
+      "colors": [
+        "#1e1e2e",
+        "#cba6f7",
+        "#89b4fa",
+        "#f5c2e7"
+      ],
+      "screenshots": [
+        {
+          "name": "Mocha · темна тема",
+          "local": "catppuccin-mocha.jpg",
+          "url": "https://raw.githubusercontent.com/catppuccin/kde/main/Resources/LookAndFeel/Catppuccin-Mocha-Global/contents/previews/fullscreenpreview.jpg",
+          "source": "https://raw.githubusercontent.com/catppuccin/kde/main/Resources/LookAndFeel/Catppuccin-Mocha-Global/contents/previews/fullscreenpreview.jpg"
+        },
+        {
+          "name": "Latte · світла тема",
+          "local": "catppuccin-latte.jpg",
+          "url": "https://raw.githubusercontent.com/catppuccin/kde/main/Resources/LookAndFeel/Catppuccin-Latte-Global/contents/previews/fullscreenpreview.jpg",
+          "source": "https://raw.githubusercontent.com/catppuccin/kde/main/Resources/LookAndFeel/Catppuccin-Latte-Global/contents/previews/fullscreenpreview.jpg"
+        }
+      ],
+      "arch_note": "Тема для KDE на Arch та інших дистрибуціях"
+    },
+    {
+      "id": "whitesur-kde",
+      "name": "WhiteSur KDE",
+      "repo": "vinceliuice/WhiteSur-kde",
+      "environment": "KDE",
+      "kind": "Тема",
+      "description": "Оформлення у стилі macOS: світлий і темний варіанти, Kvantum, кольори та глобальна тема.",
+      "requirements": "KDE Plasma та рекомендований Kvantum. Сумісність окремих компонентів із версією Plasma перевір у README.",
+      "license": "GPL-3.0",
+      "preview": "https://raw.githubusercontent.com/vinceliuice/WhiteSur-kde/master/preview-dark.png",
+      "colors": [
+        "#222433",
+        "#87c7ff",
+        "#bca0ee",
+        "#f2f5ff"
+      ],
+      "screenshots": [
+        {
+          "name": "Темний варіант",
+          "local": "whitesur-dark.png",
+          "url": "https://raw.githubusercontent.com/vinceliuice/WhiteSur-kde/master/preview-dark.png",
+          "source": "https://raw.githubusercontent.com/vinceliuice/WhiteSur-kde/master/preview-dark.png"
+        },
+        {
+          "name": "Світлий варіант",
+          "local": "whitesur-light.png",
+          "url": "https://raw.githubusercontent.com/vinceliuice/WhiteSur-kde/master/preview.png",
+          "source": "https://raw.githubusercontent.com/vinceliuice/WhiteSur-kde/master/preview.png"
+        }
+      ],
+      "arch_note": "Тема для KDE на Arch та інших дистрибуціях"
+    },
+    {
+      "id": "orchis-kde",
+      "name": "Orchis KDE",
+      "repo": "vinceliuice/Orchis-kde",
+      "environment": "KDE",
+      "kind": "Тема",
+      "description": "М’яке Material-подібне оформлення, світлі й темні компоненти для Plasma, Aurorae та Kvantum.",
+      "requirements": "KDE Plasma; автор рекомендує Kvantum і Tela Circle. Підтримку своєї версії Plasma перевір у README.",
+      "license": "GPL-3.0",
+      "preview": "https://raw.githubusercontent.com/vinceliuice/Orchis-kde/main/plasma/look-and-feel/com.github.vinceliuice.Orchis-dark/contents/previews/fullscreenpreview.jpg",
+      "colors": [
+        "#20232c",
+        "#9c94e8",
+        "#8ad6d0",
+        "#f0ecff"
+      ],
+      "screenshots": [
+        {
+          "name": "Orchis Dark",
+          "local": "orchis-dark.jpg",
+          "url": "https://raw.githubusercontent.com/vinceliuice/Orchis-kde/main/plasma/look-and-feel/com.github.vinceliuice.Orchis-dark/contents/previews/fullscreenpreview.jpg",
+          "source": "https://raw.githubusercontent.com/vinceliuice/Orchis-kde/main/plasma/look-and-feel/com.github.vinceliuice.Orchis-dark/contents/previews/fullscreenpreview.jpg"
+        }
+      ],
+      "arch_note": "Тема для KDE на Arch та інших дистрибуціях"
+    },
+    {
+      "id": "blacksuan-dots",
+      "name": "Plasma Round · Blacksuan19",
+      "repo": "Blacksuan19/Dotfiles",
+      "environment": "KDE",
+      "kind": "Повні dotfiles",
+      "description": "Готовий Plasma 6/CachyOS-сетап із тайлінгом Krohnkite, Darkly та профілем konsave.",
+      "requirements": "Arch/CachyOS, Plasma 6, GNU Stow, konsave та залежності з README. Профіль змінює панелі, скорочення клавіш і правила вікон.",
+      "license": "Дивись репозиторій",
+      "preview": "https://raw.githubusercontent.com/Blacksuan19/Dotfiles/master/screens/preview.png",
+      "colors": [
+        "#172526",
+        "#add6bd",
+        "#e9d2a8",
+        "#e6efec"
+      ],
+      "screenshots": [
+        {
+          "name": "Робочий стіл автора",
+          "local": "",
+          "url": "https://raw.githubusercontent.com/Blacksuan19/Dotfiles/master/screens/preview.png",
+          "source": "https://raw.githubusercontent.com/Blacksuan19/Dotfiles/master/screens/preview.png"
+        }
+      ],
+      "arch_note": "Профіль для Arch / CachyOS"
+    },
+    {
+      "id": "hyde",
+      "name": "HyDE",
+      "repo": "HyDE-Project/HyDE",
+      "environment": "Hyprland",
+      "kind": "Повне середовище",
+      "description": "Велика колекція тем і повністю налаштоване середовище на Hyprland для Arch.",
+      "requirements": "Окрема сесія Hyprland. Це не тема KDE: інсталятор також змінює системні компоненти. Актуальні вимоги — у документації автора.",
+      "license": "GPL-3.0",
+      "preview": "",
+      "colors": [
+        "#181825",
+        "#c79bf0",
+        "#8ddac6",
+        "#f4b6c9"
+      ],
+      "screenshots": [
+        {
+          "name": "Catppuccin Mocha",
+          "local": "hyde-mocha.png",
+          "url": "https://raw.githubusercontent.com/HyDE-Project/HyDE/master/Source/assets/theme_mocha_1.png",
+          "source": "https://raw.githubusercontent.com/HyDE-Project/HyDE/master/Source/assets/theme_mocha_1.png"
+        },
+        {
+          "name": "Frosted Glass",
+          "local": "hyde-frosted.png",
+          "url": "https://raw.githubusercontent.com/HyDE-Project/HyDE/master/Source/assets/theme_frosted_1.png",
+          "source": "https://raw.githubusercontent.com/HyDE-Project/HyDE/master/Source/assets/theme_frosted_1.png"
+        }
+      ],
+      "arch_note": "Профіль для Arch / CachyOS"
+    },
+    {
+      "id": "end4",
+      "name": "end-4 · illogical-impulse",
+      "repo": "end-4/dots-hyprland",
+      "environment": "Hyprland",
+      "kind": "Повні dotfiles",
+      "description": "Material-подібний робочий стіл із Quickshell, панелями й віджетами.",
+      "requirements": "Окрема сесія Hyprland та Quickshell. Вимоги до версії Hyprland змінюються — звірся з README перед установленням.",
+      "license": "GPL-3.0",
+      "preview": "",
+      "colors": [
+        "#202329",
+        "#a8c7fa",
+        "#c2e7d8",
+        "#e1e3e1"
+      ],
+      "screenshots": [
+        {
+          "name": "Панелі та віджети",
+          "local": "",
+          "url": "https://github.com/user-attachments/assets/5d4e7d07-d0b4-4406-a4c9-ed7ba90e3fe4",
+          "source": "https://github.com/user-attachments/assets/5d4e7d07-d0b4-4406-a4c9-ed7ba90e3fe4"
+        },
+        {
+          "name": "Вікна та керування",
+          "local": "",
+          "url": "https://github.com/user-attachments/assets/c51bed8b-3670-4d4c-9074-873be224fb8e",
+          "source": "https://github.com/user-attachments/assets/c51bed8b-3670-4d4c-9074-873be224fb8e"
+        }
+      ],
+      "arch_note": "Профіль для Arch / CachyOS"
+    },
+    {
+      "id": "tahoe-kde",
+      "name": "macOS Tahoe · KDE",
+      "repo": "asmindev/tahoe-dotfiles",
+      "environment": "KDE",
+      "kind": "Повні dotfiles",
+      "description": "Профіль Arch/CachyOS з macOS-подібним доком, світлим і темним оформленням та матовими іконками.",
+      "requirements": "KDE Plasma 6 / Wayland, Arch або CachyOS; Darkly, Klassy та залежності з README. Повний профіль змінює панелі й налаштування програм.",
+      "license": "Дивись репозиторій",
+      "preview": "https://raw.githubusercontent.com/asmindev/tahoe-dotfiles/main/docs/screenshots/dock.png",
+      "colors": [
+        "#14222d",
+        "#8fcaff",
+        "#a9d4ce",
+        "#edf6ff"
+      ],
+      "screenshots": [
+        {
+          "name": "Плаваючий док",
+          "local": "tahoe-dock.png",
+          "url": "https://raw.githubusercontent.com/asmindev/tahoe-dotfiles/main/docs/screenshots/dock.png",
+          "source": "https://raw.githubusercontent.com/asmindev/tahoe-dotfiles/main/docs/screenshots/dock.png"
+        },
+        {
+          "name": "Матові іконки · темний варіант",
+          "local": "tahoe-frosted.png",
+          "url": "https://raw.githubusercontent.com/asmindev/tahoe-dotfiles/main/docs/screenshots/settings-frosted-dark.png",
+          "source": "https://raw.githubusercontent.com/asmindev/tahoe-dotfiles/main/docs/screenshots/settings-frosted-dark.png"
+        }
+      ],
+      "arch_note": "Профіль для Arch / CachyOS"
+    },
+    {
+      "id": "layan-kde",
+      "name": "Layan KDE",
+      "repo": "vinceliuice/Layan-kde",
+      "environment": "KDE",
+      "kind": "Тема",
+      "description": "Пласке оформлення з м’якими кольорами, темами Aurorae/Kvantum та компонентами Plasma.",
+      "requirements": "KDE Plasma, рекомендований Kvantum і Tela Icons. Підтримку компонентів своєю версією Plasma перевір у README.",
+      "license": "GPL-3.0",
+      "preview": "https://raw.githubusercontent.com/vinceliuice/Layan-kde/master/plasma/look-and-feel/com.github.vinceliuice.Layan/contents/previews/fullscreenpreview.jpg",
+      "colors": [
+        "#292c3e",
+        "#9c9bdd",
+        "#8ad8dc",
+        "#edf0ff"
+      ],
+      "screenshots": [
+        {
+          "name": "Робочий стіл Layan",
+          "local": "layan.jpg",
+          "url": "https://raw.githubusercontent.com/vinceliuice/Layan-kde/master/plasma/look-and-feel/com.github.vinceliuice.Layan/contents/previews/fullscreenpreview.jpg",
+          "source": "https://raw.githubusercontent.com/vinceliuice/Layan-kde/master/plasma/look-and-feel/com.github.vinceliuice.Layan/contents/previews/fullscreenpreview.jpg"
+        }
+      ],
+      "arch_note": "Тема для KDE на Arch та інших дистрибуціях"
+    },
+    {
+      "id": "kool-dots",
+      "name": "KooL’s Dots · LinuxBeginnings",
+      "repo": "LinuxBeginnings/Hyprland-Dots",
+      "environment": "Hyprland",
+      "kind": "Повні dotfiles",
+      "description": "Продовження KooL’s Hyprland Dots: налаштовані панелі, меню та компоненти для окремої Hyprland-сесії.",
+      "requirements": "Hyprland і залежності з інструкції для своєї дистрибуції. Це конфіги, а не готовий набір усіх пакетів. Вимоги до масштабу та моніторів перевір у README.",
+      "license": "GPL-3.0",
+      "preview": "https://raw.githubusercontent.com/LinuxBeginnings/Hyprland-Dots/main/assets/silvia_wlogout_preview.png",
+      "colors": [
+        "#091b30",
+        "#6bb3ff",
+        "#b9d7ff",
+        "#f0f6ff"
+      ],
+      "screenshots": [
+        {
+          "name": "Silvia · меню завершення сеансу",
+          "local": "kool-menu.png",
+          "url": "https://raw.githubusercontent.com/LinuxBeginnings/Hyprland-Dots/main/assets/silvia_wlogout_preview.png",
+          "source": "https://raw.githubusercontent.com/LinuxBeginnings/Hyprland-Dots/main/assets/silvia_wlogout_preview.png"
+        }
+      ],
+      "arch_note": "Профіль для Arch / CachyOS"
+    },
+    {
+      "id": "ml4w",
+      "name": "ML4W OS · Hyprland",
+      "repo": "mylinuxforwork/dotfiles",
+      "environment": "Hyprland",
+      "kind": "Повне середовище",
+      "description": "Налаштований Hyprland для Arch-подібних систем з адаптивними Material-палітрами та власними засобами налаштування.",
+      "requirements": "Окрема сесія Hyprland. Актуальні способи встановлення та залежності наведені на сайті й у README автора.",
+      "license": "GPL-3.0",
+      "preview": "https://ml4w.com/os/screen-217.jpg",
+      "colors": [
+        "#1e2532",
+        "#a9c7fa",
+        "#bedeca",
+        "#f0f4fc"
+      ],
+      "screenshots": [
+        {
+          "name": "Робочий стіл ML4W",
+          "local": "",
+          "url": "https://ml4w.com/os/screen-217.jpg",
+          "source": "https://ml4w.com/os/screen-217.jpg"
+        },
+        {
+          "name": "Другий приклад автора",
+          "local": "",
+          "url": "https://ml4w.com/os/screen-217-2.jpg",
+          "source": "https://ml4w.com/os/screen-217-2.jpg"
+        }
+      ],
+      "arch_note": "Профіль для Arch / CachyOS"
+    },
+    {
+      "id": "fluent-kde",
+      "name": "Fluent KDE",
+      "repo": "vinceliuice/Fluent-kde",
+      "environment": "KDE",
+      "kind": "Тема",
+      "description": "Сучасне Fluent-оформлення з кольоровими акцентами.",
+      "requirements": "KDE Plasma та залежності з README. metadata.json містить категорію Global Themes (Plasma 6).",
+      "license": "GPL-3.0",
+      "preview": "https://raw.githubusercontent.com/vinceliuice/Fluent-kde/master/plasma/look-and-feel/com.github.vinceliuice.Fluent-dark/contents/previews/fullscreenpreview.jpg",
+      "colors": [
+        "#202338",
+        "#b6a2ef",
+        "#91d4f2",
+        "#edf2ff"
+      ],
+      "screenshots": [
+        {
+          "name": "Приклад автора",
+          "local": "",
+          "url": "https://raw.githubusercontent.com/vinceliuice/Fluent-kde/master/plasma/look-and-feel/com.github.vinceliuice.Fluent-dark/contents/previews/fullscreenpreview.jpg",
+          "source": "https://github.com/vinceliuice/Fluent-kde"
+        }
+      ],
+      "compatibility": "modern",
+      "analysis": "metadata.json містить категорію Global Themes (Plasma 6)."
+    },
+    {
+      "id": "colloid-kde",
+      "name": "Colloid KDE",
+      "repo": "vinceliuice/Colloid-kde",
+      "environment": "KDE",
+      "kind": "Тема",
+      "description": "Спокійний мінімалізм, світлі й темні варіанти, Kvantum.",
+      "requirements": "KDE Plasma та залежності з README. Глобальний пакет має сучасний metadata.json; сумісність окремих компонентів перевіряється під час встановлення.",
+      "license": "GPL-3.0",
+      "preview": "https://raw.githubusercontent.com/vinceliuice/Colloid-kde/master/Screenshot_dark.png",
+      "colors": [
+        "#202338",
+        "#b6a2ef",
+        "#91d4f2",
+        "#edf2ff"
+      ],
+      "screenshots": [
+        {
+          "name": "Приклад автора",
+          "local": "",
+          "url": "https://raw.githubusercontent.com/vinceliuice/Colloid-kde/master/Screenshot_dark.png",
+          "source": "https://github.com/vinceliuice/Colloid-kde"
+        }
+      ],
+      "compatibility": "modern",
+      "analysis": "Глобальний пакет має сучасний metadata.json; сумісність окремих компонентів перевіряється під час встановлення."
+    },
+    {
+      "id": "mactahoe-theme",
+      "name": "MacTahoe KDE Theme",
+      "repo": "vinceliuice/MacTahoe-kde",
+      "environment": "KDE",
+      "kind": "Тема",
+      "description": "Тема macOS Tahoe: світлий і темний варіанти та компоненти Plasma.",
+      "requirements": "KDE Plasma та залежності з README. metadata.json явно позначає Global Themes (Plasma 6).",
+      "license": "GPL-3.0",
+      "preview": "https://raw.githubusercontent.com/vinceliuice/MacTahoe-kde/master/plasma/look-and-feel/com.github.vinceliuice.MacTahoe-Dark/contents/previews/fullscreenpreview.jpg",
+      "colors": [
+        "#202338",
+        "#b6a2ef",
+        "#91d4f2",
+        "#edf2ff"
+      ],
+      "screenshots": [
+        {
+          "name": "Приклад автора",
+          "local": "",
+          "url": "https://raw.githubusercontent.com/vinceliuice/MacTahoe-kde/master/plasma/look-and-feel/com.github.vinceliuice.MacTahoe-Dark/contents/previews/fullscreenpreview.jpg",
+          "source": "https://github.com/vinceliuice/MacTahoe-kde"
+        }
+      ],
+      "compatibility": "modern",
+      "analysis": "metadata.json явно позначає Global Themes (Plasma 6)."
+    },
+    {
+      "id": "lavanda-kde",
+      "name": "Lavanda KDE",
+      "repo": "vinceliuice/Lavanda-kde",
+      "environment": "KDE",
+      "kind": "Тема",
+      "description": "Лавандова палітра й варіант Sea, темні та світлі компоненти.",
+      "requirements": "KDE Plasma та залежності з README. metadata.json явно позначає Global Themes (Plasma 6).",
+      "license": "GPL-3.0",
+      "preview": "https://raw.githubusercontent.com/vinceliuice/Lavanda-kde/master/Screenshot_dark.png",
+      "colors": [
+        "#202338",
+        "#b6a2ef",
+        "#91d4f2",
+        "#edf2ff"
+      ],
+      "screenshots": [
+        {
+          "name": "Приклад автора",
+          "local": "",
+          "url": "https://raw.githubusercontent.com/vinceliuice/Lavanda-kde/master/Screenshot_dark.png",
+          "source": "https://github.com/vinceliuice/Lavanda-kde"
+        }
+      ],
+      "compatibility": "modern",
+      "analysis": "metadata.json явно позначає Global Themes (Plasma 6)."
+    },
+    {
+      "id": "sweet-kde",
+      "name": "Sweet · класична версія",
+      "repo": "EliverLara/Sweet-kde",
+      "environment": "KDE",
+      "kind": "Тема",
+      "description": "Темна тема з яскравими рожево-фіолетовими акцентами.",
+      "requirements": "KDE Plasma та залежності з README. Корінь репозиторію містить metadata.desktop без metadata.json. Автоматичне застосування як теми Plasma 6 вимкнене.",
+      "license": "GPL-3.0",
+      "preview": "https://raw.githubusercontent.com/EliverLara/Sweet-kde/master/preview/preview.png",
+      "colors": [
+        "#202338",
+        "#b6a2ef",
+        "#91d4f2",
+        "#edf2ff"
+      ],
+      "screenshots": [
+        {
+          "name": "Приклад автора",
+          "local": "",
+          "url": "https://raw.githubusercontent.com/EliverLara/Sweet-kde/master/preview/preview.png",
+          "source": "https://github.com/EliverLara/Sweet-kde"
+        }
+      ],
+      "compatibility": "legacy",
+      "analysis": "Корінь репозиторію містить metadata.desktop без metadata.json. Автоматичне застосування як теми Plasma 6 вимкнене."
+    },
+    {
+      "id": "nordic-kde",
+      "name": "Nordic · класична версія",
+      "repo": "EliverLara/Nordic-kde",
+      "environment": "KDE",
+      "kind": "Тема",
+      "description": "Холодна Nord-палітра для прихильників спокійного оформлення.",
+      "requirements": "KDE Plasma та залежності з README. Корінь репозиторію містить metadata.desktop без metadata.json. Для Plasma 6 потрібен сумісний порт.",
+      "license": "GPL-3.0",
+      "preview": "https://raw.githubusercontent.com/EliverLara/Nordic-kde/master/preview/preview.png",
+      "colors": [
+        "#202338",
+        "#b6a2ef",
+        "#91d4f2",
+        "#edf2ff"
+      ],
+      "screenshots": [
+        {
+          "name": "Приклад автора",
+          "local": "",
+          "url": "https://raw.githubusercontent.com/EliverLara/Nordic-kde/master/preview/preview.png",
+          "source": "https://github.com/EliverLara/Nordic-kde"
+        }
+      ],
+      "compatibility": "legacy",
+      "analysis": "Корінь репозиторію містить metadata.desktop без metadata.json. Для Plasma 6 потрібен сумісний порт."
+    },
+    {
+      "id": "materia-kde",
+      "name": "Materia KDE · Plasma 5",
+      "repo": "PapirusDevelopmentTeam/materia-kde",
+      "environment": "KDE",
+      "kind": "Тема",
+      "description": "Material-подібний комплект компонентів і кольорів.",
+      "requirements": "KDE Plasma та залежності з README. README прямо описує Plasma 5. Автоматичне застосування до Plasma 6 вимкнене.",
+      "license": "GPL-3.0",
+      "preview": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/materia-kde/master/preview.png",
+      "colors": [
+        "#202338",
+        "#b6a2ef",
+        "#91d4f2",
+        "#edf2ff"
+      ],
+      "screenshots": [
+        {
+          "name": "Приклад автора",
+          "local": "",
+          "url": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/materia-kde/master/preview.png",
+          "source": "https://github.com/PapirusDevelopmentTeam/materia-kde"
+        }
+      ],
+      "compatibility": "legacy",
+      "analysis": "README прямо описує Plasma 5. Автоматичне застосування до Plasma 6 вимкнене."
+    },
+    {
+      "id": "monterey-kde",
+      "name": "Monterey KDE · перевір сумісність",
+      "repo": "vinceliuice/Monterey-kde",
+      "environment": "KDE",
+      "kind": "Тема",
+      "description": "macOS Monterey-подібне оформлення та Kvantum.",
+      "requirements": "KDE Plasma та залежності з README. Очікуваний сучасний metadata.json глобального пакета не знайдений. Лише каталог та інструкція автора.",
+      "license": "GPL-3.0",
+      "preview": "https://raw.githubusercontent.com/vinceliuice/Monterey-kde/master/plasma/look-and-feel/com.github.vinceliuice.Monterey-dark/contents/previews/fullscreenpreview.jpg",
+      "colors": [
+        "#202338",
+        "#b6a2ef",
+        "#91d4f2",
+        "#edf2ff"
+      ],
+      "screenshots": [
+        {
+          "name": "Приклад автора",
+          "local": "",
+          "url": "https://raw.githubusercontent.com/vinceliuice/Monterey-kde/master/plasma/look-and-feel/com.github.vinceliuice.Monterey-dark/contents/previews/fullscreenpreview.jpg",
+          "source": "https://github.com/vinceliuice/Monterey-kde"
+        }
+      ],
+      "compatibility": "legacy",
+      "analysis": "Очікуваний сучасний metadata.json глобального пакета не знайдений. Лише каталог та інструкція автора."
+    },
+    {
+      "id": "papirus-icons",
+      "name": "Papirus",
+      "repo": "PapirusDevelopmentTeam/papirus-icon-theme",
+      "environment": "KDE",
+      "kind": "Іконки",
+      "description": "Набір іконок Papirus для програм, папок і компонентів робочого столу.",
+      "requirements": "Незалежний набір іконок. Потрібні базові теми, перелічені автором; відсутні іконки можуть братися з Inherits.",
+      "license": "GPL-3.0",
+      "preview": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/preview.png",
+      "colors": [
+        "#18283d",
+        "#8bcaff",
+        "#d1b6f6",
+        "#f0f6ff"
+      ],
+      "screenshots": [
+        {
+          "name": "Іконки автора",
+          "local": "",
+          "url": "https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-icon-theme/master/preview.png",
+          "source": "https://github.com/PapirusDevelopmentTeam/papirus-icon-theme"
+        }
+      ],
+      "icon_dark": "Papirus-Dark",
+      "icon_light": "Papirus",
+      "compatibility": "icons"
+    },
+    {
+      "id": "tela-icons",
+      "name": "Tela",
+      "repo": "vinceliuice/Tela-icon-theme",
+      "environment": "KDE",
+      "kind": "Іконки",
+      "description": "Набір іконок Tela для програм, папок і компонентів робочого столу.",
+      "requirements": "Незалежний набір іконок. Потрібні базові теми, перелічені автором; відсутні іконки можуть братися з Inherits.",
+      "license": "GPL-3.0",
+      "preview": "https://raw.githubusercontent.com/vinceliuice/Tela-icon-theme/master/tela-dark.png",
+      "colors": [
+        "#18283d",
+        "#8bcaff",
+        "#d1b6f6",
+        "#f0f6ff"
+      ],
+      "screenshots": [
+        {
+          "name": "Іконки автора",
+          "local": "",
+          "url": "https://raw.githubusercontent.com/vinceliuice/Tela-icon-theme/master/tela-dark.png",
+          "source": "https://github.com/vinceliuice/Tela-icon-theme"
+        }
+      ],
+      "icon_dark": "Tela-dark",
+      "icon_light": "Tela",
+      "compatibility": "icons"
+    },
+    {
+      "id": "tela-circle-icons",
+      "name": "Tela Circle",
+      "repo": "vinceliuice/Tela-circle-icon-theme",
+      "environment": "KDE",
+      "kind": "Іконки",
+      "description": "Набір іконок Tela Circle для програм, папок і компонентів робочого столу.",
+      "requirements": "Незалежний набір іконок. Потрібні базові теми, перелічені автором; відсутні іконки можуть братися з Inherits.",
+      "license": "GPL-3.0",
+      "preview": "https://raw.githubusercontent.com/vinceliuice/Tela-circle-icon-theme/master/preview.png",
+      "colors": [
+        "#18283d",
+        "#8bcaff",
+        "#d1b6f6",
+        "#f0f6ff"
+      ],
+      "screenshots": [
+        {
+          "name": "Іконки автора",
+          "local": "",
+          "url": "https://raw.githubusercontent.com/vinceliuice/Tela-circle-icon-theme/master/preview.png",
+          "source": "https://github.com/vinceliuice/Tela-circle-icon-theme"
+        }
+      ],
+      "icon_dark": "Tela-circle-dark",
+      "icon_light": "Tela-circle",
+      "compatibility": "icons"
+    },
+    {
+      "id": "colloid-icons",
+      "name": "Colloid Icons",
+      "repo": "vinceliuice/Colloid-icon-theme",
+      "environment": "KDE",
+      "kind": "Іконки",
+      "description": "Набір іконок Colloid Icons для програм, папок і компонентів робочого столу.",
+      "requirements": "Незалежний набір іконок. Потрібні базові теми, перелічені автором; відсутні іконки можуть братися з Inherits.",
+      "license": "GPL-3.0",
+      "preview": "https://raw.githubusercontent.com/vinceliuice/Colloid-icon-theme/master/preview.png",
+      "colors": [
+        "#18283d",
+        "#8bcaff",
+        "#d1b6f6",
+        "#f0f6ff"
+      ],
+      "screenshots": [
+        {
+          "name": "Іконки автора",
+          "local": "",
+          "url": "https://raw.githubusercontent.com/vinceliuice/Colloid-icon-theme/master/preview.png",
+          "source": "https://github.com/vinceliuice/Colloid-icon-theme"
+        }
+      ],
+      "icon_dark": "Colloid-dark",
+      "icon_light": "Colloid",
+      "compatibility": "icons"
+    },
+    {
+      "id": "fluent-icons",
+      "name": "Fluent Icons",
+      "repo": "vinceliuice/Fluent-icon-theme",
+      "environment": "KDE",
+      "kind": "Іконки",
+      "description": "Набір іконок Fluent Icons для програм, папок і компонентів робочого столу.",
+      "requirements": "Незалежний набір іконок. Потрібні базові теми, перелічені автором; відсутні іконки можуть братися з Inherits.",
+      "license": "GPL-3.0",
+      "preview": "https://raw.githubusercontent.com/vinceliuice/Fluent-icon-theme/master/fluent-icon.jpg",
+      "colors": [
+        "#18283d",
+        "#8bcaff",
+        "#d1b6f6",
+        "#f0f6ff"
+      ],
+      "screenshots": [
+        {
+          "name": "Іконки автора",
+          "local": "",
+          "url": "https://raw.githubusercontent.com/vinceliuice/Fluent-icon-theme/master/fluent-icon.jpg",
+          "source": "https://github.com/vinceliuice/Fluent-icon-theme"
+        }
+      ],
+      "icon_dark": "Fluent-dark",
+      "icon_light": "Fluent",
+      "compatibility": "icons"
+    },
+    {
+      "id": "whitesur-icons",
+      "name": "WhiteSur Icons",
+      "repo": "vinceliuice/WhiteSur-icon-theme",
+      "environment": "KDE",
+      "kind": "Іконки",
+      "description": "Набір іконок WhiteSur Icons для програм, папок і компонентів робочого столу.",
+      "requirements": "Незалежний набір іконок. Потрібні базові теми, перелічені автором; відсутні іконки можуть братися з Inherits.",
+      "license": "GPL-3.0",
+      "preview": "https://raw.githubusercontent.com/vinceliuice/WhiteSur-icon-theme/master/preview.png",
+      "colors": [
+        "#18283d",
+        "#8bcaff",
+        "#d1b6f6",
+        "#f0f6ff"
+      ],
+      "screenshots": [
+        {
+          "name": "Іконки автора",
+          "local": "",
+          "url": "https://raw.githubusercontent.com/vinceliuice/WhiteSur-icon-theme/master/preview.png",
+          "source": "https://github.com/vinceliuice/WhiteSur-icon-theme"
+        }
+      ],
+      "icon_dark": "WhiteSur-dark",
+      "icon_light": "WhiteSur",
+      "compatibility": "icons"
+    }
+  ]
+}

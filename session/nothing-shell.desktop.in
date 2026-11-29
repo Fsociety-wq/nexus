@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Nothing Shell (experimental)
+Comment=Independent Quickshell desktop on Hyprland
+Type=Application
+Exec=@SESSION_EXEC@
+DesktopNames=Hyprland;NothingShell;

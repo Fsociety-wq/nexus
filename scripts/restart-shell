@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+"""Restart only the Nothing Shell shell selected by this project's configuration path."""
+import os,subprocess,sys,time
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from nothing.session import build_environment
+if os.geteuid()==0:sys.exit('Nothing Shell must not run as root.')
+if not os.environ.get('HYPRLAND_INSTANCE_SIGNATURE'):sys.exit('Run this inside the Nothing Shell Hyprland session, not the parent KDE terminal.')
+try:
+    # A missing/crashed shell has no endpoint. --no-duplicate protects the second launch.
+    result=subprocess.run(['quickshell','ipc','-p',str(ROOT),'call','nothing','quit'],capture_output=True,text=True,timeout=3)
+    if result.returncode not in (0,1):print('Previous shell endpoint is unavailable; attempting a guarded start.',file=sys.stderr)
+    deadline=time.monotonic()+4
+    while True:
+        probe=subprocess.run(['quickshell','ipc','-p',str(ROOT),'call','nothing','health'],capture_output=True,text=True,timeout=2)
+        if probe.returncode:break
+        if time.monotonic()>=deadline:sys.exit('The current Nothing Shell shell is still running; no duplicate was started.')
+        time.sleep(.1)
+    env=build_environment(ROOT,False)
+    state=Path(env['NOTHING_SHELL_DEV_HOME'])/'logs' if env.get('NOTHING_SHELL_SESSION_KIND')=='nested' else Path(os.environ.get('XDG_STATE_HOME',str(Path.home()/'.local/state')))/'nothing-shell'
+    state.mkdir(parents=True,exist_ok=True)
+    with (state/'shell-recovery.log').open('a') as log:
+        process=subprocess.Popen(['quickshell','--no-duplicate','-p',str(ROOT)],env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+    print('Nothing Shell restart requested. Log: '+str(state/'shell-recovery.log'))
+except (OSError,subprocess.TimeoutExpired) as exc:sys.exit('Cannot restart shell: '+str(exc))

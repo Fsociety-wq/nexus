@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "theme": "dark",
+  "accent": "#ef655b",
+  "panelPosition": "top",
+  "panelHeight": 60,
+  "animations": "balanced",
+  "reducedMotion": false,
+  "doNotDisturb": false,
+  "showPinnedApps": true,
+  "showDesktopClock": true,
+  "showPanelDate": true,
+  "clockFormat": "24h",
+  "favorites": [
+    "kitty",
+    "org.kde.dolphin",
+    "firefox"
+  ],
+  "recents": [],
+  "rememberRecents": true
+}

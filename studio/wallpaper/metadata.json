@@ -1,0 +1,9 @@
+{
+  "KPackageStructure": "Plasma/Wallpaper",
+  "KPlugin": {
+    "Id": "local.seasonal.studio", "Name": "Пори року · Живі шпалери",
+    "Description": "Сяйво, зоряне небо, неоновий дощ і власні GIF або відео",
+    "Version": "1.0", "License": "MIT", "Authors": [{"Name": "Seasonal Studio"}]
+  },
+  "X-KDE-ParentApp": "org.kde.plasmashell"
+}

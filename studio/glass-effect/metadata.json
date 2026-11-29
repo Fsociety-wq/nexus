@@ -1,0 +1,10 @@
+{
+  "KPackageStructure": "KWin/Effect",
+  "KPlugin": {
+    "Id": "seasonal-glass", "Name": "Пори року · Скляні вікна",
+    "Description": "Прозорість активних і фонових вікон із винятком для повноекранних програм",
+    "Version": "1.0", "License": "MIT", "EnabledByDefault": false,
+    "Authors": [{"Name": "Seasonal Studio"}]
+  },
+  "X-Plasma-API": "javascript", "X-KDE-Ordering": 49
+}

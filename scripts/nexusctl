@@ -1,0 +1,3 @@
+#!/bin/sh
+# Compatibility entry point for the previous project name.
+exec python3 "$(dirname "$0")/nothingctl" "$@"
