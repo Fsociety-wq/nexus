@@ -1,4 +1,4 @@
-# Nothing Shell 0.1.0-preview.1
+# Nothing Shell 0.1.0-preview.2
 
 This first preview can be launched as an independent Hyprland login session. It also remains testable as a nested window alongside KDE. It is not a stable release candidate: live Wayland, PAM locking, portal/screencast and hardware acceptance remain pending in this restricted development environment.
 
@@ -35,3 +35,16 @@ For an Arch package, put the generated PKGBUILD beside its source tarball and re
 Known limits: comprehensive Wi-Fi/Bluetooth UI, a complete settings app, automatic idle locking/suspend, overview, full Desktop/Developer profiles, GTK styling and broad accessibility/performance certification remain future work. The first preview's notification model and power guards are component-tested; its real D-Bus delivery and hardware operations still require live acceptance.
 
 Suspend is intentionally disabled in v0.1 until secure lock-before-sleep handoff is verified; the shell does not claim an automatic locking policy. Explicit lock, logout, reboot and poweroff remain capability-guarded.
+
+
+## preview.2 visual update
+
+- 21 original symbolic icons, including application categories, notifications and lock; no vendor assets.
+- Circular app tiles for recognized desktop IDs, original-icon fallback for other apps.
+- Original 3×5 dot clock, including 12-hour AM/PM label, no added fonts or polling.
+- Launcher rows are recycled during scrolling rather than recreated for every new visible result.
+- Softer shared corners and neutral surfaces in both themes.
+- Event-driven card/toast entrance and button feedback. Live Reduced Motion changes stop and settle the reveal.
+- Added real-QML regression coverage for known/unknown app identities, clock rendering, themes and motion cancellation.
+
+Native Wayland, frame timing and hardware acceptance remain pending. No new performance benchmark is claimed.

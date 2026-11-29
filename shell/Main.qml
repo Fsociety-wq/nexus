@@ -126,11 +126,9 @@ ShellRoot {
                 anchors.fill: parent
                 onClicked: {}
             }
-            opacity: popup.visible ? 1 : 0
-            Behavior on opacity {
-                NumberAnimation {
-                    duration: Theme.duration
-                }
+            RevealMotion {
+                surface: card
+                shown: popup.visible
             }
             ModuleFrame {
                 anchors.fill: parent
@@ -143,6 +141,7 @@ ShellRoot {
         }
     }
     PanelWindow {
+        id: noticePopup
         visible: Notices.latest !== null && root.activeScreen !== null
         screen: root.activeScreen
         color: 'transparent'
@@ -164,6 +163,7 @@ ShellRoot {
             id: toast
             anchors.fill: parent
             entry: Notices.latest || ({})
+            RevealMotion { surface: toast; shown: noticePopup.visible }
         }
     }
     Connections {

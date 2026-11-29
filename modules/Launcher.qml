@@ -129,6 +129,7 @@ Item {
             clip: true
             spacing: 4
             model: root.results
+            reuseItems: true
             currentIndex: 0
             onCountChanged: {
                 if (count === 0)
@@ -145,7 +146,8 @@ Item {
                 required property int index
                 width: list.width
                 height: 66
-                radius: 12
+                radius: Theme.smallCorner
+                Behavior on color { ColorAnimation { duration: Theme.duration } }
                 Accessible.role: Accessible.Button
                 Accessible.name: modelData.name
                 Accessible.onPressAction: Apps.launch(modelData)
@@ -165,12 +167,11 @@ Item {
                     anchors.fill: parent
                     anchors.margins: 12
                     spacing: 14
-                    Image {
-                        source: Quickshell.hasThemeIcon(row.modelData.icon) ? Quickshell.iconPath(row.modelData.icon) : '../assets/icons/grid-' + (Theme.dark ? 'dark' : 'light') + '.svg'
-                        sourceSize.width: 32
-                        sourceSize.height: 32
-                        Layout.preferredWidth: 32
-                        Layout.preferredHeight: 32
+                    AppIcon {
+                        desktopId: Apps.idOf(row.modelData)
+                        appIcon: row.modelData.icon || ''
+                        Layout.preferredWidth: 42
+                        Layout.preferredHeight: 42
                     }
                     ColumnLayout {
                         Layout.fillWidth: true

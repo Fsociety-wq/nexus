@@ -83,11 +83,12 @@ Surface {
                     Accessible.name: 'Launch ' + modelData.name
                     hint: modelData.name
                     onClicked: Apps.launch(modelData)
-                    Image {
+                    AppIcon {
                         anchors.centerIn: parent
-                        sourceSize.width: 20
-                        sourceSize.height: 20
-                        source: Quickshell.hasThemeIcon(pinButton.modelData.icon) ? Quickshell.iconPath(pinButton.modelData.icon) : '../assets/icons/grid-' + (Theme.dark ? 'dark' : 'light') + '.svg'
+                        width: 28
+                        height: 28
+                        desktopId: Apps.idOf(pinButton.modelData)
+                        appIcon: pinButton.modelData.icon || ''
                     }
                 }
             }
@@ -192,7 +193,8 @@ Surface {
         }
         NButton {
             visible: !bar.narrow
-            text: Notices.items.length > 0 ? '• ' + Notices.items.length : '•'
+            glyph: 'bell'
+            text: Notices.items.length > 0 ? String(Notices.items.length) : ''
             onClicked: bar.openRequested('notifications')
             Accessible.name: 'Notifications'
         }

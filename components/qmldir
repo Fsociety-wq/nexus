@@ -4,3 +4,6 @@ Caption 1.0 Caption.qml
 Surface 1.0 Surface.qml
 ModuleFrame 1.0 ModuleFrame.qml
 NScrollBar 1.0 NScrollBar.qml
+AppIcon 1.0 AppIcon.qml
+DotClock 1.0 DotClock.qml
+RevealMotion 1.0 RevealMotion.qml

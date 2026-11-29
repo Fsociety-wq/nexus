@@ -16,8 +16,11 @@ Button {
     ToolTip.visible: hovered && (hint.length > 0 || text.length === 0)
     ToolTip.text: hint || Accessible.name
     ToolTip.delay: 600
+    opacity: enabled ? 1 : .42
+    scale: down && Theme.motion ? .96 : 1
+    Behavior on scale { NumberAnimation { duration: Theme.duration; easing.type: Easing.OutCubic } }
     background: Rectangle {
-        radius: 11
+        radius: Theme.smallCorner
         color: control.selected ? Theme.hover : control.down ? Theme.border : control.hovered ? Theme.hover : 'transparent'
         border.width: control.activeFocus ? 2 : control.selected ? 1 : 0
         border.color: control.activeFocus ? Theme.accent : Theme.border

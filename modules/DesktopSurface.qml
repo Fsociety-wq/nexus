@@ -58,12 +58,10 @@ Rectangle {
             font.family: Theme.mono
             font.pixelSize: 13
         }
-        Text {
+        DotClock {
             text: Qt.formatDateTime(clock.date, PanelLayout.timePattern(Settings.values.clockFormat))
-            color: Theme.text
-            font.family: Theme.mono
-            font.pixelSize: Math.min(100, desktop.width * .085)
-            font.weight: Font.Light
+            Layout.preferredWidth: Math.min(400, desktop.width * .38)
+            Layout.preferredHeight: Math.min(108, desktop.width * .105)
         }
         Caption {
             text: Qt.formatDateTime(clock.date, 'dddd, d MMMM')
@@ -91,7 +89,7 @@ Rectangle {
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.margins: 30
-        text: '01 / FOUNDATION'
+        text: '01 / ' + Settings.releaseVersion
         font.family: Theme.mono
         font.pixelSize: 10
     }
