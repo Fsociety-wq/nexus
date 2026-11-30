@@ -24,10 +24,20 @@ def main():
     cfg=sub.add_parser('config');cfg.add_argument('action',choices=['get','set','reset']);cfg.add_argument('key',nargs='?');cfg.add_argument('value',nargs='?')
     style=sub.add_parser('design');style.add_argument('action',choices=['plan','apply','undo','export','presets','preview','save','remove']);style.add_argument('value',nargs='?')
     wall=sub.add_parser('wallpaper');wall.add_argument('action',choices=['import','clear','cleanup']);wall.add_argument('value',nargs='?')
+    note=sub.add_parser('notes');note.add_argument('action',choices=['get','set','restore']);note.add_argument('value',nargs='?')
     run=sub.add_parser('launch');run.add_argument('desktop_id')
     actions=sub.add_parser('session');actions.add_argument('action',choices=['capabilities','lock','logout','suspend','reboot','poweroff']);actions.add_argument('--confirm',action='store_true')
     args=parser.parse_args()
     try:
+        if args.command=='notes':
+            from nothing import notes
+            if args.action=='get':response({'notes':notes.read()})
+            elif args.action=='restore':response({'notes':notes.restore(args.value)})
+            else:
+                data=json.loads(args.value or '{}')
+                if not isinstance(data,dict) or set(data)!={'text','base'}:raise ValueError('Некоректний запит збереження нотатки.')
+                response({'notes':notes.write(data['text'],data['base'])})
+            return 0
         if args.command=='wallpaper':
             from nothing import wallpaper
             if args.action=='import':

@@ -12,3 +12,6 @@ ShortcutGuide 1.0 ShortcutGuide.qml
 PresetGallery 1.0 PresetGallery.qml
 StyleTweaks 1.0 StyleTweaks.qml
 Wallpapers 1.0 Wallpapers.qml
+CalendarPane 1.0 CalendarPane.qml
+QuickNotes 1.0 QuickNotes.qml
+DeskTools 1.0 DeskTools.qml

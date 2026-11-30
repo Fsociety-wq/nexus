@@ -214,9 +214,10 @@ Surface {
         }
         NButton {
             text: Qt.formatDateTime(clock.date, PanelLayout.panelTimePattern(Settings.values.clockFormat, Settings.values.showPanelDate, bar.compact))
-            hint: Qt.formatDateTime(clock.date, 'dddd, d MMMM yyyy') + ' · Open system status'
-            onClicked: bar.openRequested('status')
-            Accessible.name: 'Date and system status'
+            hint: Qt.formatDateTime(clock.date, 'dddd, d MMMM yyyy') + ' · Календар і нотатки'
+            objectName: 'nothing-clock'
+            onClicked: bar.openRequested('calendar')
+            Accessible.name: 'Календар і нотатки'
         }
     }
     SystemClock {

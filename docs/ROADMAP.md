@@ -12,7 +12,7 @@ Implemented: repository architecture; original theme/components; desktop/panel; 
 
 - One freedesktop Notifications server per session, ownership check, notification history/grouping/actions and DND. Never compete with mako, dunst or another server.
 - Service-backed NetworkManager/Bluetooth controls, microphone, supported brightness and power profiles; disabled or absent controls when unsupported.
-- Local static PNG/JPG selection, owned cache, fit/dim controls, simple entrance fade and fallback are implemented in preview.8; native acceptance remains pending. Per-output images, live wallpapers, basic widgets and local notes remain incomplete.
+- Local static PNG/JPG selection, owned cache, fit/dim controls, simple entrance fade and fallback are implemented in preview.8; native acceptance remains pending. Calendar popup and plain local notes are implemented in preview.9 with native acceptance pending. Per-output images, live wallpapers and a general desktop widget framework remain incomplete.
 - Power/session actions via logind with capability checks and user confirmation.
 - KDE Connect/Dolphin integration on Hyprland with portals and authentication-agent lifecycle established.
 

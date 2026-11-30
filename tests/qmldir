@@ -5,3 +5,4 @@ Panel 1.0 Panel.qml
 Session 1.0 Session.qml
 Visual 1.0 Visual.qml
 WallpaperHarness 1.0 WallpaperHarness.qml
+DeskHarness 1.0 DeskHarness.qml

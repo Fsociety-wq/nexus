@@ -1,4 +1,4 @@
-# Nothing Shell 0.1.0-preview.8
+# Nothing Shell 0.1.0-preview.9
 
 This first preview can be launched as an independent Hyprland login session. It also remains testable as a nested window alongside KDE. It is not a stable release candidate: live Wayland, PAM locking, portal/screencast and hardware acceptance remain pending in this restricted development environment.
 
@@ -117,3 +117,14 @@ Tests cover manual keyboard editing, preview-without-apply, save/dialog flow, pe
 - Partial-v1 configs gain wallpaper defaults. Personal recipes and capsules exclude photos/paths, and style switching preserves the current wallpaper.
 
 The validator checks PNG structure/CRC and common JPEG header dimensions, not every compressed pixel stream; Qt decode failures fall back to the motif. No new dependency or service is introduced. Tests cover byte limits, dimensions, corrupt/unsupported files, URLs, symlinks, cache limits/cleanup, copy permissions, originals, write failure and actual QML image loading/dim/clear controls. Native Wayland file picker, multi-monitor/GPU behavior remain pending.
+
+
+## preview.9 · Calendar and local notes
+
+- Panel clock opens the lazy Calendar/Notes page; status controls remain available from audio/network/battery buttons.
+- Monday-first local month grid, selected date, month/today navigation and day/week keyboard navigation. Date arithmetic tested around leap years, year edges and DST.
+- One plain-text profile note, lazy load, explicit Ctrl+S/button save, singleton-backed in-memory draft across page unloads and confirmed discard/reload.
+- Revision-checked atomic writes, 8192 editor-character bound, private file permissions and previous-save restoration with a before-restore backup.
+- No persistent helper process, account integration, events/reminders, network sync or automatic note polling. Unsaved drafts do not survive shell restart/exit.
+
+Notes remain separate from settings/styles/releases. Corrupt/oversized/unsupported files and symlinks are rejected and preserved. Real QML tests cover input and lifecycle; live panel focus and compositor interaction remain pending.

@@ -2,7 +2,7 @@
 
 An original, modular Qt 6 / QML desktop shell built with **Quickshell** on **Hyprland**. Target: Arch Linux and EndeavourOS. This is a desktop shell, not a distribution, ISO or replacement package manager.
 
-**Status: v0.1.0-preview.8, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
+**Status: v0.1.0-preview.9, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
 
 ## Start alongside KDE
 
@@ -143,7 +143,7 @@ The repository distribution can also include `studio/`, the existing Ukrainian d
 See [v0.1 release notes](docs/RELEASE-0.1.md) before installing an independent session. The bundled archive contains only the standalone shell; the repository's Studio source is separate to avoid recursive release bundles.
 
 
-Latest preview artifacts are available under [releases/v0.1.0-preview.8](releases/v0.1.0-preview.8/). This is a source preview; Native Wayland acceptance remains pending.
+Latest preview artifacts are available under [releases/v0.1.0-preview.9](releases/v0.1.0-preview.9/). This is a source preview; Native Wayland acceptance remains pending.
 
 
 ### Visual refinement · preview.2
@@ -246,3 +246,18 @@ Content-addressed private copies live in `<active-config>/wallpapers/`, capped a
 Image loading is asynchronous; requested texture size is bounded to 4096 pixels per dimension. Larger PNGs may still require a full temporary CPU decode before scaling. Live Wayland file-picker, hotplug and GPU memory/frame-time acceptance remain pending; no performance benchmark is claimed.
 
 [Шпалери · знімок реальних QML-компонентів з оригінальним фоном Dotline](docs/screenshots/wallpapers.png). Знімок не є перевіркою живого Wayland-сеансу.
+
+
+### Calendar and local notes · preview.9
+
+Click the panel clock to open **Календар і нотатки**. Calendar supports month navigation, today, selected-day display and arrow-key day/week navigation. Weeks start on Monday and use calendar-date arithmetic rather than adding fixed 24-hour intervals. The month grid is local and does not connect to calendar accounts or advertise events/reminders. Its clock is enabled only while the calendar is visible. Audio/network/battery buttons retain access to system status.
+
+**Нотатки** provides one plain-text note per active profile, with an 8192-editor-character limit. Reading happens only when opening the notes tab, then cached draft state survives tab/menu unloads for the lifetime of this shell process. **Зберегти / Ctrl+S** explicitly saves; there is no autosave or filesystem polling. Save before quitting, restarting or recovering the shell: unsaved drafts do not survive process exit.
+
+Notes are separate private files (`notes.json`, mode 0600), not appearance config or portable styles. Saved content is local plaintext, without network synchronization. Revision hashes prevent overwriting externally changed files. **Перечитати** requires confirmation before discarding an unsaved draft. **Попередня версія** restores the prior saved note when no draft is dirty; `notes.before-restore.json` preserves the replaced content. The previous save is retained in `notes.previous.json`.
+
+Unknown schemas, oversized/corrupt files and symlinks are rejected without replacing the original. For manual recovery, preserve the damaged file and inspect the profile's previous-version copies; do not delete the rest of the profile. Nested development and standalone notes remain separate. CLI access (`scripts/nothingctl notes get`) prints note text only when explicitly requested; health/release/style exports do not include it.
+
+Tests exercise leap years, month edges and DST arithmetic, real QML keyboard date selection, lazy note loading, Ctrl+S/button saves, draft persistence across unload/reopen, discard cancellation/confirmation, prior-version restore, stale revisions, bounds and write failures. Native panel click/focus behavior still needs live Wayland acceptance.
+
+Знімки реальних QML-компонентів із тестовим профілем: [календар](docs/screenshots/calendar.png), [нотатки з демонстраційним текстом](docs/screenshots/notes.png).
