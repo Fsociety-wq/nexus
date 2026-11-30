@@ -42,6 +42,8 @@ local sessionCommand=os.getenv('NOTHING_SHELL_SESSION_COMMAND')
 if sessionCommand then hl.bind('SUPER + M',hl.dsp.exec_cmd(sessionCommand)) end
 local shortcutsCommand=os.getenv('NOTHING_SHELL_SHORTCUTS_COMMAND')
 if shortcutsCommand then hl.bind('SUPER + F1',hl.dsp.exec_cmd(shortcutsCommand)) end
+local windowsCommand=os.getenv('NOTHING_SHELL_WINDOWS_COMMAND')
+if windowsCommand then hl.bind('SUPER + Tab',hl.dsp.exec_cmd(windowsCommand),{description='Nothing Shell window search'}) end
 local designCommand=os.getenv('NOTHING_SHELL_DESIGN_COMMAND')
 if designCommand then hl.bind('SUPER + SHIFT + SPACE',hl.dsp.exec_cmd(designCommand)) end
 if preferencesCommand then hl.bind('SUPER + comma',hl.dsp.exec_cmd(preferencesCommand)) end
@@ -70,6 +72,12 @@ hl.bind('SUPER + left',hl.dsp.focus({direction='left'}))
 hl.bind('SUPER + right',hl.dsp.focus({direction='right'}))
 hl.bind('SUPER + up',hl.dsp.focus({direction='up'}))
 hl.bind('SUPER + down',hl.dsp.focus({direction='down'}))
+-- Keyboard sizing inspired by ML4W's workflow; original table-driven bindings.
+local sizing={left={-1,0},right={1,0},up={0,-1},down={0,1}}
+for key,vector in pairs(sizing) do
+    hl.bind('SUPER + SHIFT + '..key,hl.dsp.window.resize({x=vector[1]*40,y=vector[2]*40,relative=true}),{repeating=true,description='Resize active window'})
+    hl.bind('SUPER + CTRL + SHIFT + '..key,hl.dsp.window.resize({x=vector[1]*10,y=vector[2]*10,relative=true}),{repeating=true,description='Fine resize active window'})
+end
 for i=1,10 do
     hl.bind('SUPER + '..(i%10),hl.dsp.focus({workspace=i}))
     hl.bind('SUPER + SHIFT + '..(i%10),hl.dsp.window.move({workspace=i}))

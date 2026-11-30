@@ -61,6 +61,11 @@ Item {
                     onClicked: root.pageRequested('wallpapers')
                 }
                 NButton {
+                    text: 'Пошук відкритих вікон · Super+Tab'
+                    Layout.fillWidth: true
+                    onClicked: root.pageRequested('windows')
+                }
+                NButton {
                     text: 'Сполучення клавіш · Super+F1'
                     Layout.fillWidth: true
                     onClicked: root.pageRequested('shortcuts')

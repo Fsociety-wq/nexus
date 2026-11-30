@@ -1,4 +1,4 @@
-# Nothing Shell 0.1.0-preview.9
+# Nothing Shell 0.1.0-preview.10
 
 This first preview can be launched as an independent Hyprland login session. It also remains testable as a nested window alongside KDE. It is not a stable release candidate: live Wayland, PAM locking, portal/screencast and hardware acceptance remain pending in this restricted development environment.
 
@@ -128,3 +128,14 @@ The validator checks PNG structure/CRC and common JPEG header dimensions, not ev
 - No persistent helper process, account integration, events/reminders, network sync or automatic note polling. Unsaved drafts do not survive shell restart/exit.
 
 Notes remain separate from settings/styles/releases. Corrupt/oversized/unsupported files and symlinks are rejected and preserved. Real QML tests cover input and lifecycle; live panel focus and compositor interaction remain pending.
+
+
+## preview.10 · Adapted workflows and window search
+
+- Searchable local key guide (Super+F1), inspired by JaKooLit's searchable keybind workflow.
+- Repeating keyboard resizing inspired by ML4W: Super+Shift+arrows (40), Super+Ctrl+Shift+arrows (10). Original independent bindings, no imported setup scripts or theme assets.
+- Native QML window picker (Super+Tab), with title/application search, current-workspace filtering and explicit @workspace queries.
+- Stable object-based selection during updates, null/closed/disconnected guards and popup keyboard release before activation. No title/query history or screenshots of window contents.
+- Sources and implementation boundaries are linked in README. Existing user/compositor configuration is not replaced.
+
+Recorded Lua action/option checks, native config parsing, pure query tests and real QML selection/search/disconnection scenarios are verified. Actual Wayland focus/physical resizing remain pending. Offscreen picker screenshots use clearly documented demonstration data from the test harness, not proof of live window management.

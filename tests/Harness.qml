@@ -5,6 +5,18 @@ import "../services"
 import "../themes"
 
 ShellRoot {
+    // Demonstration windows exist only in this offscreen test harness.
+    QtObject {
+        id: demoWindows
+        property bool connected: true
+        property var active: ({id:1})
+        property var windows: [
+            {title:'Nothing Shell · Main.qml',activated:true,urgent:false,workspace:{id:1,name:'Простір 1'},wayland:{appId:'org.kde.kate'}},
+            {title:'Документація · Firefox',activated:false,urgent:false,workspace:{id:3,name:'Простір 3'},wayland:{appId:'firefox'}},
+            {title:'Проєкт · Kitty',activated:false,urgent:false,workspace:{id:1,name:'Простір 1'},wayland:{appId:'kitty'}}
+        ]
+        function activate(window) {}
+    }
     FloatingWindow {
         id: window
         implicitWidth: 1280
@@ -38,13 +50,14 @@ ShellRoot {
                     anchors.fill: parent
                     anchors.margins: 24
                     onLoaded: {
+                        if (Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'windows') item.controller=demoWindows;
                         if (Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'notes') item.tab='notes';
                         if (Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'wallpapers') item.importFile(Quickshell.env('NOTHING_SHELL_TEST_WALLPAPER'));
                         if (Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'tweaks') item.tweaking=true;
                         if (Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'presets') item.browsePresets();
                         if (Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'design') { item.promptField.text = 'Orbit, панель знизу, м’які кути'; item.inspect(); }
                     }
-                    source: ['calendar','notes'].indexOf(Quickshell.env('NOTHING_SHELL_HARNESS_PAGE')) >= 0 ? '../modules/DeskTools.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'wallpapers' ? '../modules/Wallpapers.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'shortcuts' ? '../modules/ShortcutGuide.qml' : ['design','presets','tweaks'].indexOf(Quickshell.env('NOTHING_SHELL_HARNESS_PAGE')) >= 0 ? '../modules/DesignLab.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'settings' ? '../modules/Preferences.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'workspaces' ? '../modules/WorkspacePicker.qml' : '../modules/Launcher.qml'
+                    source: Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'windows' ? '../modules/WindowSearch.qml' : ['calendar','notes'].indexOf(Quickshell.env('NOTHING_SHELL_HARNESS_PAGE')) >= 0 ? '../modules/DeskTools.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'wallpapers' ? '../modules/Wallpapers.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'shortcuts' ? '../modules/ShortcutGuide.qml' : ['design','presets','tweaks'].indexOf(Quickshell.env('NOTHING_SHELL_HARNESS_PAGE')) >= 0 ? '../modules/DesignLab.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'settings' ? '../modules/Preferences.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'workspaces' ? '../modules/WorkspacePicker.qml' : '../modules/Launcher.qml'
                 }
             }
         }

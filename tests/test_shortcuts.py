@@ -24,6 +24,14 @@ assert(calls['SUPER + C'].name=='dsp.window.close')
 assert(calls['SUPER + R'].arg=='launch-test' and calls['SUPER + SPACE'].arg=='launch-test')
 assert(calls['SUPER + M'].arg=='session-test')
 assert(calls['SUPER + F1'].arg=='shortcuts-test')
+assert(calls['SUPER + Tab'].arg=='windows-test')
+for _,entry in ipairs({{'left',-1,0},{'right',1,0},{'up',0,-1},{'down',0,1}}) do
+ for _,size in ipairs({{'SUPER + SHIFT + ',40},{'SUPER + CTRL + SHIFT + ',10}}) do
+  local key=size[1]..entry[1];local action=calls[key]
+  assert(action.name=='dsp.window.resize' and action.arg.relative==true)
+  assert(action.arg.x==entry[2]*size[2] and action.arg.y==entry[3]*size[2] and opts[key].repeating==true)
+ end
+end
 for _,key in ipairs({'SUPER + F','SUPER + F11'}) do
  assert(calls[key].name=='dsp.window.fullscreen')
  assert(calls[key].arg.mode=='fullscreen' and calls[key].arg.action=='toggle')
@@ -41,7 +49,7 @@ assert(calls['SUPER + mouse_up'].arg.workspace=='e-1')
 assert(calls['XF86AudioMute'].arg=='wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle')
 print('SHORTCUTS_PASS')
 '''
-        env={**os.environ,'NOTHING_SHELL_LAUNCHER_COMMAND':'launch-test','NOTHING_SHELL_SESSION_COMMAND':'session-test','NOTHING_SHELL_SHORTCUTS_COMMAND':'shortcuts-test'}
+        env={**os.environ,'NOTHING_SHELL_LAUNCHER_COMMAND':'launch-test','NOTHING_SHELL_SESSION_COMMAND':'session-test','NOTHING_SHELL_SHORTCUTS_COMMAND':'shortcuts-test','NOTHING_SHELL_WINDOWS_COMMAND':'windows-test'}
         result=subprocess.run(['lua','-',str(ROOT/'hypr/hyprland.lua')],input=script,text=True,capture_output=True,env=env,timeout=10)
         self.assertEqual(result.returncode,0,result.stdout+result.stderr)
         self.assertIn('SHORTCUTS_PASS',result.stdout)

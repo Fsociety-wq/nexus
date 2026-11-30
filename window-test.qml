@@ -1,0 +1,2 @@
+import "tests"
+WindowHarness {}

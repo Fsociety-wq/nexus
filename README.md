@@ -2,7 +2,7 @@
 
 An original, modular Qt 6 / QML desktop shell built with **Quickshell** on **Hyprland**. Target: Arch Linux and EndeavourOS. This is a desktop shell, not a distribution, ISO or replacement package manager.
 
-**Status: v0.1.0-preview.9, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
+**Status: v0.1.0-preview.10, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
 
 ## Start alongside KDE
 
@@ -143,7 +143,7 @@ The repository distribution can also include `studio/`, the existing Ukrainian d
 See [v0.1 release notes](docs/RELEASE-0.1.md) before installing an independent session. The bundled archive contains only the standalone shell; the repository's Studio source is separate to avoid recursive release bundles.
 
 
-Latest preview artifacts are available under [releases/v0.1.0-preview.9](releases/v0.1.0-preview.9/). This is a source preview; Native Wayland acceptance remains pending.
+Latest preview artifacts are available under [releases/v0.1.0-preview.10](releases/v0.1.0-preview.10/). This is a source preview; Native Wayland acceptance remains pending.
 
 
 ### Visual refinement · preview.2
@@ -261,3 +261,21 @@ Unknown schemas, oversized/corrupt files and symlinks are rejected without repla
 Tests exercise leap years, month edges and DST arithmetic, real QML keyboard date selection, lazy note loading, Ctrl+S/button saves, draft persistence across unload/reopen, discard cancellation/confirmation, prior-version restore, stale revisions, bounds and write failures. Native panel click/focus behavior still needs live Wayland acceptance.
 
 Знімки реальних QML-компонентів із тестовим профілем: [календар](docs/screenshots/calendar.png), [нотатки з демонстраційним текстом](docs/screenshots/notes.png).
+
+
+### Inspired workflows, original window picker · preview.10
+
+Two inspected dotfile projects informed this iteration:
+
+- [JaKooLit Hyprland-Dots keybinds](https://github.com/JaKooLit/Hyprland-Dots/blob/main/config/hypr/configs/Keybinds.conf) expose a searchable keybind menu and a window switcher. Nothing Shell now adds text/chord search to its own **Super+F1** guide.
+- [ML4W default bindings](https://github.com/mylinuxforwork/dotfiles/blob/main/dotfiles/.config/hypr/conf/keybindings/default.lua) include repeating keyboard window sizing. Our independent table-driven bindings use **Super+Shift+arrows** for a relative step of 40 and **Super+Ctrl+Shift+arrows** for a fine step of 10. Existing focus and workspace bindings remain unchanged.
+
+These are independently implemented workflows using the existing APIs, not imported dotfiles, scripts, artwork or installers. No third-party setup command is executed and user `~/.config/hypr` is not sourced or modified.
+
+**Super+Tab**, or Preferences → Пошук відкритих вікон, opens our native QML picker. Type title/application words, use the current-workspace checkbox, or enter **`@3 firefox`** to scope to workspace 3. An explicit `@1`–`@999` overrides the checkbox. Arrows choose and Enter activates; Escape closes. App-native Alt+Tab/F11 behavior is not rebound by this feature.
+
+The picker uses event-driven Quickshell toplevel objects and native Wayland activation. It keeps the selected object when the list updates, excludes handles that are not ready, checks that the window still exists, and releases the popup keyboard surface before requesting activation. Titles/search text stay in memory while the module is open and are not added to settings, notes, history, diagnostics or releases. There is no polling process or screenshot capture of window contents.
+
+Search/selection behavior is tested with native-shaped mock controllers; the actual compositor focus request and physical resizing remain pending live acceptance. The implementation contract uses [Quickshell HyprlandToplevel](https://quickshell.org/docs/v0.3.1/types/Quickshell.Hyprland/HyprlandToplevel/), rather than a shell command built from titles.
+
+[Window picker offscreen capture](docs/screenshots/window-search.png) uses demonstration window metadata from the test harness; production uses the live compositor model.
