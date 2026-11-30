@@ -2,7 +2,7 @@
 
 An original, modular Qt 6 / QML desktop shell built with **Quickshell** on **Hyprland**. Target: Arch Linux and EndeavourOS. This is a desktop shell, not a distribution, ISO or replacement package manager.
 
-**Status: v0.1.0-preview.5, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
+**Status: v0.1.0-preview.6, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
 
 ## Start alongside KDE
 
@@ -143,7 +143,7 @@ The repository distribution can also include `studio/`, the existing Ukrainian d
 See [v0.1 release notes](docs/RELEASE-0.1.md) before installing an independent session. The bundled archive contains only the standalone shell; the repository's Studio source is separate to avoid recursive release bundles.
 
 
-Latest preview artifacts are available under [releases/v0.1.0-preview.5](releases/v0.1.0-preview.5/). This is a source preview; Native Wayland acceptance remains pending.
+Latest preview artifacts are available under [releases/v0.1.0-preview.6](releases/v0.1.0-preview.6/). This is a source preview; Native Wayland acceptance remains pending.
 
 
 ### Visual refinement · preview.2
@@ -203,3 +203,18 @@ Studio preferences display the active overlay backend independently of the saved
 Native bridge caches now have a SHA-256 integrity record. A missing or mismatching record causes a rebuild before the library is loaded; cache identity includes the bridge source, Qt runtime version and system LayerShellQt library identity. A corrupted cache therefore no longer requires the user to find and delete the cached file manually. Rebuilding still needs the documented development dependencies.
 
 Physical key delivery, native input pass-through and Wayland frame timing remain pending live acceptance; diagnostic readiness is not a substitute for that test.
+
+
+### 24 original recipes and game fullscreen · preview.6
+
+Open **Style lab → Готові стилі** (Style lab shortcut: Super+Shift+Space). The gallery has search, light/dark/reduced-motion filters, static previews and keyboard selection. Choosing a recipe opens its proposal; only **Застосувати** changes your settings. Every recipe covers all appearance fields, so changing from Game Focus/Quiet back to Signal restores widgets and motion instead of inheriting the previous recipe's omissions. Favorites, recent apps and Do Not Disturb are untouched. Undo and portable style capsules continue to work.
+
+Bundled recipes: **Signal, Paper, Quiet, Orbit, Carbon, Porcelain, Glacier, Mint Circuit, Sakura, Lavender, Amber, Copper, Midnight, Ink, Rose Quartz, Arctic, Terminal, Blueprint, Mono Light, Mono Dark, Game Focus, Studio Light, Cinema, Nord Mist**. They are original shell appearance recipes, not downloaded third-party dotfiles. This implements the ready-made-config alternative without a model or inference service; the optional text input remains an explicit phrase grammar, not AI.
+
+After choosing a recipe, append words such as `preset:paper, червоний, панель знизу` and preview again. CLI catalog: `scripts/nothingctl design presets`.
+
+**Super+F** or **Super+F11** toggles the focused window into true compositor fullscreen and back. Super+F11 is configured with Hyprland's `dont_inhibit` flag for applications requesting shortcut inhibition, but is not enabled on the lock screen. **Super+Shift+F** toggles maximization while keeping reserved panel space. The application’s own F11/Alt+Enter bindings are left available. This controls the compositor's window mode, not a game's internal resolution/rendering options.
+
+Fullscreen dispatch explicitly sets `mode='fullscreen'` and `layout_aware=false`; newly mapped top layers are configured below existing fullscreen windows. Overlay-layer notifications/menus have their normal higher priority. See the official [fullscreen dispatcher](https://wiki.hypr.land/0.55.0/configuring/basics/dispatchers/) and [bind flags](https://wiki.hypr.land/configuring/core/binds/flags/). Lua actions/options and native config parsing are tested; actual game/input-inhibition behavior needs a live Wayland session.
+
+[Галерея 24 стилів · знімок реальних QML-компонентів](docs/screenshots/preset-gallery.png). Знімок не підтверджує живий сеанс Wayland.

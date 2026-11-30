@@ -11,6 +11,7 @@ hl.config({
     input={kb_layout='us,ua',kb_options='grp:alt_shift_toggle',follow_mouse=0,resolve_binds_by_sym=false,
         touchpad={natural_scroll=true}},
     misc={disable_hyprland_logo=true,disable_splash_rendering=true,force_default_wallpaper=0},
+    layers={allow_new_top_layers_over_existing_fullscreen=false},
 })
 hl.curve('nothingEase',{type='bezier',points={{0.2,0.8},{0.2,1}}})
 -- Only validated enum/hex/integer values are exported by the launcher.
@@ -59,7 +60,11 @@ hl.bind('SUPER + SHIFT + S',hl.dsp.window.move({workspace='special:magic'}))
 hl.bind('SUPER + mouse_down',hl.dsp.focus({workspace='e+1'}))
 hl.bind('SUPER + mouse_up',hl.dsp.focus({workspace='e-1'}))
 hl.bind('SUPER + V',hl.dsp.window.float({action='toggle'}))
-hl.bind('SUPER + F',hl.dsp.window.fullscreen({action='toggle'}))
+-- Force true fullscreen independently of layout-specific maximize behavior.
+local trueFullscreen=hl.dsp.window.fullscreen({action='toggle',mode='fullscreen',layout_aware=false})
+hl.bind('SUPER + F',trueFullscreen)
+hl.bind('SUPER + F11',trueFullscreen,{dont_inhibit=true})
+hl.bind('SUPER + SHIFT + F',hl.dsp.window.fullscreen({action='toggle',mode='maximized'}))
 hl.bind('SUPER + SHIFT + Escape',hl.dsp.exit())
 hl.bind('SUPER + left',hl.dsp.focus({direction='left'}))
 hl.bind('SUPER + right',hl.dsp.focus({direction='right'}))

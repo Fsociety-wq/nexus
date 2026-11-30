@@ -8,13 +8,14 @@ class ShortcutTests(unittest.TestCase):
         if not shutil.which('lua'):self.skipTest('Lua unavailable')
         script=r'''
 local calls={}
+local opts={}
 local function branch(path)
  return setmetatable({}, {__index=function(_,key)return branch(path..'.'..key)end,
  __call=function(_,arg)return {name=path,arg=arg}end})
 end
 hl={dsp=branch('dsp'),monitor=function()end,config=function()end,curve=function()end,animation=function()end,on=function()end}
 hl.bind=function(key,action,options)
- assert(not calls[key], 'duplicate shortcut: '..key); calls[key]=action
+ assert(not calls[key], 'duplicate shortcut: '..key); calls[key]=action; opts[key]=options or {}
 end
 dofile(arg[1])
 assert(calls['SUPER + Q'].name=='dsp.exec_cmd' and calls['SUPER + Q'].arg=='kitty')
@@ -23,6 +24,13 @@ assert(calls['SUPER + C'].name=='dsp.window.close')
 assert(calls['SUPER + R'].arg=='launch-test' and calls['SUPER + SPACE'].arg=='launch-test')
 assert(calls['SUPER + M'].arg=='session-test')
 assert(calls['SUPER + F1'].arg=='shortcuts-test')
+for _,key in ipairs({'SUPER + F','SUPER + F11'}) do
+ assert(calls[key].name=='dsp.window.fullscreen')
+ assert(calls[key].arg.mode=='fullscreen' and calls[key].arg.action=='toggle')
+ assert(calls[key].arg.layout_aware==false)
+end
+assert(opts['SUPER + F11'].dont_inhibit==true and not opts['SUPER + F11'].locked)
+assert(calls['SUPER + SHIFT + F'].arg.mode=='maximized')
 assert(calls['SUPER + P'].name=='dsp.window.pseudo')
 assert(calls['SUPER + J'].arg=='togglesplit')
 assert(calls['SUPER + S'].name=='dsp.workspace.toggle_special')

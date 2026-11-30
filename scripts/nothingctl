@@ -18,14 +18,15 @@ def main():
     parser=argparse.ArgumentParser()
     sub=parser.add_subparsers(dest='command',required=True)
     cfg=sub.add_parser('config');cfg.add_argument('action',choices=['get','set','reset']);cfg.add_argument('key',nargs='?');cfg.add_argument('value',nargs='?')
-    style=sub.add_parser('design');style.add_argument('action',choices=['plan','apply','undo','export']);style.add_argument('value',nargs='?')
+    style=sub.add_parser('design');style.add_argument('action',choices=['plan','apply','undo','export','presets']);style.add_argument('value',nargs='?')
     run=sub.add_parser('launch');run.add_argument('desktop_id')
     actions=sub.add_parser('session');actions.add_argument('action',choices=['capabilities','lock','logout','suspend','reboot','poweroff']);actions.add_argument('--confirm',action='store_true')
     args=parser.parse_args()
     try:
         if args.command=='design':
             from nothing import design
-            if args.action=='plan':response({'proposal':design.plan(args.value)})
+            if args.action=='presets':response({'presets':design.catalog()})
+            elif args.action=='plan':response({'proposal':design.plan(args.value)})
             elif args.action=='export':response({'code':design.export()})
             elif args.action=='undo':response({'config':design.undo()})
             else:response({'config':design.apply(json.loads(args.value or '{}'))})

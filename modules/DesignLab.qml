@@ -10,6 +10,10 @@ Item {
     signal closeRequested
     property alias promptField: prompt
     property var proposal: null
+    property var catalog: []
+    property bool browsing: false
+    readonly property var galleryItem: galleryLoader.item
+    function browsePresets() { browsing = true; }
     property string message: ''
     readonly property var preview: Object.assign({}, Settings.values, proposal?.changes || {})
     readonly property var labels: ({theme:'Тема',accent:'Акцент',panelPosition:'Панель',panelHeight:'Висота панелі',animations:'Анімації',reducedMotion:'Менше руху',showPinnedApps:'Закріплені програми',showDesktopClock:'Годинник на столі',showPanelDate:'Дата на панелі',clockFormat:'Формат часу',desktopMotif:'Тло',clockStyle:'Стиль годинника',iconStyle:'Іконки',roundness:'Заокруглення'})
@@ -18,15 +22,32 @@ Item {
         const names = {dark:'темна',light:'світла',top:'зверху',bottom:'знизу',balanced:'плавні',enhanced:'виразні',off:'вимкнено',orbit:'орбіта',grid:'крапкова сітка',quiet:'чисте тло',dots:'крапковий',plain:'звичайний',symbolic:'монохромні',original:'від програм'};
         return names[value] || String(value);
     }
-    Component.onCompleted: Qt.callLater(() => prompt.forceActiveFocus())
+    Component.onCompleted: {
+        Qt.callLater(() => prompt.forceActiveFocus());
+        Settings.execute(['design','presets'], (okay,data,error) => { if (okay) catalog = data.presets; else message = error; });
+    }
     function inspect() {
+        browsing = false;
         proposal = null;
         Settings.execute(['design', 'plan', prompt.text], (okay, data, error) => {
             if (okay) { proposal = data.proposal; message = 'Перевір зміни нижче. Невідомі слова можуть бути пропущені.'; }
             else message = error;
         });
     }
+    Loader {
+        id: galleryLoader
+        anchors.fill: parent
+        active: root.browsing
+        sourceComponent: Component {
+            PresetGallery {
+                entries: root.catalog
+                onPresetPicked: presetId => { prompt.text = 'preset:' + presetId; root.inspect(); }
+                onCloseRequested: { root.browsing = false; prompt.forceActiveFocus(); }
+            }
+        }
+    }
     ColumnLayout {
+        visible: !root.browsing
         anchors.fill: parent
         spacing: 12
         RowLayout {
@@ -38,18 +59,16 @@ Item {
             text: 'Опиши вигляд → переглянь → застосуй. Легкий офлайн-помічник розуміє підтримувані фрази.'
             wrapMode: Text.WordWrap
         }
-        Flow {
+        RowLayout {
             Layout.fillWidth: true
-            spacing: 6
-            Repeater {
-                model: ['Signal', 'Paper', 'Quiet', 'Orbit']
-                NButton {
-                    required property string modelData
-                    text: modelData
-                    enabled: !Settings.pending
-                    onClicked: { prompt.text = modelData; root.inspect(); }
-                }
+            NButton {
+                objectName: 'nothing-browse-presets'
+                text: 'Готові стилі · ' + root.catalog.length
+                selected: true
+                enabled: root.catalog.length > 0 && !Settings.pending
+                onClicked: root.browsePresets()
             }
+            Caption { text: 'Вибери основу й доповни її своїми словами.'; Layout.fillWidth: true; wrapMode: Text.WordWrap }
         }
         TextArea {
             id: prompt

@@ -4,15 +4,9 @@ import base64, hashlib, json, re
 from pathlib import Path
 from . import config
 
-KEYS = ('theme','accent','panelPosition','panelHeight','animations','reducedMotion',
-        'showPinnedApps','showDesktopClock','showPanelDate','clockFormat',
-        'desktopMotif','clockStyle','iconStyle','roundness')
-PRESETS = {
-    'signal': dict(theme='dark',accent='#ef655b',desktopMotif='orbit',clockStyle='dots',iconStyle='symbolic',roundness=26,animations='balanced',reducedMotion=False),
-    'paper': dict(theme='light',accent='#5b638f',desktopMotif='grid',clockStyle='plain',iconStyle='symbolic',roundness=18,animations='balanced',reducedMotion=False),
-    'quiet': dict(theme='dark',accent='#b9c1ca',desktopMotif='quiet',clockStyle='plain',showPinnedApps=False,showPanelDate=False,roundness=28,animations='off',reducedMotion=True),
-    'orbit': dict(theme='dark',accent='#91caff',desktopMotif='orbit',clockStyle='dots',iconStyle='symbolic',roundness=32,animations='enhanced',reducedMotion=False),
-}
+from .presets import STYLE_KEYS, PRESETS, catalog, phrase_rules
+
+KEYS = STYLE_KEYS
 
 def signature(data):
     return hashlib.sha256(json.dumps({k:data[k] for k in KEYS},sort_keys=True).encode()).hexdigest()
@@ -39,14 +33,15 @@ def plan(prompt: str,path=None):
         except (ValueError,UnicodeError) as exc:raise ValueError('Invalid style capsule. Nothing has been changed.') from exc
         notes.append('Portable style capsule; no files, apps or commands are included.')
     else:
+        if text.casefold().startswith('preset:'):
+            key,_,extra=text.partition(':')[2].partition(',')
+            key=key.casefold().strip()
+            if key not in PRESETS:raise ValueError('Unknown preset. Choose a style from the gallery.')
+            text=key+(', '+extra if extra else '')
         if len(text)>800:raise ValueError('Please use a description of up to 800 characters.')
         text=text.casefold()
         # Words/phrases are matched explicitly. Unknown intent is never guessed by executing anything.
-        rules=[
-            (r'\b(signal|сигнал)\b',PRESETS['signal']),
-            (r'\b(paper|папір|бумага)\b',PRESETS['paper']),
-            (r'\b(orbit|орбіта|орбита)\b',PRESETS['orbit']),
-            (r'\b(quiet|minimal|мінімалізм|минимализм|тиша|тихий)\b',PRESETS['quiet']),
+        rules=phrase_rules()+[
             (r'\b(dark|темн\w*|тёмн\w*)\b',{'theme':'dark'}),
             (r'\b(light|світл\w*|светл\w*)\b',{'theme':'light'}),
             (r'\b(red|червон\w*|красн\w*)\b',{'accent':'#ef655b'}),

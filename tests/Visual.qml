@@ -77,9 +77,26 @@ ShellRoot {
                 } else if (stage === 9) {
                     motion.shown = false;
                     motion.shown = true;
-                } else {
+                } else if (stage === 10) {
                     if (motion.running) return;
                     check(card.opacity === 1 && card.scale === 1, 'rapid reopen settles');
+                    lab.browsePresets();
+                } else if (stage === 11) {
+                    check(lab.galleryItem !== null && lab.catalog.length >= 24, 'gallery loads full catalog');
+                    lab.galleryItem.category = 'light';
+                    check(lab.galleryItem.results.length > 0 && lab.galleryItem.results.every(item => item.settings.theme === 'light'), 'light filter');
+                    lab.galleryItem.category = 'calm';
+                    check(lab.galleryItem.results.every(item => item.settings.reducedMotion), 'calm filter');
+                    lab.galleryItem.category = 'all';
+                    const field = input.findChild(lab.galleryItem, 'nothing-preset-search');
+                    field.text = 'Game Focus';
+                    check(lab.galleryItem.results.length === 1, 'preset search');
+                    field.forceActiveFocus();
+                    input.keyClick(Qt.Key_Return);
+                } else {
+                    check(!lab.browsing && lab.proposal !== null, 'keyboard opens recipe preview');
+                    check(lab.proposal.changes.showDesktopClock === false, 'game recipe preview');
+                    check(Settings.values.theme === 'light' && Settings.values.showDesktopClock, 'gallery did not auto apply');
                     console.log('VISUAL_PASS'); Qt.quit();
                 }
                 ++stage;

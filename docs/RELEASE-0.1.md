@@ -1,4 +1,4 @@
-# Nothing Shell 0.1.0-preview.5
+# Nothing Shell 0.1.0-preview.6
 
 This first preview can be launched as an independent Hyprland login session. It also remains testable as a nested window alongside KDE. It is not a stable release candidate: live Wayland, PAM locking, portal/screencast and hardware acceptance remain pending in this restricted development environment.
 
@@ -83,3 +83,15 @@ The bridge API and configuration are tested offscreen; actual Wayland placement,
 - Added regressions for damaged-cache repair, diagnostic privacy/no mutations and actual diagnostic-process completion in the preferences UI.
 
 No system files or services are changed by diagnostics. Missing build tools can prevent a cache repair; errors remain explicit and compatibility mode is available. Live compositor acceptance remains pending.
+
+
+## preview.6 · Preset gallery and fullscreen
+
+- 24 complete original appearance recipes with an on-demand gallery, static previews, search, light/dark/reduced-motion filters, keyboard selection and explicit apply/undo.
+- Names and Ukrainian aliases work in the existing offline phrase parser; `preset:<id>, additional description` supports predictable preset selection plus adjustments.
+- All recipes are complete over the appearance allowlist, preventing hidden-widget and reduced-motion settings from leaking into the next recipe. Personal app history, favorites and DND are preserved.
+- True fullscreen: Super+F / Super+F11, with an explicit fullscreen mode and layout awareness disabled. Super+F11 requests bypass of app shortcut inhibition; it does not bypass screen locking.
+- Maximized: Super+Shift+F. Existing application F11/Alt+Enter behavior is not bound globally.
+- Newly mapped top layers stay below an already-fullscreen window. This does not suppress overlay-layer notifications or alter an application's internal graphics settings.
+
+Tests cover every recipe's validation, uniqueness, preview/apply/undo, capsule roundtrip, aliases and custom adjustments; real QML tests cover gallery loading, filtering and keyboard preview without automatic apply. Native Lua parsing and recorded bind actions/options are verified. Live game and physical key behavior remain pending.
