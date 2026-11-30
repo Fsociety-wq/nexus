@@ -9,11 +9,13 @@ Item {
     property var entries: []
     property string category: 'all'
     readonly property var results: entries.filter(entry => {
-        const matches = category === 'all' || (category === 'calm' ? entry.settings.reducedMotion : entry.settings.theme === category);
+        const matches = category === 'all' || (category === 'mine' ? entry.personal === true : category === 'calm' ? entry.settings.reducedMotion : entry.settings.theme === category);
         const text = (entry.name + ' ' + entry.description + ' ' + entry.aliases.join(' ')).toLocaleLowerCase();
         return matches && text.indexOf(search.text.trim().toLocaleLowerCase()) >= 0;
     })
     signal presetPicked(string presetId)
+    signal removalRequested(string presetId)
+    property var pendingRemoval: null
     signal closeRequested
     Keys.onEscapePressed: closeRequested()
     Component.onCompleted: Qt.callLater(() => search.forceActiveFocus())
@@ -45,7 +47,7 @@ Item {
             Layout.fillWidth: true
             spacing: 5
             Repeater {
-                model: [{id:'all',name:'Усі'},{id:'dark',name:'Темні'},{id:'light',name:'Світлі'},{id:'calm',name:'Мінімум руху'}]
+                model: [{id:'all',name:'Усі'},{id:'mine',name:'Мої'},{id:'dark',name:'Темні'},{id:'light',name:'Світлі'},{id:'calm',name:'Мінімум руху'}]
                 NButton {
                     required property var modelData
                     text: modelData.name
@@ -83,6 +85,15 @@ Item {
                     color: tile.hovered ? Theme.hover : Theme.surface
                     radius: Theme.smallCorner
                     border.color: tile.activeFocus || (grid.activeFocus && tile.GridView.isCurrentItem) ? Theme.accent : Theme.border
+                }
+                NButton {
+                    anchors.top: parent.top; anchors.right: parent.right; anchors.margins: 9
+                    z: 2
+                    objectName: 'remove-' + tile.modelData.id
+                    visible: tile.modelData.personal === true
+                    glyph: 'close'; implicitWidth: 28; implicitHeight: 28
+                    Accessible.name: 'Видалити стиль '+tile.modelData.name
+                    onClicked: { root.pendingRemoval=tile.modelData; removeDialog.open(); }
                 }
                 contentItem: ColumnLayout {
                     spacing: 6
@@ -140,4 +151,17 @@ Item {
         }
         Caption { text: root.results.length + ' стилів · ↑ ↓ ← → вибір · Enter перегляд · Esc назад'; font.pixelSize: 10; Layout.fillWidth: true; wrapMode: Text.WordWrap }
     }
+    Dialog {
+        id: removeDialog
+        objectName: 'nothing-remove-style-dialog'
+        title: 'Видалити збережений стиль?'
+        modal: true
+        anchors.centerIn: parent
+        width: Math.min(400,root.width-24)
+        standardButtons: Dialog.Yes | Dialog.No
+        onAccepted: { if (root.pendingRemoval) root.removalRequested(root.pendingRemoval.id); root.pendingRemoval=null; }
+        onRejected: root.pendingRemoval=null
+        contentItem: Label { text: root.pendingRemoval ? 'Стиль «'+root.pendingRemoval.name+'» буде прибрано з галереї. Поточне оформлення не зміниться.' : ''; wrapMode: Text.WordWrap; textFormat: Text.PlainText }
+    }
+
 }

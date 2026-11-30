@@ -38,10 +38,11 @@ ShellRoot {
                     anchors.fill: parent
                     anchors.margins: 24
                     onLoaded: {
+                        if (Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'tweaks') item.tweaking=true;
                         if (Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'presets') item.browsePresets();
                         if (Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'design') { item.promptField.text = 'Orbit, панель знизу, м’які кути'; item.inspect(); }
                     }
-                    source: Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'shortcuts' ? '../modules/ShortcutGuide.qml' : ['design','presets'].indexOf(Quickshell.env('NOTHING_SHELL_HARNESS_PAGE')) >= 0 ? '../modules/DesignLab.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'settings' ? '../modules/Preferences.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'workspaces' ? '../modules/WorkspacePicker.qml' : '../modules/Launcher.qml'
+                    source: Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'shortcuts' ? '../modules/ShortcutGuide.qml' : ['design','presets','tweaks'].indexOf(Quickshell.env('NOTHING_SHELL_HARNESS_PAGE')) >= 0 ? '../modules/DesignLab.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'settings' ? '../modules/Preferences.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'workspaces' ? '../modules/WorkspacePicker.qml' : '../modules/Launcher.qml'
                 }
             }
         }

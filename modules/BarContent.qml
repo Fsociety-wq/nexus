@@ -160,6 +160,15 @@ Surface {
             }
         }
         NButton {
+            objectName: 'nothing-fullscreen'
+            visible: !bar.compact
+            glyph: 'fullscreen'
+            enabled: Desktop.connected && Desktop.windows.some(window => window.activated)
+            Accessible.name: 'Повний екран активного вікна'
+            hint: 'Повний екран · Super+F / Super+F11'
+            onClicked: Desktop.toggleFullscreen()
+        }
+        NButton {
             visible: !bar.narrow
             glyph: 'network'
             text: bar.width > 1600 ? bar.systemStatus.network : ''

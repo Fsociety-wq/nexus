@@ -4,9 +4,20 @@ import base64, hashlib, json, re
 from pathlib import Path
 from . import config
 
-from .presets import STYLE_KEYS, PRESETS, catalog, phrase_rules
+from .presets import STYLE_KEYS, PRESETS, catalog as bundled_catalog, phrase_rules
 
 KEYS = STYLE_KEYS
+
+def catalog(path=None):
+    from . import style_library
+    return bundled_catalog()+style_library.catalog(path or config.config_path())
+
+def preview(changes,path=None,expected_base=None):
+    checked(changes)
+    before=config.read(path)
+    if expected_base is not None and expected_base!=signature(before):raise ValueError('Оформлення змінилося. Онови перегляд.')
+    return {'base':signature(before),'changes':dict(changes),'diff':[
+        {'key':key,'before':before[key],'after':value} for key,value in changes.items() if before[key]!=value], 'notes':[]}
 
 def signature(data):
     return hashlib.sha256(json.dumps({k:data[k] for k in KEYS},sort_keys=True).encode()).hexdigest()
@@ -33,6 +44,12 @@ def plan(prompt: str,path=None):
         except (ValueError,UnicodeError) as exc:raise ValueError('Invalid style capsule. Nothing has been changed.') from exc
         notes.append('Portable style capsule; no files, apps or commands are included.')
     else:
+        if text.casefold().startswith('saved:'):
+            from . import style_library
+            key,_,text=text.partition(':')[2].partition(',')
+            entry=next((entry for entry in style_library.read(path or config.config_path()) if entry['id']==key.strip()),None)
+            if entry is None:raise ValueError('Збережений стиль не знайдено.')
+            changes=dict(entry['settings'])
         if text.casefold().startswith('preset:'):
             key,_,extra=text.partition(':')[2].partition(',')
             key=key.casefold().strip()
@@ -70,10 +87,8 @@ def plan(prompt: str,path=None):
         if colours:changes['accent']=colours[-1]
         if not changes:raise ValueError('Не розпізнано стиль. Спробуй: «темна, червоний, панель знизу, плавні анімації» або Signal / Paper / Quiet / Orbit.')
         notes.append('Offline phrase matching, not a neural model. Unrecognized words are ignored; review the exact changes below.')
-    checked(changes)
-    before=config.read(path)
-    return {'base':signature(before),'changes':changes,'diff':[
-        {'key':key,'before':before[key],'after':value} for key,value in changes.items() if before[key]!=value], 'notes':notes}
+    result=preview(changes,path);result['notes']=notes
+    return result
 
 def apply(proposal,path=None):
     path=path or config.config_path()

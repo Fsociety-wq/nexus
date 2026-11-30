@@ -12,6 +12,7 @@ Item {
     property var proposal: null
     property var catalog: []
     property bool browsing: false
+    property bool tweaking: false
     readonly property var galleryItem: galleryLoader.item
     function browsePresets() { browsing = true; }
     property string message: ''
@@ -24,7 +25,17 @@ Item {
     }
     Component.onCompleted: {
         Qt.callLater(() => prompt.forceActiveFocus());
-        Settings.execute(['design','presets'], (okay,data,error) => { if (okay) catalog = data.presets; else message = error; });
+        Settings.execute(['design','presets'], (okay,data,error) => { if (okay) { catalog = data.presets; message = data.warning || ''; } else message = error; });
+    }
+    function adjust(key,value) {
+        if (Settings.pending) return;
+        const changes=Object.assign({},proposal?.changes || {});
+        changes[key]=value;
+        if (key === 'animations') changes.reducedMotion = value === 'off';
+        Settings.execute(['design','preview',JSON.stringify({changes:changes,base:proposal?.base || null})],(okay,data,error) => {
+            if (okay) { proposal=data.proposal; message='Це перегляд. Натисни «Застосувати», щоб змінити оформлення.'; }
+            else message=error;
+        });
     }
     function inspect() {
         browsing = false;
@@ -41,7 +52,8 @@ Item {
         sourceComponent: Component {
             PresetGallery {
                 entries: root.catalog
-                onPresetPicked: presetId => { prompt.text = 'preset:' + presetId; root.inspect(); }
+                onPresetPicked: presetId => { prompt.text = (presetId.indexOf('local-') === 0 ? 'saved:' : 'preset:') + presetId; root.inspect(); }
+                onRemovalRequested: presetId => Settings.execute(['design','remove',presetId],(okay,data,error) => { if (okay) { root.catalog=data.presets; root.message='Стиль видалено з галереї. Поточне оформлення збережене.'; } else root.message=error; })
                 onCloseRequested: { root.browsing = false; prompt.forceActiveFocus(); }
             }
         }
@@ -52,9 +64,11 @@ Item {
         spacing: 12
         RowLayout {
             Heading { text: 'Style lab'; Layout.fillWidth: true }
+            NButton { objectName: 'nothing-save-style'; text: 'Зберегти'; enabled: !Settings.pending; onClicked: saveDialog.open() }
             NButton { glyph: 'close'; Accessible.name: 'Close Style lab'; onClicked: root.closeRequested() }
         }
         Caption {
+            visible: !root.tweaking
             Layout.fillWidth: true
             text: 'Опиши вигляд → переглянь → застосуй. Легкий офлайн-помічник розуміє підтримувані фрази.'
             wrapMode: Text.WordWrap
@@ -68,9 +82,19 @@ Item {
                 enabled: root.catalog.length > 0 && !Settings.pending
                 onClicked: root.browsePresets()
             }
-            Caption { text: 'Вибери основу й доповни її своїми словами.'; Layout.fillWidth: true; wrapMode: Text.WordWrap }
+            NButton { text: root.tweaking ? 'Опис словами' : 'Налаштувати'; selected: root.tweaking; onClicked: root.tweaking = !root.tweaking }
+            Item { Layout.fillWidth: true }
+        }
+        StyleTweaks {
+            visible: root.tweaking
+            Layout.fillWidth: true
+            Layout.preferredHeight: 164
+            values: root.preview
+            enabled: !Settings.pending
+            onPatchRequested: (key,value) => root.adjust(key,value)
         }
         TextArea {
+            visible: !root.tweaking
             id: prompt
             objectName: 'nothing-design-prompt'
             Layout.fillWidth: true
@@ -88,6 +112,7 @@ Item {
             background: Rectangle { color: Theme.background; radius: Theme.smallCorner; border.color: prompt.activeFocus ? Theme.accent : Theme.border }
         }
         RowLayout {
+            visible: !root.tweaking
             Layout.fillWidth: true
             NButton { text: 'Переглянути'; enabled: !Settings.pending && prompt.text.trim().length > 0 && prompt.text.length <= 4096; onClicked: root.inspect() }
             NButton {
@@ -101,7 +126,7 @@ Item {
         }
         Rectangle {
             Layout.fillWidth: true
-            Layout.preferredHeight: 92
+            Layout.preferredHeight: root.tweaking ? 72 : 92
             radius: root.preview.roundness
             color: root.preview.theme === 'dark' ? '#101112' : '#f0f0ed'
             border.color: Theme.border
@@ -152,4 +177,24 @@ Item {
             }
         }
     }
+    Dialog {
+        id: saveDialog
+        objectName: 'nothing-save-dialog'
+        title: 'Назви свій стиль'
+        modal: true
+        width: Math.min(400,root.width-24)
+        anchors.centerIn: parent
+        standardButtons: Dialog.Save | Dialog.Cancel
+        onOpened: { styleName.text=''; styleName.forceActiveFocus(); }
+        onAccepted: Settings.execute(['design','save',JSON.stringify({name:styleName.text,proposal:root.proposal})],(okay,data,error) => {
+            if (okay) { root.catalog=data.presets; root.message='Стиль збережено в галереї «Мої». Оформлення не застосовується автоматично.'; }
+            else root.message=error;
+        })
+        ColumnLayout {
+            width: parent.width
+            TextField { id: styleName; objectName: 'nothing-style-name'; Layout.fillWidth: true; maximumLength: 48; placeholderText: 'Мій вечірній стиль'; selectByMouse: true }
+            Label { text: 'Збережеться поточний перегляд, без історії програм. Застосування залишається окремою дією.'; Layout.fillWidth: true; wrapMode: Text.WordWrap; textFormat: Text.PlainText }
+        }
+    }
+
 }

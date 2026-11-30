@@ -1,4 +1,4 @@
-# Nothing Shell 0.1.0-preview.6
+# Nothing Shell 0.1.0-preview.7
 
 This first preview can be launched as an independent Hyprland login session. It also remains testable as a nested window alongside KDE. It is not a stable release candidate: live Wayland, PAM locking, portal/screencast and hardware acceptance remain pending in this restricted development environment.
 
@@ -95,3 +95,14 @@ No system files or services are changed by diagnostics. Missing build tools can 
 - Newly mapped top layers stay below an already-fullscreen window. This does not suppress overlay-layer notifications or alter an application's internal graphics settings.
 
 Tests cover every recipe's validation, uniqueness, preview/apply/undo, capsule roundtrip, aliases and custom adjustments; real QML tests cover gallery loading, filtering and keyboard preview without automatic apply. Native Lua parsing and recorded bind actions/options are verified. Live game and physical key behavior remain pending.
+
+
+## preview.7 · Personal styles and manual editing
+
+- Compact manual controls create drafts for theme, motion, motif, clock, icons, panel position, accent and corners; Apply remains explicit.
+- Save the preview or current appearance under a name. Personal recipes are complete, bounded to 32, separate from config, and shown under My styles.
+- UUID identifiers and fixed storage paths keep names as data; style keys are allowlisted and file/schema limits validated. Saving does not apply the draft or include personal app history.
+- Deletion is confirmed in the gallery and preserves the previous library. A malformed library is preserved and the built-in 24-style catalog stays available with a warning.
+- Added a fullscreen control to wide panels, using the existing active-window compositor action; keyboard controls remain available when fullscreen hides the panel.
+
+Tests cover manual keyboard editing, preview-without-apply, save/dialog flow, personal gallery selection, delete cancellation/confirmation, corrupted data, duplicate names, limits and stale previews. Live compositor and physical fullscreen-button behavior remain pending.

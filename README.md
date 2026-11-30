@@ -2,7 +2,7 @@
 
 An original, modular Qt 6 / QML desktop shell built with **Quickshell** on **Hyprland**. Target: Arch Linux and EndeavourOS. This is a desktop shell, not a distribution, ISO or replacement package manager.
 
-**Status: v0.1.0-preview.6, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
+**Status: v0.1.0-preview.7, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
 
 ## Start alongside KDE
 
@@ -143,7 +143,7 @@ The repository distribution can also include `studio/`, the existing Ukrainian d
 See [v0.1 release notes](docs/RELEASE-0.1.md) before installing an independent session. The bundled archive contains only the standalone shell; the repository's Studio source is separate to avoid recursive release bundles.
 
 
-Latest preview artifacts are available under [releases/v0.1.0-preview.6](releases/v0.1.0-preview.6/). This is a source preview; Native Wayland acceptance remains pending.
+Latest preview artifacts are available under [releases/v0.1.0-preview.7](releases/v0.1.0-preview.7/). This is a source preview; Native Wayland acceptance remains pending.
 
 
 ### Visual refinement · preview.2
@@ -218,3 +218,16 @@ After choosing a recipe, append words such as `preset:paper, червоний, �
 Fullscreen dispatch explicitly sets `mode='fullscreen'` and `layout_aware=false`; newly mapped top layers are configured below existing fullscreen windows. Overlay-layer notifications/menus have their normal higher priority. See the official [fullscreen dispatcher](https://wiki.hypr.land/0.55.0/configuring/basics/dispatchers/) and [bind flags](https://wiki.hypr.land/configuring/core/binds/flags/). Lua actions/options and native config parsing are tested; actual game/input-inhibition behavior needs a live Wayland session.
 
 [Галерея 24 стилів · знімок реальних QML-компонентів](docs/screenshots/preset-gallery.png). Знімок не підтверджує живий сеанс Wayland.
+
+
+### Personal styles and manual previews · preview.7
+
+In **Style lab → Налаштувати**, choose the theme, motion, background, clock, icon style, panel position, accent and corners with ordinary controls. These controls create a validated proposal, not an immediate settings write. **Застосувати** and guarded Undo keep their existing behavior. Choosing a motion preset also updates the draft's Reduced Motion flag consistently.
+
+**Зберегти** names the current preview (or current appearance when no draft exists) and adds it to **Готові стилі → Мої** without applying it. Up to 32 personal styles are stored in the active profile's `style-library.json`, separately from settings; the built-in 24 recipes remain immutable. Names are bounded Unicode text, never filenames or commands. Recipes contain only the appearance allowlist, not favorites, history or DND. Duplicate names and stale previews are rejected.
+
+The personal tile's delete control asks for confirmation and preserves `style-library-before-delete.json` before removing the entry. Removal never changes the current appearance. A malformed library is preserved and reported; the built-in gallery remains available. Nested testing uses its own config profile, so personal styles in that test are separate from the standalone profile. Appearance capsules remain the portable option between profiles.
+
+A new original fullscreen symbol on panels at least 1180 pixels wide toggles the active window using the existing compositor fullscreen action. It stays disabled without an active compositor window; use Super+F / Super+F11 to leave fullscreen when the panel is hidden. Physical click/dispatch behavior still needs live Wayland acceptance.
+
+[Ручні налаштування · знімок реальних QML-компонентів](docs/screenshots/manual-style.png).

@@ -21,6 +21,10 @@ Singleton {
             return;
         Hyprland.dispatch(Hyprland.usingLua ? 'hl.dsp.focus({workspace=' + number + '})' : 'workspace ' + number);
     }
+    function toggleFullscreen() {
+        if (!connected || !windows.some(window => window.activated)) return;
+        Hyprland.dispatch(Hyprland.usingLua ? "hl.dsp.window.fullscreen({action='toggle',mode='fullscreen',layout_aware=false})" : 'fullscreen 0');
+    }
     function activate(window) {
         if (window && window.wayland)
             window.wayland.activate();
