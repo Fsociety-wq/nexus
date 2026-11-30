@@ -23,7 +23,7 @@ class AutomaticPlaybackTests(unittest.TestCase):
         from main import Controller
         self.temp=tempfile.TemporaryDirectory();self.root=Path(self.temp.name)
         self.settings=QSettings(str(self.root/'settings.ini'),QSettings.Format.IniFormat)
-        with patch('main.QSettings',return_value=self.settings):self.c=Controller(self.app)
+        with patch('main.QSettings',return_value=self.settings),patch('auto_playback.is_hyprland',return_value=False):self.c=Controller(self.app)
         self.auto=self.c.autoplay
         self.sync=patch.object(self.auto,'sync_wallpaper');self.sync.start()
 

@@ -5,15 +5,23 @@ import sys
 import math
 import random
 import signal
+import subprocess
 import time
 from datetime import date, datetime
 from pathlib import Path
 
-# XWayland allows input-transparent floating windows on KDE Wayland too.
-os.environ.setdefault('QT_QPA_PLATFORM', 'xcb')
+from overlay_backend import choose_backend,NativeLayer,frame_budget
+from PySide6.QtCore import QSettings
+_backend_preferences=QSettings('SeasonalOverlay','SeasonalOverlay')
+_backend_env=dict(os.environ)
+_backend_env.setdefault('SEASONAL_OVERLAY_BACKEND',str(_backend_preferences.value('overlay_backend','auto')))
+OVERLAY_BACKEND=choose_backend(sys.argv,_backend_env)
+# Set before QApplication; layer-shell is opted into only for effect windows.
+if os.environ.get('QT_QPA_PLATFORM') not in ('offscreen','minimal'):
+    os.environ['QT_QPA_PLATFORM']='wayland' if OVERLAY_BACKEND=='hyprland' else 'xcb'
 from PySide6.QtCore import Qt, QTimer, QSettings, QElapsedTimer, QLockFile, QStandardPaths
 from PySide6.QtGui import QColor, QPainter, QPainterPath, QPen, QIcon, QPixmap, QAction, QActionGroup
-from PySide6.QtWidgets import QApplication, QWidget, QSystemTrayIcon, QMenu
+from PySide6.QtWidgets import QApplication, QWidget, QSystemTrayIcon, QMenu, QMessageBox
 
 from holiday_calendar import HolidayCalendar
 from holiday_catalog import SCENES as HOLIDAY_SCENES, LABELS as HOLIDAY_LABELS, PACKS as HOLIDAY_PACKS, QUALITY as HOLIDAY_QUALITY
@@ -61,7 +69,7 @@ class Overlay(QWidget):
         # KWin hides utility windows in Show Desktop mode. A dock remains
         # above Plasma's desktop layer. Set before creating the native window;
         # no struts are set, so this overlay reserves no desktop space.
-        self.setAttribute(Qt.WidgetAttribute.WA_X11NetWmWindowTypeDock)
+        if controller.native_layer is None:self.setAttribute(Qt.WidgetAttribute.WA_X11NetWmWindowTypeDock)
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
         self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
@@ -71,6 +79,10 @@ class Overlay(QWidget):
         self.holiday_engine=None
         self.holiday_identity=None
         self.reset()
+        if controller.native_layer is not None:
+            self.winId()
+            self.windowHandle().setScreen(screen)
+            controller.native_layer.attach(self.windowHandle(),screen)
         self.show()
 
     def geometry_changed(self,geometry):
@@ -184,7 +196,7 @@ class Overlay(QWidget):
             painter.restore()
 
         painter.setOpacity(1)
-        self.controller.accents.draw(painter,self.geometry(),time.monotonic())
+        if self.controller.overlay_backend!='hyprland':self.controller.accents.draw(painter,self.geometry(),time.monotonic())
         self.controller.stickers.draw(painter, self.width(), self.height())
         self.controller.widgets.draw(painter, self.width(), self.height())
         self.controller.new_year.draw(painter, self.width(), self.height())
@@ -196,6 +208,8 @@ class Overlay(QWidget):
 class Controller:
     def __init__(self, app):
         self.app = app
+        self.overlay_backend=OVERLAY_BACKEND if app.platformName() not in ('offscreen','minimal') else 'compat'
+        self.native_layer=NativeLayer() if OVERLAY_BACKEND=='hyprland' and app.platformName()=='wayland' else None
         self.settings = QSettings('SeasonalOverlay', 'SeasonalOverlay')
         self.holidays=HolidayCalendar(self.settings)
         self.monitors = MonitorProfiles(self.settings)
@@ -379,10 +393,10 @@ class Controller:
                        if self.widgets.focus.phase == 'focus' else 'Перерва завершена. Можна повертатися до справ.')
             self.tray.showMessage('Пори року · Таймер', message,
                                   QSystemTrayIcon.MessageIcon.Information, 7000)
-        if not paused:self.accents.update(now)
+        if not paused and self.overlay_backend!='hyprland':self.accents.update(now)
         particles=any(self.effect_enabled(window.screen) for window in self.windows)
-        animated=not paused and (particles or bool(self.stickers.items) or self.new_year.elapsed is not None or self.accents.mode!='off')
-        fps=self.fps
+        animated=not paused and (particles or bool(self.stickers.items) or self.new_year.elapsed is not None or (self.overlay_backend!='hyprland' and self.accents.mode!='off'))
+        fps=min((frame_budget(self.fps,self.overlay_backend,window.geometry(),window.devicePixelRatioF()) for window in self.windows),default=self.fps)
         if any(self.effect_mode(window.screen) in HOLIDAY_SCENES and self.effect_enabled(window.screen) for window in self.windows):
             fps=min(fps,HOLIDAY_QUALITY[self.holidays.quality]['fps'])
         interval=round(1000/fps) if animated else 1000
@@ -396,6 +410,8 @@ class Controller:
 
 
 def main():
+    if OVERLAY_BACKEND=='hyprland' and not os.environ.get('WAYLAND_DISPLAY') and os.environ.get('QT_QPA_PLATFORM') not in ('offscreen','minimal'):
+        print('Режим Hyprland потрібно запускати всередині сеансу Wayland. Для сумісного режиму: ./run.sh --compat-overlay',file=sys.stderr);return 2
     app = QApplication(sys.argv)
     app.setApplicationName('SeasonalStudio')
     app.setQuitOnLastWindowClosed(False)
@@ -408,7 +424,12 @@ def main():
         return 0
     request = runtime/'open-studio.request'
     request.unlink(missing_ok=True)
-    controller = Controller(app)
+    try:controller = Controller(app)
+    except (OSError,RuntimeError,subprocess.TimeoutExpired) as exc:
+        message='Не вдалося запустити оверлей: '+str(exc)+'\nСумісний режим: ./run.sh --compat-overlay --studio'
+        print(message,file=sys.stderr)
+        if app.platformName() not in ('offscreen','minimal'):QMessageBox.critical(None,'Режим оверлею недоступний',message)
+        return 2
     request_timer = QTimer(app)
     def handle_open_request():
         if request.exists():

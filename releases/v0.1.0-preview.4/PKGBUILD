@@ -1,0 +1,19 @@
+pkgname=nothing-shell
+pkgver=0.1.0_preview.4
+pkgrel=1
+pkgdesc='Independent Quickshell desktop on Hyprland — preview'
+arch=('any')
+license=('MIT')
+depends=('hyprland>=0.57' 'quickshell>=0.3.2' 'qt6-wayland' 'python' 'glib2' 'dbus' 'hyprlock' 'polkit-kde-agent' 'xdg-desktop-portal' 'xdg-desktop-portal-hyprland' 'xdg-desktop-portal-gtk' 'kitty' 'dolphin')
+source=('nothing-shell-0.1.0-preview.4.tar.gz')
+sha256sums=('224b4470cb77c6f0682f279252600fd3bdafe1ae58271a14996c1b874bb75c20')
+package() {
+    local source_root="$srcdir/nothing-shell-0.1.0-preview.4"
+    install -dm755 "$pkgdir/usr/share/nothing-shell" "$pkgdir/usr/bin" "$pkgdir/usr/share/wayland-sessions"
+    cp -a "$source_root"/. "$pkgdir/usr/share/nothing-shell/"
+    printf '#!/bin/sh\nexec python3 /usr/share/nothing-shell/scripts/nothing-start --nested "$@"\n' > "$pkgdir/usr/bin/nothing-shell"
+    printf '#!/bin/sh\nexec python3 /usr/share/nothing-shell/scripts/nothing-start --session "$@"\n' > "$pkgdir/usr/bin/nothing-session"
+    chmod 755 "$pkgdir/usr/bin/nothing-shell" "$pkgdir/usr/bin/nothing-session"
+    sed 's|@SESSION_EXEC@|/usr/bin/nothing-session|' "$source_root/session/nothing-shell.desktop.in" > "$pkgdir/usr/share/wayland-sessions/nothing-shell.desktop"
+    install -Dm644 "$source_root/LICENSE" "$pkgdir/usr/share/licenses/nothing-shell/LICENSE"
+}

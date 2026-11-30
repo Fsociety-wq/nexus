@@ -1,4 +1,4 @@
-# Nothing Shell 0.1.0-preview.3
+# Nothing Shell 0.1.0-preview.4
 
 This first preview can be launched as an independent Hyprland login session. It also remains testable as a nested window alongside KDE. It is not a stable release candidate: live Wayland, PAM locking, portal/screencast and hardware acceptance remain pending in this restricted development environment.
 
@@ -60,3 +60,15 @@ Native Wayland, frame timing and hardware acceptance remain pending. No new perf
 - Verified local upgrade with rollback copy; Studio can inspect the last log and request a confirmed repair of the recognized previous system session entry.
 
 The inspected login-manager journal returned to an existing KDE VT without starting Nothing Shell. Fully end the KDE session before selecting the independent shell. System registration changes require separate administrator confirmation and are not made by a local upgrade.
+
+
+## preview.4 · Hyprland compatibility
+
+- Super+Q launches Kitty; Super+C closes the focused window, matching the installed Hyprland example. Super+Enter remains a terminal alias.
+- Added Super+R launcher, Super+P pseudo, Super+J split, special workspace keys, workspace wheel and standard media keys. Super+M opens the confirmed session menu instead of immediately ending the compositor.
+- No user Hyprland config is overwritten or executed. Keyboard layout bind resolution is explicit.
+- Companion Studio: opt-in/automatically selected native Hyprland mode via a small source-built LayerShellQt bridge, per-output top-layer surfaces with no keyboard interactivity or exclusive space, and ordinary studio windows.
+- Runtime 30 FPS / 24 FPS for 4K framebuffer sizes (including HiDPI), without rewriting the stored user FPS. Optional fullscreen autopausing reads Hyprland instead of installing a KWin watcher; no Plasma wallpaper pause requests in Hyprland.
+- Native cursor ornament tracking is disabled in this mode because ordinary Wayland clients do not get global pointer coordinates. KDE-specific appearance features still require Plasma.
+
+The bridge API and configuration are tested offscreen; actual Wayland placement, input pass-through, frame pacing and physical key delivery remain unverified in this execution sandbox. No measured FPS improvement is claimed.

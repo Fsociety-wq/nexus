@@ -23,6 +23,7 @@ ShellRoot {
         function launcher(): void {
             root.toggle('launcher', Quickshell.screens.find(s => Hyprland.monitorFor(s)?.focused) || root.activeScreen);
         }
+        function session(): void { root.toggle('session', root.activeScreen); }
         function style(): void {
             root.toggle('design', Quickshell.screens.find(s => Hyprland.monitorFor(s)?.focused) || root.activeScreen);
         }

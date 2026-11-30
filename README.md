@@ -2,7 +2,7 @@
 
 An original, modular Qt 6 / QML desktop shell built with **Quickshell** on **Hyprland**. Target: Arch Linux and EndeavourOS. This is a desktop shell, not a distribution, ISO or replacement package manager.
 
-**Status: v0.1.0-preview.3, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
+**Status: v0.1.0-preview.4, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
 
 ## Start alongside KDE
 
@@ -143,7 +143,7 @@ The repository distribution can also include `studio/`, the existing Ukrainian d
 See [v0.1 release notes](docs/RELEASE-0.1.md) before installing an independent session. The bundled archive contains only the standalone shell; the repository's Studio source is separate to avoid recursive release bundles.
 
 
-Latest preview artifacts are available under [releases/v0.1.0-preview.3](releases/v0.1.0-preview.3/). This is a source preview; Native Wayland acceptance remains pending.
+Latest preview artifacts are available under [releases/v0.1.0-preview.4](releases/v0.1.0-preview.4/). This is a source preview; Native Wayland acceptance remains pending.
 
 
 ### Visual refinement · preview.2
@@ -168,3 +168,27 @@ Menu entrance/exit animations preserve their position when toggled rapidly. Keyb
 For login fixes and managed updates, see [INSTALL](docs/INSTALL.md). A session selected while switching users can return to an existing KDE session: fully log out of KDE before testing the separate session.
 
 [Style lab offscreen capture](docs/screenshots/style-lab.png) shows the real QML page and pending proposal; it does not establish native-session acceptance.
+
+
+### Hyprland shortcuts · preview.4
+
+The isolated configuration now follows the common bindings in the installed Hyprland example. User `~/.config/hypr` is still not sourced or changed.
+
+| Keys | Action |
+| --- | --- |
+| Super+Q / Super+Enter | Kitty |
+| Super+C | Close focused window |
+| Super+R / Super+Space | Nothing Shell launcher |
+| Super+E | Dolphin |
+| Super+V / Super+F | Toggle floating / fullscreen |
+| Super+P / Super+J | Pseudotiling / change split |
+| Super+S / Super+Shift+S | Show special workspace / send window there |
+| Super+1…0 / Super+Shift+1…0 | Workspace / move window |
+| Super+mouse wheel | Previous/next workspace |
+| Super+M | Session menu with confirmation |
+| Super+L | Lock, if hyprlock is installed |
+| Super+Ctrl+R | Guarded shell restart |
+
+Media/volume/brightness keys call `playerctl`, `wpctl` and `brightnessctl` where installed. Missing optional utilities are not installed automatically. Bind lookup uses the base keyboard layout, so switching between US/UA does not intentionally change the shortcut positions. Physical keyboard behavior and nested host shortcut interception still need live testing. A recording Lua test verifies registered actions and rejects duplicate key combinations; native Hyprland validates the configuration.
+
+The companion Studio now has a separate native Hyprland overlay mode: see [Studio instructions](studio/README.md). The source archive contains only the shell; the Studio source and native bridge source are separate in this repository.

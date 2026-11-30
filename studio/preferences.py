@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 from PySide6.QtCore import QStandardPaths
-from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel, QCheckBox, QPushButton
+from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel, QCheckBox, QPushButton, QComboBox
 
 MARKER = 'X-SeasonalOverlay-Managed=true'
 
@@ -40,6 +40,17 @@ class PreferencesPage(QWidget):
         title.setWordWrap(True)
         title.setStyleSheet('font-size:23px; font-weight:700;')
         layout.addWidget(title)
+        backend=QComboBox();backend.setObjectName('overlay-backend-choice')
+        for label,key in [('Автоматично визначати середовище','auto'),('Hyprland · native Wayland, легкий режим','hyprland'),('KDE / XWayland · сумісність','compat')]:backend.addItem(label,key)
+        backend.setCurrentIndex(max(0,backend.findData(str(panel.c.settings.value('overlay_backend','auto')))))
+        def change_backend(index):
+            panel.c.settings.setValue('overlay_backend',backend.itemData(index))
+            panel.note('Режим збережено. Заверши програму через трей і запусти знову. Вікно студії залишається звичайним вікном.')
+        backend.currentIndexChanged.connect(change_backend)
+        layout.addWidget(QLabel('Режим оверлею · застосовується після перезапуску'))
+        layout.addWidget(backend)
+        backend_note=QLabel('Hyprland: поверхні Wayland без захоплення клавіатури, до 30 FPS (24 для 4K), автопауза в повноекранних програмах за вибором. Курсорні прикраси тут вимкнені: глобальна позиція курсора недоступна через звичайний Wayland API. KDE-теми й скло потребують сеансу Plasma.')
+        backend_note.setWordWrap(True);layout.addWidget(backend_note)
         startup = QCheckBox('Запускати ефекти разом із входом у систему')
         startup.setChecked(autostart_enabled())
         def toggle(value):

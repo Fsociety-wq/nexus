@@ -8,7 +8,7 @@ hl.config({
         blur={enabled=false},shadow={enabled=true,range=12,render_power=2,color='rgba(00000044)'}},
     animations={enabled=true},
     dwindle={preserve_split=true},
-    input={kb_layout='us,ua',kb_options='grp:alt_shift_toggle',follow_mouse=0,
+    input={kb_layout='us,ua',kb_options='grp:alt_shift_toggle',follow_mouse=0,resolve_binds_by_sym=false,
         touchpad={natural_scroll=true}},
     misc={disable_hyprland_logo=true,disable_splash_rendering=true,force_default_wallpaper=0},
 })
@@ -33,7 +33,12 @@ hl.on('hyprland.start',function()
     local services=os.getenv('NOTHING_SHELL_SERVICES_COMMAND')
     if os.getenv('NOTHING_SHELL_SESSION_KIND')=='standalone' and services then hl.exec_cmd(services) end
 end)
-if launcherCommand then hl.bind('SUPER + SPACE',hl.dsp.exec_cmd(launcherCommand)) end
+if launcherCommand then
+    hl.bind('SUPER + SPACE',hl.dsp.exec_cmd(launcherCommand))
+    hl.bind('SUPER + R',hl.dsp.exec_cmd(launcherCommand))
+end
+local sessionCommand=os.getenv('NOTHING_SHELL_SESSION_COMMAND')
+if sessionCommand then hl.bind('SUPER + M',hl.dsp.exec_cmd(sessionCommand)) end
 local designCommand=os.getenv('NOTHING_SHELL_DESIGN_COMMAND')
 if designCommand then hl.bind('SUPER + SHIFT + SPACE',hl.dsp.exec_cmd(designCommand)) end
 if preferencesCommand then hl.bind('SUPER + comma',hl.dsp.exec_cmd(preferencesCommand)) end
@@ -43,7 +48,14 @@ hl.bind('SUPER + Return',hl.dsp.exec_cmd('kitty'))
 hl.bind('SUPER + E',hl.dsp.exec_cmd('dolphin'))
 local lock=os.getenv('NOTHING_SHELL_LOCK_COMMAND')
 if lock then hl.bind('SUPER + L',hl.dsp.exec_cmd(lock)) end
-hl.bind('SUPER + Q',hl.dsp.window.close())
+hl.bind('SUPER + Q',hl.dsp.exec_cmd('kitty'))
+hl.bind('SUPER + C',hl.dsp.window.close())
+hl.bind('SUPER + P',hl.dsp.window.pseudo())
+hl.bind('SUPER + J',hl.dsp.layout('togglesplit'))
+hl.bind('SUPER + S',hl.dsp.workspace.toggle_special('magic'))
+hl.bind('SUPER + SHIFT + S',hl.dsp.window.move({workspace='special:magic'}))
+hl.bind('SUPER + mouse_down',hl.dsp.focus({workspace='e+1'}))
+hl.bind('SUPER + mouse_up',hl.dsp.focus({workspace='e-1'}))
 hl.bind('SUPER + V',hl.dsp.window.float({action='toggle'}))
 hl.bind('SUPER + F',hl.dsp.window.fullscreen({action='toggle'}))
 hl.bind('SUPER + SHIFT + Escape',hl.dsp.exit())
@@ -57,3 +69,15 @@ for i=1,10 do
 end
 hl.bind('SUPER + mouse:272',hl.dsp.window.drag(),{mouse=true})
 hl.bind('SUPER + mouse:273',hl.dsp.window.resize(),{mouse=true})
+
+-- Standard optional media helpers; no shell-string interpolation.
+hl.bind('XF86AudioRaiseVolume',hl.dsp.exec_cmd('wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+'),{locked=true,repeating=true})
+hl.bind('XF86AudioLowerVolume',hl.dsp.exec_cmd('wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-'),{locked=true,repeating=true})
+hl.bind('XF86AudioMute',hl.dsp.exec_cmd('wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle'),{locked=true})
+hl.bind('XF86AudioMicMute',hl.dsp.exec_cmd('wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle'),{locked=true})
+hl.bind('XF86MonBrightnessUp',hl.dsp.exec_cmd('brightnessctl -e4 -n2 set 5%+'),{locked=true,repeating=true})
+hl.bind('XF86MonBrightnessDown',hl.dsp.exec_cmd('brightnessctl -e4 -n2 set 5%-'),{locked=true,repeating=true})
+hl.bind('XF86AudioPlay',hl.dsp.exec_cmd('playerctl play-pause'),{locked=true})
+hl.bind('XF86AudioPause',hl.dsp.exec_cmd('playerctl play-pause'),{locked=true})
+hl.bind('XF86AudioNext',hl.dsp.exec_cmd('playerctl next'),{locked=true})
+hl.bind('XF86AudioPrev',hl.dsp.exec_cmd('playerctl previous'),{locked=true})

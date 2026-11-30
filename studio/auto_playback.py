@@ -4,6 +4,7 @@ from pathlib import Path
 from PySide6.QtCore import QObject,Signal,Slot,ClassInfo,QTimer,QStandardPaths,QProcess
 from PySide6.QtDBus import QDBusConnection,QDBusMessage,QDBusPendingCallWatcher,QDBusServiceWatcher
 from kde_appearance import Commands
+from overlay_backend import is_hyprland
 
 PLUGIN='local.seasonal.studio'
 WATCHER='seasonal-studio-gamewatch'
@@ -45,6 +46,7 @@ class AutoPlayback(QObject):
     changed=Signal()
     def __init__(self,settings,parent=None):
         super().__init__(parent);self.settings=settings;self.closed=False
+        self.hyprland=is_hyprland()
         self.game_enabled=settings.value('auto_game_pause',False,type=bool)
         self.battery_enabled=settings.value('auto_battery_pause',False,type=bool)
         self.fullscreen=False;self.on_battery=None
@@ -55,8 +57,10 @@ class AutoPlayback(QObject):
         self.bus=QDBusConnection.sessionBus();self.service=f'org.seasonal.Studio.p{os.getpid()}'
         self.registered=False;self.loaded=False;self.last_lease=False;self.power_pending=None;self.next_game_retry=0
         self.timer=QTimer(self);self.timer.setInterval(5000);self.timer.timeout.connect(self.poll)
-        self.owner=QDBusServiceWatcher('org.kde.KWin',self.bus,QDBusServiceWatcher.WatchModeFlag.WatchForOwnerChange,self)
-        self.owner.serviceOwnerChanged.connect(self.kwin_changed)
+        self.owner=None
+        if not self.hyprland:
+            self.owner=QDBusServiceWatcher('org.kde.KWin',self.bus,QDBusServiceWatcher.WatchModeFlag.WatchForOwnerChange,self)
+            self.owner.serviceOwnerChanged.connect(self.kwin_changed)
         if self.game_enabled or self.battery_enabled:QTimer.singleShot(0,self.start)
 
     @property
@@ -102,7 +106,23 @@ class AutoPlayback(QObject):
         self.changed.emit();self.sync_wallpaper()
         if new:QTimer.singleShot(800,self.start_game)
 
+    def poll_hyprland(self):
+        if self.closed or not self.game_enabled or self.commands.busy:return
+        tool=shutil.which('hyprctl')
+        if not tool:self.game_status='Потрібен hyprctl для автопаузи';self.changed.emit();return
+        def observed(text):
+            value=json.loads(text)
+            if not isinstance(value,dict):raise ValueError('Hyprland повернув невідомі дані.')
+            full=value.get('fullscreen',0)
+            self.game_report(isinstance(full,(int,bool)) and full!=0)
+        self.commands.push([tool,'-j','activewindow'],observed)
+        def done(okay,message):
+            if self.closed:return
+            if not okay:self.fullscreen=False;self.game_status='Hyprland недоступний: '+message[:140];self.changed.emit()
+        self.commands.start(done)
+
     def start_game(self):
+        if self.hyprland:return self.poll_hyprland()
         if self.closed:return
         if self.commands.busy:return
         self.next_game_retry=time.monotonic()+30
@@ -143,13 +163,15 @@ class AutoPlayback(QObject):
             self.changed.emit()
 
     def stop_game(self):
+        if self.hyprland:return
         if self.loaded and self.qdbus:
             QProcess.startDetached(self.qdbus,['org.kde.KWin','/Scripting','org.kde.kwin.Scripting.unloadScript',WATCHER])
         self.loaded=False
 
     def poll(self):
         if self.closed:return
-        if self.game_enabled and not self.loaded and not self.commands.busy and time.monotonic()>=self.next_game_retry:self.start_game()
+        if self.hyprland and self.game_enabled:self.poll_hyprland()
+        if not self.hyprland and self.game_enabled and not self.loaded and not self.commands.busy and time.monotonic()>=self.next_game_retry:self.start_game()
         if self.battery_enabled and self.power_pending is None:
             message=QDBusMessage.createMethodCall('org.freedesktop.UPower','/org/freedesktop/UPower','org.freedesktop.DBus.Properties','Get')
             message.setArguments(['org.freedesktop.UPower','OnBattery'])
@@ -171,6 +193,7 @@ class AutoPlayback(QObject):
         watcher.deleteLater();self.sync_wallpaper();self.changed.emit()
 
     def sync_wallpaper(self):
+        if self.hyprland:return
         if self.closed:return
         if self.wallpaper.busy or not (self.active or self.last_lease):return
         if not self.qdbus:self.wallpaper_status='Для паузи шпалер потрібен qdbus6';return

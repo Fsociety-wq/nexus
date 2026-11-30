@@ -3,7 +3,7 @@
 import argparse,json,os,re,shutil,subprocess,sys
 from pathlib import Path
 REQUIRED={'Hyprland':'hyprland (>=0.57, Lua API)','hyprctl':'hyprland','quickshell':'quickshell (>=0.3.2)','python3':'python','dbus-run-session':'dbus','kitty':'kitty','gio':'glib2'}
-OPTIONAL={'dolphin':'dolphin','wpctl':'wireplumber','brightnessctl':'brightnessctl','hyprlock':'hyprlock (before using this as a daily session)','xdg-desktop-portal-hyprland':'xdg-desktop-portal-hyprland'}
+OPTIONAL={'playerctl':'playerctl (media shortcuts)','dolphin':'dolphin','wpctl':'wireplumber','brightnessctl':'brightnessctl','hyprlock':'hyprlock (before using this as a daily session)','xdg-desktop-portal-hyprland':'xdg-desktop-portal-hyprland'}
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--json',action='store_true');parser.add_argument('--session',action='store_true');args=parser.parse_args()
     required={name:{'found':bool(shutil.which(name)),'package':package} for name,package in REQUIRED.items()}
