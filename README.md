@@ -2,7 +2,7 @@
 
 An original, modular Qt 6 / QML desktop shell built with **Quickshell** on **Hyprland**. Target: Arch Linux and EndeavourOS. This is a desktop shell, not a distribution, ISO or replacement package manager.
 
-**Status: v0.1.0-preview.4, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
+**Status: v0.1.0-preview.5, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
 
 ## Start alongside KDE
 
@@ -143,7 +143,7 @@ The repository distribution can also include `studio/`, the existing Ukrainian d
 See [v0.1 release notes](docs/RELEASE-0.1.md) before installing an independent session. The bundled archive contains only the standalone shell; the repository's Studio source is separate to avoid recursive release bundles.
 
 
-Latest preview artifacts are available under [releases/v0.1.0-preview.4](releases/v0.1.0-preview.4/). This is a source preview; Native Wayland acceptance remains pending.
+Latest preview artifacts are available under [releases/v0.1.0-preview.5](releases/v0.1.0-preview.5/). This is a source preview; Native Wayland acceptance remains pending.
 
 
 ### Visual refinement · preview.2
@@ -192,3 +192,14 @@ The isolated configuration now follows the common bindings in the installed Hypr
 Media/volume/brightness keys call `playerctl`, `wpctl` and `brightnessctl` where installed. Missing optional utilities are not installed automatically. Bind lookup uses the base keyboard layout, so switching between US/UA does not intentionally change the shortcut positions. Physical keyboard behavior and nested host shortcut interception still need live testing. A recording Lua test verifies registered actions and rejects duplicate key combinations; native Hyprland validates the configuration.
 
 The companion Studio now has a separate native Hyprland overlay mode: see [Studio instructions](studio/README.md). The source archive contains only the shell; the Studio source and native bridge source are separate in this repository.
+
+
+### Diagnostics and key guide · preview.5
+
+**Super+F1**, or Preferences → Сполучення клавіш, opens an in-shell scrollable shortcut guide, including recovery and the direct session-exit binding. The guide is a real QML module using the same lazy page lifecycle as the launcher.
+
+Studio preferences display the active overlay backend independently of the saved next-launch choice. **Перевірити готовність Hyprland** runs an on-demand read-only process with a timeout, bounded visible output and shutdown cleanup. It checks the session, access to the Wayland socket, LayerShellQt and build dependencies. No packages or effects are started. A readable CLI report is also available: `python3 studio/hyprland_check.py` (`--json` for structured output).
+
+Native bridge caches now have a SHA-256 integrity record. A missing or mismatching record causes a rebuild before the library is loaded; cache identity includes the bridge source, Qt runtime version and system LayerShellQt library identity. A corrupted cache therefore no longer requires the user to find and delete the cached file manually. Rebuilding still needs the documented development dependencies.
+
+Physical key delivery, native input pass-through and Wayland frame timing remain pending live acceptance; diagnostic readiness is not a substitute for that test.

@@ -18,6 +18,7 @@ ShellRoot {
         Item { id: card; width: 20; height: 20 }
         RevealMotion { id: motion; surface: card }
         TestCase { id: input; name: 'DesignInput'; when: false; optional: true }
+        ShortcutGuide { width: 640; height: 600; visible: false }
         DesignLab { id: lab; width: 640; height: 680; visible: false }
         property int concealedCount: 0
         Connections { target: motion; function onConcealed() { window.concealedCount++; } }

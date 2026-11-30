@@ -39,6 +39,8 @@ if launcherCommand then
 end
 local sessionCommand=os.getenv('NOTHING_SHELL_SESSION_COMMAND')
 if sessionCommand then hl.bind('SUPER + M',hl.dsp.exec_cmd(sessionCommand)) end
+local shortcutsCommand=os.getenv('NOTHING_SHELL_SHORTCUTS_COMMAND')
+if shortcutsCommand then hl.bind('SUPER + F1',hl.dsp.exec_cmd(shortcutsCommand)) end
 local designCommand=os.getenv('NOTHING_SHELL_DESIGN_COMMAND')
 if designCommand then hl.bind('SUPER + SHIFT + SPACE',hl.dsp.exec_cmd(designCommand)) end
 if preferencesCommand then hl.bind('SUPER + comma',hl.dsp.exec_cmd(preferencesCommand)) end

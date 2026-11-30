@@ -56,6 +56,11 @@ Item {
                     font.family: Theme.mono
                 }
                 NButton {
+                    text: 'Сполучення клавіш · Super+F1'
+                    Layout.fillWidth: true
+                    onClicked: root.pageRequested('shortcuts')
+                }
+                NButton {
                     text: 'Style lab · опиши свій стиль'
                     Layout.fillWidth: true
                     onClicked: root.pageRequested('design')

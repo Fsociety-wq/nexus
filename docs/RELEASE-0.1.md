@@ -1,4 +1,4 @@
-# Nothing Shell 0.1.0-preview.4
+# Nothing Shell 0.1.0-preview.5
 
 This first preview can be launched as an independent Hyprland login session. It also remains testable as a nested window alongside KDE. It is not a stable release candidate: live Wayland, PAM locking, portal/screencast and hardware acceptance remain pending in this restricted development environment.
 
@@ -72,3 +72,14 @@ The inspected login-manager journal returned to an existing KDE VT without start
 - Native cursor ornament tracking is disabled in this mode because ordinary Wayland clients do not get global pointer coordinates. KDE-specific appearance features still require Plasma.
 
 The bridge API and configuration are tested offscreen; actual Wayland placement, input pass-through, frame pacing and physical key delivery remain unverified in this execution sandbox. No measured FPS improvement is claimed.
+
+
+## preview.5 · Diagnostics and key guide
+
+- Super+F1 / Preferences opens the lazy, scrollable keyboard guide.
+- Studio shows active versus configured next-launch overlay mode and runs a bounded, on-demand read-only Hyprland check.
+- Overlay preferences now scroll, including on smaller displays and when a diagnostic report is expanded.
+- Native bridge integrity records detect damaged caches and trigger a rebuild. Library identity changes also invalidate the cache.
+- Added regressions for damaged-cache repair, diagnostic privacy/no mutations and actual diagnostic-process completion in the preferences UI.
+
+No system files or services are changed by diagnostics. Missing build tools can prevent a cache repair; errors remain explicit and compatibility mode is available. Live compositor acceptance remains pending.

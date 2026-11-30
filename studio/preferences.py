@@ -1,8 +1,8 @@
 """Small runtime preferences and managed desktop autostart."""
 import sys
 from pathlib import Path
-from PySide6.QtCore import QStandardPaths
-from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel, QCheckBox, QPushButton, QComboBox
+from PySide6.QtCore import QStandardPaths, QProcess, QTimer, Qt
+from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel, QCheckBox, QPushButton, QComboBox, QPlainTextEdit, QApplication, QScrollArea, QFrame
 
 MARKER = 'X-SeasonalOverlay-Managed=true'
 
@@ -35,7 +35,11 @@ def set_autostart(enabled):
 class PreferencesPage(QWidget):
     def __init__(self, panel):
         super().__init__()
-        layout = QVBoxLayout(self)
+        outer = QVBoxLayout(self)
+        scroll=QScrollArea();scroll.setWidgetResizable(True);scroll.setFrameShape(QFrame.Shape.NoFrame)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        outer.addWidget(scroll);body=QWidget();scroll.setWidget(body)
+        layout = QVBoxLayout(body)
         title = QLabel('Невеликі налаштування для щодня')
         title.setWordWrap(True)
         title.setStyleSheet('font-size:23px; font-weight:700;')
@@ -49,6 +53,21 @@ class PreferencesPage(QWidget):
         backend.currentIndexChanged.connect(change_backend)
         layout.addWidget(QLabel('Режим оверлею · застосовується після перезапуску'))
         layout.addWidget(backend)
+        active=getattr(panel.c,'overlay_backend','compat')
+        self.active_backend=QLabel('Зараз працює: '+('Hyprland · native Wayland' if active=='hyprland' else 'режим сумісності'))
+        self.active_backend.setWordWrap(True);layout.addWidget(self.active_backend)
+        self.check_button=QPushButton('Перевірити готовність Hyprland')
+        self.check_button.setObjectName('hyprland-check')
+        self.check_button.clicked.connect(self.check_hyprland);layout.addWidget(self.check_button)
+        self.check_output=QPlainTextEdit();self.check_output.setReadOnly(True);self.check_output.setMaximumHeight(140)
+        self.check_output.document().setMaximumBlockCount(35);self.check_output.hide();layout.addWidget(self.check_output)
+        self.check_process=QProcess(self);self.check_process.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)
+        self.check_process.readyReadStandardOutput.connect(self.read_check)
+        self.check_process.finished.connect(self.check_finished)
+        self.check_process.errorOccurred.connect(self.check_error)
+        self.check_timeout=QTimer(self);self.check_timeout.setSingleShot(True);self.check_timeout.setInterval(12000)
+        self.check_timeout.timeout.connect(self.check_timed_out)
+        QApplication.instance().aboutToQuit.connect(self.stop_check)
         backend_note=QLabel('Hyprland: поверхні Wayland без захоплення клавіатури, до 30 FPS (24 для 4K), автопауза в повноекранних програмах за вибором. Курсорні прикраси тут вимкнені: глобальна позиція курсора недоступна через звичайний Wayland API. KDE-теми й скло потребують сеансу Plasma.')
         backend_note.setWordWrap(True);layout.addWidget(backend_note)
         startup = QCheckBox('Запускати ефекти разом із входом у систему')
@@ -78,3 +97,25 @@ class PreferencesPage(QWidget):
         docs.clicked.connect(open_docs)
         layout.addWidget(docs)
         layout.addStretch()
+
+    def check_hyprland(self):
+        if self.check_process.state()!=QProcess.ProcessState.NotRunning:return
+        self.check_output.clear();self.check_output.show();self.check_button.setEnabled(False)
+        self.check_process.start(sys.executable,[str(Path(__file__).with_name('hyprland_check.py'))])
+        self.check_timeout.start()
+    def read_check(self):
+        text=bytes(self.check_process.readAllStandardOutput()).decode(errors='replace')
+        self.check_output.appendPlainText(text)
+    def check_finished(self,*_):
+        self.check_timeout.stop();self.check_button.setEnabled(True)
+    def check_error(self,error):
+        if error==QProcess.ProcessError.FailedToStart:
+            self.check_output.appendPlainText(self.check_process.errorString());self.check_finished()
+    def check_timed_out(self):
+        self.check_output.appendPlainText('Перевірка не відповіла вчасно. Процес перевірки буде завершено.')
+        self.check_process.kill()
+
+    def stop_check(self):
+        self.check_timeout.stop()
+        if self.check_process.state()!=QProcess.ProcessState.NotRunning:
+            self.check_process.kill();self.check_process.waitForFinished(1000)

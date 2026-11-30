@@ -1,5 +1,5 @@
 """Native per-window layer-shell on Hyprland; ordinary studio windows stay xdg-shell."""
-import ctypes,hashlib,os,shlex,shutil,subprocess,sys,tempfile
+import ctypes,hashlib,json,os,shlex,shutil,subprocess,sys,tempfile
 from pathlib import Path
 
 
@@ -18,10 +18,19 @@ def choose_backend(arguments,env):
 def build_bridge(cache=None):
     from PySide6.QtCore import qVersion
     source=Path(__file__).parent/'native/layer_bridge.cpp'
-    digest=hashlib.sha256(source.read_bytes()+qVersion().encode()).hexdigest()[:20]
+    system_library=Path('/usr/lib/libLayerShellQtInterface.so.6')
+    try:
+        stat=system_library.stat();identity=str(system_library.resolve())+':'+str(stat.st_size)+':'+str(stat.st_mtime_ns)
+    except OSError:identity='unavailable'
+    digest=hashlib.sha256(source.read_bytes()+qVersion().encode()+identity.encode()).hexdigest()[:20]
     directory=Path(cache or Path(os.environ.get('XDG_CACHE_HOME',str(Path.home()/'.cache')))/'seasonal-overlay/native')/digest
     target=directory/'layer-bridge.so'
-    if target.is_file():return target
+    metadata=directory/'bridge.json'
+    try:
+        if target.is_file() and not target.is_symlink() and target.stat().st_size<4*1024*1024 and metadata.is_file() and not metadata.is_symlink() and metadata.stat().st_size<4096:
+            record=json.loads(metadata.read_text())
+            if record.get('sha256')==hashlib.sha256(target.read_bytes()).hexdigest():return target
+    except (OSError,ValueError):pass
     compiler=shutil.which('c++');pkg=shutil.which('pkg-config')
     if not compiler or not pkg:raise RuntimeError('Для режиму Hyprland потрібні base-devel, pkgconf, qt6-base та layer-shell-qt. Пакети автоматично не встановлюються. Або запусти --compat-overlay.')
     flags=subprocess.run([pkg,'--cflags','--libs','Qt6Gui'],capture_output=True,text=True,timeout=10)
@@ -34,6 +43,12 @@ def build_bridge(cache=None):
         result=subprocess.run([compiler,'-std=c++17','-shared','-fPIC','-O2',str(source),'-o',temporary,*shlex.split(flags.stdout),'-lLayerShellQtInterface'],capture_output=True,text=True,timeout=60)
         if result.returncode:raise RuntimeError('Не вдалося зібрати Wayland backend. Потрібен layer-shell-qt. '+result.stderr[:500])
         os.replace(temporary,target)
+        record=json.dumps({'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'qt':qVersion()})
+        fd,marker=tempfile.mkstemp(dir=directory,suffix='.json')
+        try:
+            with os.fdopen(fd,'w') as stream:stream.write(record)
+            os.replace(marker,metadata)
+        finally:Path(marker).unlink(missing_ok=True)
     finally:
         Path(temporary).unlink(missing_ok=True)
     return target

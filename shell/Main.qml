@@ -24,6 +24,7 @@ ShellRoot {
             root.toggle('launcher', Quickshell.screens.find(s => Hyprland.monitorFor(s)?.focused) || root.activeScreen);
         }
         function session(): void { root.toggle('session', root.activeScreen); }
+        function shortcuts(): void { root.toggle('shortcuts', Quickshell.screens.find(s => Hyprland.monitorFor(s)?.focused) || root.activeScreen); }
         function style(): void {
             root.toggle('design', Quickshell.screens.find(s => Hyprland.monitorFor(s)?.focused) || root.activeScreen);
         }
@@ -141,7 +142,7 @@ ShellRoot {
                 anchors.fill: parent
                 anchors.margins: 24
                 active: popup.visible
-                moduleSource: root.displayPage === 'launcher' ? '../modules/Launcher.qml' : root.displayPage === 'settings' ? '../modules/Preferences.qml' : root.displayPage === 'workspaces' ? '../modules/WorkspacePicker.qml' : root.displayPage === 'session' ? '../modules/SessionPanel.qml' : root.displayPage === 'notifications' ? '../modules/NotificationCenter.qml' : root.displayPage === 'design' ? '../modules/DesignLab.qml' : '../modules/StatusPanel.qml'
+                moduleSource: root.displayPage === 'launcher' ? '../modules/Launcher.qml' : root.displayPage === 'settings' ? '../modules/Preferences.qml' : root.displayPage === 'workspaces' ? '../modules/WorkspacePicker.qml' : root.displayPage === 'session' ? '../modules/SessionPanel.qml' : root.displayPage === 'notifications' ? '../modules/NotificationCenter.qml' : root.displayPage === 'design' ? '../modules/DesignLab.qml' : root.displayPage === 'shortcuts' ? '../modules/ShortcutGuide.qml' : '../modules/StatusPanel.qml'
                 onCloseRequested: root.page = ''
                 onPageRequested: page => root.page = page
             }
