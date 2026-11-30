@@ -153,7 +153,7 @@ ShellRoot {
                     scroll.contentItem.contentY = scroll.contentHeight - scroll.availableHeight;
                     root.stage = 5;
                 } else if (root.stage === 5) {
-                    const reset = inputDriver.findChild(preferences.item, 'nothing-preferences-reset');
+                    const reset = inputDriver.findChild(preferences.item, 'nothing-preferences-advanced');
                     const position = reset.mapToItem(preferences.item, 0, 0);
                     root.check(position.y >= 0 && position.y + reset.height <= preferences.height + .5, 'bottom preference reachable');
                     preferences.source = '../modules/WorkspacePicker.qml';

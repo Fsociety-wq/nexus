@@ -12,3 +12,5 @@ FocusDial 1.0 FocusDial.qml
 AudioGlyph 1.0 AudioGlyph.qml
 DotRecord 1.0 DotRecord.qml
 MediaCard 1.0 MediaCard.qml
+SettingsLink 1.0 SettingsLink.qml
+StylePreview 1.0 StylePreview.qml

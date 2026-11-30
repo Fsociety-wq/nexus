@@ -1,4 +1,4 @@
-# Nothing Shell 0.1.0-preview.14
+# Nothing Shell 0.1.0-preview.15
 
 This first preview can be launched as an independent Hyprland login session. It also remains testable as a nested window alongside KDE. It is not a stable release candidate: live Wayland, PAM locking, portal/screencast and hardware acceptance remain pending in this restricted development environment.
 
@@ -159,3 +159,9 @@ The customization Studio is shipped with the shell and discoverable in Applicati
 Native Quickshell MPRIS discovery, auto/manual player choice, capability-guarded transport/shuffle/volume/seek, optional compact desktop player and original dot-record artwork. Position timers run only for visible playing cards. Track/player changes invalidate in-progress seeks; metadata stays plain text and is not persisted or fetched from the network. Clock → Музика, or the music button on wide panels.
 
 Focus tools now scroll on short windows; audio-light capture stops if every screen is disconnected. Configuration defaults remain backward-compatible. Qt/QML fixture tests cover controls, five-second keyboard seeking, hidden timers and disconnects. Live external-player D-Bus acceptance remains pending.
+
+## preview.15 · Usability reset
+
+A focused settings home replaces the large mixed list. Appearance is now a guided selection → preview → explicit Apply flow, with six featured styles, all recipes through the gallery and guarded undo after an apply. Details/phrase editing, Studio and reset remain in advanced paths. Back navigation is available between shell pages. Main launcher/session/status labels are Ukrainian. No personal settings are migrated away or reset.
+
+This does not resolve the native-session reliability gaps: Wi-Fi/Bluetooth configuration, display/input settings and lock-before-sleep still require implementation/testing. Daily-driver readiness is not claimed. UI tests exercise the real preview/apply/undo flow and basic navigation; live Wayland acceptance remains pending.

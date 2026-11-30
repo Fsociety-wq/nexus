@@ -63,7 +63,7 @@ Item {
         anchors.fill: parent
         spacing: 12
         RowLayout {
-            Heading { text: 'Style lab'; Layout.fillWidth: true }
+            Heading { text: 'Редактор деталей'; Layout.fillWidth: true }
             NButton { objectName: 'nothing-save-style'; text: 'Зберегти'; enabled: !Settings.pending; onClicked: saveDialog.open() }
             NButton { glyph: 'close'; Accessible.name: 'Close Style lab'; onClicked: root.closeRequested() }
         }

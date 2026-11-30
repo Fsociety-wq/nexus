@@ -47,10 +47,10 @@ Item {
             ColumnLayout {
                 spacing: 4
                 Heading {
-                    text: 'Applications'
+                    text: 'Програми'
                 }
                 Caption {
-                    text: 'Find your next tool.'
+                    text: 'Знайди програму й натисни Enter.'
                 }
             }
             Item {
@@ -58,7 +58,7 @@ Item {
             }
             NButton {
                 glyph: 'close'
-                Accessible.name: 'Close launcher'
+                Accessible.name: 'Закрити програми'
                 onClicked: root.closeRequested()
             }
         }
@@ -66,7 +66,7 @@ Item {
             id: search
             Layout.fillWidth: true
             implicitHeight: 48
-            placeholderText: 'Search applications…'
+            placeholderText: 'Знайти програму…'
             color: Theme.text
             placeholderTextColor: Theme.muted
             font.family: Theme.sans
@@ -114,7 +114,7 @@ Item {
                 model: ['All', 'Favorites', 'Recent', 'Development', 'Internet', 'Multimedia', 'Utility']
                 NButton {
                     required property string modelData
-                    text: modelData
+                    text: ({All:'Усі',Favorites:'Улюблені',Recent:'Нещодавні',Development:'Розробка',Internet:'Інтернет',Multimedia:'Медіа',Utility:'Інструменти'})[modelData] || modelData
                     selected: root.category === modelData
                     onClicked: {
                         root.chooseCategory(modelData);
@@ -204,18 +204,18 @@ Item {
             Caption {
                 anchors.centerIn: parent
                 visible: list.count === 0
-                text: 'No matching applications.'
+                text: 'Нічого не знайдено. Спробуй іншу назву.'
             }
         }
         RowLayout {
             Layout.fillWidth: true
             visible: root.category === 'Recent'
             Caption {
-                text: Settings.values.rememberRecents ? 'Only app names are remembered.' : 'Recent history is off.'
+                text: Settings.values.rememberRecents ? 'Історія містить лише назви програм.' : 'Історію вимкнено.'
                 Layout.fillWidth: true
             }
             NButton {
-                text: 'Clear recent'
+                text: 'Очистити історію'
                 enabled: !Settings.pending && Settings.values.recents.length > 0
                 onClicked: Settings.setValue('recents', [])
             }
@@ -227,7 +227,7 @@ Item {
             color: Theme.accent
         }
         Caption {
-            text: root.results.length + ' apps   /   ↑ ↓ navigate · Enter launch · Ctrl+D favorite · Esc close'
+            text: root.results.length + ' програм · ↑ ↓ вибір · Enter відкрити · Esc закрити'
             font.family: Theme.mono
             font.pixelSize: 10
         }

@@ -14,7 +14,7 @@ Singleton {
     readonly property var battery: UPower.displayDevice
     readonly property bool hasBattery: battery !== null && battery.ready && battery.isPresent && battery.isLaptopBattery
     readonly property int batteryPercent: hasBattery ? Math.round(battery.percentage * 100) : 0
-    readonly property string network: Networking.backend === NetworkBackendType.None ? 'Network unavailable' : Networking.connectivity === NetworkConnectivity.Full ? 'Online' : Networking.connectivity === NetworkConnectivity.Portal ? 'Sign-in required' : Networking.connectivity === NetworkConnectivity.Limited ? 'Local network' : 'Offline'
+    readonly property string network: Networking.backend === NetworkBackendType.None ? 'Мережа недоступна' : Networking.connectivity === NetworkConnectivity.Full ? 'Підключено' : Networking.connectivity === NetworkConnectivity.Portal ? 'Потрібен вхід у мережу' : Networking.connectivity === NetworkConnectivity.Limited ? 'Локальна мережа' : 'Немає підключення'
     readonly property string connection: Networking.devices.values.filter(d => d.connected).map(d => d.name).join(', ')
     PwObjectTracker {
         objects: [Pipewire.defaultAudioSink, Pipewire.defaultAudioSource]

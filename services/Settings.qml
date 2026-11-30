@@ -35,6 +35,7 @@ Singleton {
     property string wallpaperUrl: ''
     property string releaseVersion: 'development'
     property string error: ''
+    property bool appearanceUndoAvailable: false
     property bool loaded: false
     readonly property bool pending: worker.running || activeRequest !== null || queue.length > 0
     property var queue: []
@@ -94,6 +95,8 @@ Singleton {
                 values = data.config;
                 wallpaperUrl = data.wallpaperUrl || '';
             }
+            if (request.args[0]==='design' && request.args[1]==='apply') appearanceUndoAvailable=true;
+            if (request.args[0]==='design' && request.args[1]==='undo' || request.args[0]==='config' && request.args[1]==='reset') appearanceUndoAvailable=false;
             error = data.warning || '';
         } catch (e) {
             error = failure || data.error || 'Nothing Shell: ' + e;

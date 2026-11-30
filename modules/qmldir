@@ -20,3 +20,5 @@ FocusPane 1.0 FocusPane.qml
 CustomTiles 1.0 CustomTiles.qml
 GlyphPane 1.0 GlyphPane.qml
 MusicPane 1.0 MusicPane.qml
+AdvancedPreferences 1.0 AdvancedPreferences.qml
+Appearance 1.0 Appearance.qml

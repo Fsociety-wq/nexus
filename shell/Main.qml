@@ -12,11 +12,15 @@ ShellRoot {
     id: root
     readonly property bool glyphRunning: GlyphAudio.wanted
     readonly property bool timerRunning: FocusTimer.running
+    property var navigation:[]
+    function navigate(name) { if(page && page!==name) navigation=navigation.concat([page]);page=name; }
+    function back() { if(navigation.length) {const previous=navigation[navigation.length-1];navigation=navigation.slice(0,-1);page=previous;} else page=''; }
     property string page: ''
     property string displayPage: ''
-    onPageChanged: { if (page !== '') displayPage = page; }
+    onPageChanged: { if (page !== '') displayPage = page; else navigation=[]; }
     property var activeScreen: Quickshell.screens[0] ?? null
     function toggle(name, screen) {
+        navigation=[];
         activeScreen = screen || activeScreen;
         page = page === name ? '' : name;
     }
@@ -131,7 +135,7 @@ ShellRoot {
             height: Math.min(root.displayPage === 'workspaces' ? 380 : 680, parent.height - 80)
             anchors.centerIn: parent
             focus: true
-            Keys.onEscapePressed: root.page = ''
+            Keys.onEscapePressed: root.back()
             MouseArea {
                 anchors.fill: parent
                 onClicked: {}
@@ -145,9 +149,11 @@ ShellRoot {
                 anchors.fill: parent
                 anchors.margins: 24
                 active: popup.visible
-                moduleSource: root.displayPage === 'launcher' ? '../modules/Launcher.qml' : root.displayPage === 'settings' ? '../modules/Preferences.qml' : root.displayPage === 'workspaces' ? '../modules/WorkspacePicker.qml' : root.displayPage === 'session' ? '../modules/SessionPanel.qml' : root.displayPage === 'notifications' ? '../modules/NotificationCenter.qml' : root.displayPage === 'design' ? '../modules/DesignLab.qml' : root.displayPage === 'shortcuts' ? '../modules/ShortcutGuide.qml' : root.displayPage === 'wallpapers' ? '../modules/Wallpapers.qml' : root.displayPage === 'music' ? '../modules/MusicPane.qml' : root.displayPage === 'calendar' ? '../modules/DeskTools.qml' : root.displayPage === 'windows' ? '../modules/WindowSearch.qml' : '../modules/StatusPanel.qml'
+                moduleSource: root.displayPage === 'launcher' ? '../modules/Launcher.qml' : root.displayPage === 'settings' ? '../modules/Preferences.qml' : root.displayPage === 'workspaces' ? '../modules/WorkspacePicker.qml' : root.displayPage === 'session' ? '../modules/SessionPanel.qml' : root.displayPage === 'notifications' ? '../modules/NotificationCenter.qml' : root.displayPage === 'design' ? '../modules/Appearance.qml' : root.displayPage === 'style-editor' ? '../modules/DesignLab.qml' : root.displayPage === 'advanced' ? '../modules/AdvancedPreferences.qml' : root.displayPage === 'shortcuts' ? '../modules/ShortcutGuide.qml' : root.displayPage === 'wallpapers' ? '../modules/Wallpapers.qml' : root.displayPage === 'music' ? '../modules/MusicPane.qml' : root.displayPage === 'calendar' ? '../modules/DeskTools.qml' : root.displayPage === 'windows' ? '../modules/WindowSearch.qml' : '../modules/StatusPanel.qml'
                 onCloseRequested: root.page = ''
-                onPageRequested: page => root.page = page
+                canGoBack:root.navigation.length>0
+                onBackRequested:root.back()
+                onPageRequested: page => root.navigate(page)
             }
         }
     }

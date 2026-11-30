@@ -2,7 +2,7 @@
 
 An original, modular Qt 6 / QML desktop shell built with **Quickshell** on **Hyprland**. Target: Arch Linux and EndeavourOS. This is a desktop shell, not a distribution, ISO or replacement package manager.
 
-**Status: v0.1.0-preview.14, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
+**Status: v0.1.0-preview.15, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
 
 ## Start alongside KDE
 
@@ -143,7 +143,7 @@ The repository distribution can also include `studio/`, the existing Ukrainian d
 See [v0.1 release notes](docs/RELEASE-0.1.md) before installing an independent session. The bundled archive contains only the standalone shell; the repository's Studio source is separate to avoid recursive release bundles.
 
 
-Latest preview artifacts are available under [releases/v0.1.0-preview.14](releases/v0.1.0-preview.14/). This is a source preview; Native Wayland acceptance remains pending.
+Latest preview artifacts are available under [releases/v0.1.0-preview.15](releases/v0.1.0-preview.15/). This is a source preview; Native Wayland acceptance remains pending.
 
 
 ### Visual refinement · preview.2
@@ -320,3 +320,13 @@ A compact player can be enabled on the desktop from the music page; it is off by
 Seek uses five-second keyboard steps and rejects stale drag operations if the selected player or track changes. Unsupported controls are disabled, disconnected players fall back safely, unknown track durations show an em dash, and metadata is rendered as plain text. Player volume is distinct from system output volume. The panel is scrollable on small windows. Focus tools now scroll as well; light capture is disabled when all screens disappear.
 
 Verified with actual Qt/QML rendering and a controlled MPRIS-shaped controller fixture, including buttons, keyboard seeking, stale track handling, disconnects, volume limits and hidden-card timers. Live external-player D-Bus control still needs acceptance outside the socket-restricted sandbox. In a nested session with a private D-Bus, host KDE players may not be visible; start the test player within the nested session. [Offscreen music preview](docs/screenshots/music-preview14.png) uses synthetic metadata.
+
+### Usability reset · preview.15
+
+Settings now opens a small, Ukrainian-language home with five clear destinations: Appearance, Wallpapers, Widgets/effects, Sound/network status and Keyboard help. Detailed controls and Studio remain under Advanced preferences. There is no reset button or style-description prompt on the home page. Nested settings routes now have an explicit Back button; Escape goes back from pages that do not consume it themselves.
+
+The main Appearance route presents six curated choices, an actual miniature of the selected style, a separate Apply button and an undo button after an apply in the current shell process. Selecting a style never applies it. All 24 recipes and saved styles remain available through the gallery; the phrase-based editor is optional under Details. Wallpaper and extra-widget opt-ins are preserved. Undo retains the existing backend protection against overwriting later changes. Fine controls are not removed or reset. Common launcher categories, session actions and device status are now translated to Ukrainian.
+
+This is an interface simplification, **not a daily-driver readiness claim**. Wi-Fi/Bluetooth setup, display/input configuration, verified lock-before-sleep and complete native-session acceptance still need work. The current system panel reports network status; it does not configure Wi-Fi. Keep KDE available.
+
+Verified: guided preview/apply/undo through real QML controls, settings navigation, Back signal, absence of reset on home, short-window scrolling, plus existing launcher/panel/session regression checks. [Settings](docs/screenshots/settings-preview15.png) · [Appearance](docs/screenshots/appearance-preview15.png) are offscreen captures, not live Wayland acceptance.

@@ -9,15 +9,19 @@ Item {
     property bool active: true
     readonly property var item: content.item
     readonly property bool failed: content.status === Loader.Error
+    property bool canGoBack:false
+    signal backRequested
     signal pageRequested(string page)
     signal closeRequested
     function retry() {
         content.active = false;
         Qt.callLater(() => content.active = Qt.binding(() => frame.active));
     }
+    NButton {visible:frame.canGoBack;text: "‹ Назад";onClicked:frame.backRequested()}
     Loader {
         id: content
         anchors.fill: parent
+        anchors.topMargin:frame.canGoBack?44:0
         active: frame.active
         source: frame.moduleSource
         onLoaded: {

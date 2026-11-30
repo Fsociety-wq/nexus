@@ -50,20 +50,20 @@ Item {
         spacing: 16
         RowLayout {
             Heading {
-                text: 'Session'
+                text: 'Завершення роботи'
             }
             Item {
                 Layout.fillWidth: true
             }
             NButton {
                 glyph: 'close'
-                Accessible.name: 'Close session menu'
+                Accessible.name: 'Закрити меню сеансу'
                 onClicked: root.closeRequested()
             }
         }
         Caption {
             Layout.fillWidth: true
-            text: root.caps.nested ? 'Test session: power actions are disabled; locking affects only this nested display.' : 'Nothing Shell standalone session. Suspend stays disabled until lock-before-sleep integration is verified. Save work before ending the session.'
+            text: root.caps.nested ? 'Тест у вікні: вимкнення комп’ютера недоступне; блокування стосується лише тестового екрана.' : 'Збережи роботу перед виходом. Сон поки недоступний: блокування перед сном ще потребує перевірки.'
         }
         Flow {
             Layout.fillWidth: true
@@ -72,23 +72,23 @@ Item {
                 model: [
                     {
                         id: 'lock',
-                        name: 'Lock screen'
+                        name: 'Заблокувати'
                     },
                     {
                         id: 'logout',
-                        name: 'End session'
+                        name: 'Вийти із сеансу'
                     },
                     {
                         id: 'suspend',
-                        name: 'Suspend'
+                        name: 'Сон'
                     },
                     {
                         id: 'reboot',
-                        name: 'Restart computer'
+                        name: 'Перезапустити'
                     },
                     {
                         id: 'poweroff',
-                        name: 'Power off'
+                        name: 'Вимкнути'
                     }
                 ]
                 NButton {
@@ -107,21 +107,21 @@ Item {
         RowLayout {
             visible: root.pending !== ''
             Caption {
-                text: 'Confirm: ' + root.pending + '?'
+                text: ({logout:'Вийти із сеансу?',reboot:'Перезапустити комп’ютер?',poweroff:'Вимкнути комп’ютер?'})[root.pending] || 'Підтвердити дію?'
                 Layout.fillWidth: true
             }
             NButton {
-                text: 'Cancel'
+                text: 'Скасувати'
                 onClicked: root.pending = ''
             }
             NButton {
-                text: 'Confirm'
+                text: 'Підтвердити'
                 enabled: !worker.running
                 onClicked: root.execute(root.pending, true)
             }
         }
         NButton {
-            text: 'Notifications'
+            text: 'Сповіщення'
             onClicked: root.pageRequested('notifications')
         }
         Caption {

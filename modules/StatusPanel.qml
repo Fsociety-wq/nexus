@@ -11,14 +11,14 @@ ColumnLayout {
     spacing: 18
     RowLayout {
         Heading {
-            text: 'System'
+            text: 'Звук і підключення'
         }
         Item {
             Layout.fillWidth: true
         }
         NButton {
             glyph: 'close'
-            Accessible.name: 'Close system panel'
+            Accessible.name: 'Закрити системну панель'
             onClicked: root.closeRequested()
         }
     }
@@ -28,17 +28,17 @@ ColumnLayout {
         font.pixelSize: 14
     }
     Caption {
-        text: SystemStatus.hasBattery ? 'Battery · ' + SystemStatus.batteryPercent + '%' : 'No battery reported'
+        text: SystemStatus.hasBattery ? 'Заряд · ' + SystemStatus.batteryPercent + '%' : 'Акумулятор недоступний'
         Layout.fillWidth: true
     }
     Caption {
-        text: 'Output volume'
+        text: 'Гучність звуку'
         font.pixelSize: 14
     }
     RowLayout {
         Layout.fillWidth: true
         NButton {
-            text: SystemStatus.muted ? 'Unmute' : 'Mute'
+            text: SystemStatus.muted ? 'Увімкнути звук' : 'Без звуку'
             enabled: SystemStatus.audioReady
             onClicked: SystemStatus.toggleMute()
         }
@@ -49,10 +49,10 @@ ColumnLayout {
             value: SystemStatus.volume
             enabled: SystemStatus.audioReady
             onMoved: SystemStatus.setVolume(value)
-            Accessible.name: 'Output volume'
+            Accessible.name: 'Гучність звуку'
         }
         Caption {
-            text: SystemStatus.audioReady ? Math.round(SystemStatus.volume * 100) + '%' : 'Unavailable'
+            text: SystemStatus.audioReady ? Math.round(SystemStatus.volume * 100) + '%' : 'Недоступно'
         }
     }
     Caption {
