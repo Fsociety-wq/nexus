@@ -1,4 +1,4 @@
-# Nothing Shell 0.1.0-preview.13
+# Nothing Shell 0.1.0-preview.14
 
 This first preview can be launched as an independent Hyprland login session. It also remains testable as a nested window alongside KDE. It is not a stable release candidate: live Wayland, PAM locking, portal/screencast and hardware acceptance remain pending in this restricted development environment.
 
@@ -153,3 +153,9 @@ Session-local focus countdown, optional desktop dot-ring, panel completion indic
 Original arcs/bars/dot-matrix visualizer, output-monitor CAVA/PipeWire integration (8 bands, max 20 fps), smoothing, size/opacity/color controls, disabled by default. Capture stops when disabled, in eco mode or with reduced/no motion. No microphone fallback, audio storage or network. Error/retry UI for missing or stalled backends. Tested with synthetic PCM and controlled QML process fixtures; live PipeWire routing remains unverified.
 
 The customization Studio is shipped with the shell and discoverable in Applications, Settings, quick tiles and the light panel. It opens in its own normal Qt window, with a fixed argv, separate preferences and existing single-instance handling. The shell-install archive is excluded from its own embedded payload to prevent recursion. Native effect backend support remains subject to its dependency checker and live session tests. Existing KDE settings are preserved.
+
+## preview.14 · Music and responsive tools
+
+Native Quickshell MPRIS discovery, auto/manual player choice, capability-guarded transport/shuffle/volume/seek, optional compact desktop player and original dot-record artwork. Position timers run only for visible playing cards. Track/player changes invalidate in-progress seeks; metadata stays plain text and is not persisted or fetched from the network. Clock → Музика, or the music button on wide panels.
+
+Focus tools now scroll on short windows; audio-light capture stops if every screen is disconnected. Configuration defaults remain backward-compatible. Qt/QML fixture tests cover controls, five-second keyboard seeking, hidden timers and disconnects. Live external-player D-Bus acceptance remains pending.

@@ -5,8 +5,12 @@ import "../components"
 import "../themes"
 import "../services"
 
-ColumnLayout {
+ScrollView {
     id: root
+    contentWidth: availableWidth
+    clip: true
+    ColumnLayout {
+    width: root.availableWidth
     spacing: 14
     FocusDial { Layout.alignment: Qt.AlignHCenter; Layout.preferredWidth: 210; Layout.preferredHeight: 210 }
     RowLayout {
@@ -24,5 +28,5 @@ ColumnLayout {
     CheckBox { text: 'Показувати кільце на робочому столі'; checked: Settings.values.showFocusWidget; onToggled: Settings.setValue('showFocusWidget',checked); palette.windowText: Theme.text }
     NButton { text: Settings.values.doNotDisturb ? 'Тиша увімкнена' : 'Увімкнути тишу'; selected: Settings.values.doNotDisturb; onClicked: Settings.setValue('doNotDisturb',!Settings.values.doNotDisturb) }
     Caption { text: 'Таймер працює після закриття панелі, враховує сон комп’ютера й не змінює режим тиші самостійно. Після перезапуску оболонки відлік скидається.'; Layout.fillWidth: true }
-    Item { Layout.fillHeight: true }
+    }
 }

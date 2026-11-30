@@ -19,3 +19,4 @@ WindowSearch 1.0 WindowSearch.qml
 FocusPane 1.0 FocusPane.qml
 CustomTiles 1.0 CustomTiles.qml
 GlyphPane 1.0 GlyphPane.qml
+MusicPane 1.0 MusicPane.qml

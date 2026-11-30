@@ -56,7 +56,7 @@ ColumnLayout {
         }
     }
     Caption {
-        text: 'Device status is live. Missing services are shown as unavailable. Network setup, notifications and power actions belong to the next milestone.'
+        text: 'Стан пристроїв оновлюється автоматично. Недоступні служби позначено окремо; сповіщення й дії сеансу відкриваються кнопками панелі.'
         Layout.fillWidth: true
     }
     Item {

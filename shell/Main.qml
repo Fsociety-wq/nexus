@@ -145,7 +145,7 @@ ShellRoot {
                 anchors.fill: parent
                 anchors.margins: 24
                 active: popup.visible
-                moduleSource: root.displayPage === 'launcher' ? '../modules/Launcher.qml' : root.displayPage === 'settings' ? '../modules/Preferences.qml' : root.displayPage === 'workspaces' ? '../modules/WorkspacePicker.qml' : root.displayPage === 'session' ? '../modules/SessionPanel.qml' : root.displayPage === 'notifications' ? '../modules/NotificationCenter.qml' : root.displayPage === 'design' ? '../modules/DesignLab.qml' : root.displayPage === 'shortcuts' ? '../modules/ShortcutGuide.qml' : root.displayPage === 'wallpapers' ? '../modules/Wallpapers.qml' : root.displayPage === 'calendar' ? '../modules/DeskTools.qml' : root.displayPage === 'windows' ? '../modules/WindowSearch.qml' : '../modules/StatusPanel.qml'
+                moduleSource: root.displayPage === 'launcher' ? '../modules/Launcher.qml' : root.displayPage === 'settings' ? '../modules/Preferences.qml' : root.displayPage === 'workspaces' ? '../modules/WorkspacePicker.qml' : root.displayPage === 'session' ? '../modules/SessionPanel.qml' : root.displayPage === 'notifications' ? '../modules/NotificationCenter.qml' : root.displayPage === 'design' ? '../modules/DesignLab.qml' : root.displayPage === 'shortcuts' ? '../modules/ShortcutGuide.qml' : root.displayPage === 'wallpapers' ? '../modules/Wallpapers.qml' : root.displayPage === 'music' ? '../modules/MusicPane.qml' : root.displayPage === 'calendar' ? '../modules/DeskTools.qml' : root.displayPage === 'windows' ? '../modules/WindowSearch.qml' : '../modules/StatusPanel.qml'
                 onCloseRequested: root.page = ''
                 onPageRequested: page => root.page = page
             }

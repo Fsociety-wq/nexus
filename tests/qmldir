@@ -9,3 +9,4 @@ DeskHarness 1.0 DeskHarness.qml
 WindowHarness 1.0 WindowHarness.qml
 CustomizationHarness 1.0 CustomizationHarness.qml
 GlyphHarness 1.0 GlyphHarness.qml
+MediaHarness 1.0 MediaHarness.qml

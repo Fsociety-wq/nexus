@@ -17,6 +17,11 @@ ShellRoot {
         ]
         function activate(window) {}
     }
+    // Synthetic media exists only for reproducible screenshots, never in the shell.
+    MediaController {
+        id: demoMedia
+        players: [{dbusName:'org.mpris.MediaPlayer2.demo',identity:'Демонстраційний програвач',trackTitle:'Сигнал вечора',trackArtist:'Nothing Shell · тестові дані',isPlaying:false,canControl:true,canTogglePlaying:true,canGoNext:true,canGoPrevious:true,shuffleSupported:true,shuffle:false,positionSupported:true,lengthSupported:true,canSeek:true,position:74,length:218,uniqueId:1,volumeSupported:true,volume:.6,togglePlaying:function(){},next:function(){},previous:function(){}}]
+    }
     FloatingWindow {
         id: window
         implicitWidth: 1280
@@ -50,6 +55,7 @@ ShellRoot {
                     anchors.fill: parent
                     anchors.margins: 24
                     onLoaded: {
+                        if (Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'music') item.controller=demoMedia;
                         if (Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'windows') item.controller=demoWindows;
                         if (['notes','focus','custom','glyph'].indexOf(Quickshell.env('NOTHING_SHELL_HARNESS_PAGE'))>=0) item.tab=Quickshell.env('NOTHING_SHELL_HARNESS_PAGE');
                         if (Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'wallpapers') item.importFile(Quickshell.env('NOTHING_SHELL_TEST_WALLPAPER'));
@@ -57,7 +63,7 @@ ShellRoot {
                         if (Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'presets') item.browsePresets();
                         if (Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'design') { item.promptField.text = 'Orbit, панель знизу, м’які кути'; item.inspect(); }
                     }
-                    source: Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'windows' ? '../modules/WindowSearch.qml' : ['calendar','notes','focus','custom','glyph'].indexOf(Quickshell.env('NOTHING_SHELL_HARNESS_PAGE')) >= 0 ? '../modules/DeskTools.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'wallpapers' ? '../modules/Wallpapers.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'shortcuts' ? '../modules/ShortcutGuide.qml' : ['design','presets','tweaks'].indexOf(Quickshell.env('NOTHING_SHELL_HARNESS_PAGE')) >= 0 ? '../modules/DesignLab.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'settings' ? '../modules/Preferences.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'workspaces' ? '../modules/WorkspacePicker.qml' : '../modules/Launcher.qml'
+                    source: Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'music' ? '../modules/MusicPane.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'windows' ? '../modules/WindowSearch.qml' : ['calendar','notes','focus','custom','glyph'].indexOf(Quickshell.env('NOTHING_SHELL_HARNESS_PAGE')) >= 0 ? '../modules/DeskTools.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'wallpapers' ? '../modules/Wallpapers.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'shortcuts' ? '../modules/ShortcutGuide.qml' : ['design','presets','tweaks'].indexOf(Quickshell.env('NOTHING_SHELL_HARNESS_PAGE')) >= 0 ? '../modules/DesignLab.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'settings' ? '../modules/Preferences.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'workspaces' ? '../modules/WorkspacePicker.qml' : '../modules/Launcher.qml'
                 }
             }
         }

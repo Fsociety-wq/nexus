@@ -18,7 +18,7 @@ DEFAULTS: dict[str, Any] = {
     'showPinnedApps': True, 'showDesktopClock': True, 'showPanelDate': True, 'clockFormat': '24h',
     'desktopMotif': 'orbit', 'clockStyle': 'dots', 'iconStyle': 'symbolic', 'roundness': 26,
     'glyphEnabled': False, 'glyphStyle': 'arcs', 'glyphColor': 'white', 'glyphSize': 260, 'glyphOpacity': 55,
-    'performance': 'balanced', 'showFocusWidget': False,
+    'showMediaWidget': False, 'performance': 'balanced', 'showFocusWidget': False,
     'wallpaper': '', 'wallpaperFit': 'fill', 'wallpaperDim': 25,
     'favorites': ['kitty', 'org.kde.dolphin', 'firefox'], 'recents': [], 'rememberRecents': True,
 }
@@ -46,7 +46,7 @@ def validate(data: Any) -> dict[str, Any]:
     if type(result['wallpaperDim']) is not int or not 0<=result['wallpaperDim']<=80: raise ConfigError('Wallpaper dim must be 0–80.')
     for key,low,high in [('glyphSize',140,420),('glyphOpacity',10,80)]:
         if type(result[key]) is not int or not low<=result[key]<=high:raise ConfigError('Invalid '+key+'.')
-    for key in ('glyphEnabled','showFocusWidget','reducedMotion','rememberRecents','showPinnedApps','showDesktopClock','showPanelDate','doNotDisturb'):
+    for key in ('showMediaWidget','glyphEnabled','showFocusWidget','reducedMotion','rememberRecents','showPinnedApps','showDesktopClock','showPanelDate','doNotDisturb'):
         if type(result[key]) is not bool: raise ConfigError(f'{key} must be boolean.')
     for key,limit in [('favorites',24),('recents',20)]:
         items=result[key]

@@ -129,6 +129,13 @@ Rectangle {
         anchors.right: parent.right; anchors.rightMargin: 32
         anchors.top: parent.top; anchors.topMargin: Settings.values.panelHeight+36
     }
+    Loader {
+        active: Settings.values.showMediaWidget
+        anchors.right: parent.right;anchors.rightMargin:32
+        anchors.bottom:parent.bottom;anchors.bottomMargin:Settings.values.panelHeight+32
+        width:Math.min(360,desktop.width-64);height:218
+        sourceComponent: MediaCard { compact:true }
+    }
     FocusDial {
         visible: Settings.values.showFocusWidget
         width: Math.min(220, desktop.width * .25); height: width

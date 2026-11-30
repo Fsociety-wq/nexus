@@ -7,7 +7,7 @@ import "GlyphLevels.js" as Levels
 
 Singleton {
     id: root
-    readonly property bool wanted: Settings.loaded && Settings.values.glyphEnabled && Theme.motion
+    readonly property bool wanted: Quickshell.screens.length>0 && Settings.loaded && Settings.values.glyphEnabled && Theme.motion
     property var levels: [0,0,0,0,0,0,0,0]
     property string error: ''
     property bool halted: false

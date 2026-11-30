@@ -22,6 +22,7 @@ Singleton {
             iconStyle: 'symbolic',
             roundness: 26,
             glyphEnabled: false, glyphStyle: 'arcs', glyphColor: 'white', glyphSize: 260, glyphOpacity: 55,
+            showMediaWidget: false,
             performance: 'balanced',
             showFocusWidget: false,
             wallpaper: '',

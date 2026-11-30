@@ -2,7 +2,7 @@
 
 An original, modular Qt 6 / QML desktop shell built with **Quickshell** on **Hyprland**. Target: Arch Linux and EndeavourOS. This is a desktop shell, not a distribution, ISO or replacement package manager.
 
-**Status: v0.1.0-preview.13, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
+**Status: v0.1.0-preview.14, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
 
 ## Start alongside KDE
 
@@ -143,7 +143,7 @@ The repository distribution can also include `studio/`, the existing Ukrainian d
 See [v0.1 release notes](docs/RELEASE-0.1.md) before installing an independent session. The bundled archive contains only the standalone shell; the repository's Studio source is separate to avoid recursive release bundles.
 
 
-Latest preview artifacts are available under [releases/v0.1.0-preview.13](releases/v0.1.0-preview.13/). This is a source preview; Native Wayland acceptance remains pending.
+Latest preview artifacts are available under [releases/v0.1.0-preview.14](releases/v0.1.0-preview.14/). This is a source preview; Native Wayland acceptance remains pending.
 
 
 ### Visual refinement · preview.2
@@ -310,3 +310,13 @@ Install optional `cava` on Arch (`sudo pacman -S --needed cava`) for audio react
 The shell archive excludes `studio/assets/nothing-shell` to avoid recursive self-bundling. Studio's shell-install page explains the managed integration instead of trying to install another nested copy. User-local installation and rollback now include the Studio source/resources. Its startup log is `studio.log` beside the shell settings, with rotation before launches over 1 MiB. Studio launch uses a fixed Python argv, never a shell string.
 
 Verified: real CAVA FFT on synthetic PCM without an audio device; real QML data/lifecycle using a controlled CAVA fixture; process cleanup, validation and migration; offscreen Studio startup. Actual PipeWire routing, desktop layering and GPU cost still require live Wayland acceptance. The [offscreen light preview](docs/screenshots/glyph-preview13.png) uses synthetic test levels.
+
+### Music, compact widgets and responsive tools · preview.14
+
+Clock → **Музика** opens the new MPRIS player panel. It discovers players through Quickshell's native [MPRIS service](https://quickshell.org/docs/v0.3.1/types/Quickshell.Services.Mpris/MprisPlayer/), supports automatic selection of a playing player or manual selection, and checks capabilities before playback, previous/next, shuffle, player-volume or seeking actions. The panel music button appears on wide panels when a player is available. No playerctl subprocess, remote artwork, metadata history or network requests are added.
+
+A compact player can be enabled on the desktop from the music page; it is off by default. Our original dot-record graphic rotates only while playing, visible, and motion is allowed. Position is sampled once per second only on visible playing cards with supported position reporting. Inactive or paused cards have no position timer. Appearance presets preserve the opt-in widget setting. The media watcher is event-driven on D-Bus.
+
+Seek uses five-second keyboard steps and rejects stale drag operations if the selected player or track changes. Unsupported controls are disabled, disconnected players fall back safely, unknown track durations show an em dash, and metadata is rendered as plain text. Player volume is distinct from system output volume. The panel is scrollable on small windows. Focus tools now scroll as well; light capture is disabled when all screens disappear.
+
+Verified with actual Qt/QML rendering and a controlled MPRIS-shaped controller fixture, including buttons, keyboard seeking, stale track handling, disconnects, volume limits and hidden-card timers. Live external-player D-Bus control still needs acceptance outside the socket-restricted sandbox. In a nested session with a private D-Bus, host KDE players may not be visible; start the test player within the nested session. [Offscreen music preview](docs/screenshots/music-preview14.png) uses synthetic metadata.

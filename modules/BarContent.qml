@@ -15,6 +15,7 @@ Surface {
     readonly property bool narrow: width < 860
     readonly property var workspaceIds: PanelLayout.workspaceIds(workspace?.id ?? 1, width < 600 ? 1 : compact ? 3 : 5)
     property var systemStatus: SystemStatus
+    property var mediaController: Media.controller
     property var favoriteApps: Apps.pinned
     property var trayItems: SystemTray.items.values.filter(item => item.status !== Status.Passive)
     readonly property var layoutItem: contentRow
@@ -187,6 +188,13 @@ Surface {
             text: bar.narrow ? '' : bar.systemStatus.batteryPercent + '%'
             onClicked: bar.openRequested('status')
             Accessible.name: 'Battery ' + bar.systemStatus.batteryPercent + ' percent'
+        }
+        NButton {
+            visible: bar.width>=1100 && bar.mediaController.active!==null
+            glyph: 'music'
+            hint: 'Музика'
+            Accessible.name: 'Музичний програвач'
+            onClicked: bar.openRequested('music')
         }
         NButton {
             visible: !bar.narrow

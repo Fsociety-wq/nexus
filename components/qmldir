@@ -10,3 +10,5 @@ RevealMotion 1.0 RevealMotion.qml
 WallpaperImage 1.0 WallpaperImage.qml
 FocusDial 1.0 FocusDial.qml
 AudioGlyph 1.0 AudioGlyph.qml
+DotRecord 1.0 DotRecord.qml
+MediaCard 1.0 MediaCard.qml
