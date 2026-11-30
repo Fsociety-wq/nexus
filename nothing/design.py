@@ -73,6 +73,7 @@ def plan(prompt: str,path=None):
             (r'\b(grid|сітка|сетк\w*)\b',{'desktopMotif':'grid'}),
             (r'\b(plain clock|звичайний годинник|обычные часы)\b',{'clockStyle':'plain'}),
             (r'\b(dotted clock|крапковий годинник|точечные часы)\b',{'clockStyle':'dots'}),
+            (r'\b(dotted icons|dot icons|крапкові іконки|іконки з крапок|точечные иконки)\b',{'iconStyle':'dots'}),
             (r'\b(original icons|оригінальні іконки|оригинальные иконки)\b',{'iconStyle':'original'}),
             (r'\b(monochrome|монохром\w*|білі іконки|белые иконки)\b',{'iconStyle':'symbolic'}),
             (r'\b(enhanced|виразні анімації|выразительные анимации)\b',{'animations':'enhanced','reducedMotion':False}),

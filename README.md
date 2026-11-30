@@ -2,7 +2,7 @@
 
 An original, modular Qt 6 / QML desktop shell built with **Quickshell** on **Hyprland**. Target: Arch Linux and EndeavourOS. This is a desktop shell, not a distribution, ISO or replacement package manager.
 
-**Status: v0.1.0-preview.10, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
+**Status: v0.1.0-preview.11, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
 
 ## Start alongside KDE
 
@@ -143,7 +143,7 @@ The repository distribution can also include `studio/`, the existing Ukrainian d
 See [v0.1 release notes](docs/RELEASE-0.1.md) before installing an independent session. The bundled archive contains only the standalone shell; the repository's Studio source is separate to avoid recursive release bundles.
 
 
-Latest preview artifacts are available under [releases/v0.1.0-preview.10](releases/v0.1.0-preview.10/). This is a source preview; Native Wayland acceptance remains pending.
+Latest preview artifacts are available under [releases/v0.1.0-preview.11](releases/v0.1.0-preview.11/). This is a source preview; Native Wayland acceptance remains pending.
 
 
 ### Visual refinement · preview.2
@@ -279,3 +279,12 @@ The picker uses event-driven Quickshell toplevel objects and native Wayland acti
 Search/selection behavior is tested with native-shaped mock controllers; the actual compositor focus request and physical resizing remain pending live acceptance. The implementation contract uses [Quickshell HyprlandToplevel](https://quickshell.org/docs/v0.3.1/types/Quickshell.Hyprland/HyprlandToplevel/), rather than a shell command built from titles.
 
 [Window picker offscreen capture](docs/screenshots/window-search.png) uses demonstration window metadata from the test harness; production uses the live compositor model.
+
+### Dot-matrix icon pack · preview.11
+
+Original static circle artwork for 23 symbols, with dark and light variants.
+Style → manual controls → Іконки → Крапкові previews the pack before Apply.
+The Signal recipe includes dotted icons; existing saved icon preferences are preserved.
+The offline style prompt also understands “крапкові іконки” and “dotted icons”.
+Recognized applications and shell buttons use the selected pack; unknown applications retain their own icons.
+No animation timer, network request or background polling is added. Native Wayland visual acceptance remains pending.

@@ -35,7 +35,7 @@ def validate(data: Any) -> dict[str, Any]:
     unknown=set(data)-set(DEFAULTS)
     if unknown: raise ConfigError('Unknown setting: '+', '.join(sorted(unknown)))
     result=copy.deepcopy(DEFAULTS);result.update(data)
-    for key,choices in {'theme': ('dark','light'), 'panelPosition': ('top','bottom'), 'animations': ('off','balanced','enhanced'), 'clockFormat': ('24h','12h'), 'desktopMotif': ('orbit','grid','quiet'), 'clockStyle': ('dots','plain'), 'iconStyle': ('symbolic','original'), 'wallpaperFit': ('fill','fit','stretch')}.items():
+    for key,choices in {'theme': ('dark','light'), 'panelPosition': ('top','bottom'), 'animations': ('off','balanced','enhanced'), 'clockFormat': ('24h','12h'), 'desktopMotif': ('orbit','grid','quiet'), 'clockStyle': ('dots','plain'), 'iconStyle': ('dots','symbolic','original'), 'wallpaperFit': ('fill','fit','stretch')}.items():
         if result[key] not in choices: raise ConfigError(f'Invalid {key}.')
     if not isinstance(result['accent'],str) or not re.fullmatch(r'#[0-9a-fA-F]{6}',result['accent']): raise ConfigError('Accent must be #RRGGBB.')
     if type(result['panelHeight']) is not int or not 48<=result['panelHeight']<=80: raise ConfigError('Panel height must be 48–80.')

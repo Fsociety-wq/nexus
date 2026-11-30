@@ -1,4 +1,4 @@
-# Nothing Shell 0.1.0-preview.10
+# Nothing Shell 0.1.0-preview.11
 
 This first preview can be launched as an independent Hyprland login session. It also remains testable as a nested window alongside KDE. It is not a stable release candidate: live Wayland, PAM locking, portal/screencast and hardware acceptance remain pending in this restricted development environment.
 
@@ -139,3 +139,7 @@ Notes remain separate from settings/styles/releases. Corrupt/oversized/unsupport
 - Sources and implementation boundaries are linked in README. Existing user/compositor configuration is not replaced.
 
 Recorded Lua action/option checks, native config parsing, pure query tests and real QML selection/search/disconnection scenarios are verified. Actual Wayland focus/physical resizing remain pending. Offscreen picker screenshots use clearly documented demonstration data from the test harness, not proof of live window management.
+
+## preview.11 · Dot-matrix icons
+
+23 original circle-based symbols in two contrast variants. The manual style editor previews application icons before applying; dotted, outline and application-original modes remain selectable. Signal includes the new pack. Existing preferences and user files are preserved. Configuration/capsule round trips and Qt SVG rendering are covered by tests. Live compositor appearance remains unverified.

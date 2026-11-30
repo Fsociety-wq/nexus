@@ -19,7 +19,7 @@ ColumnLayout {
                 {key:'animations',name:'Рух',names:['Вимкнено','Плавний','Виразний'],values:['off','balanced','enhanced']},
                 {key:'desktopMotif',name:'Тло',names:['Орбіта','Сітка','Чисте'],values:['orbit','grid','quiet']},
                 {key:'clockStyle',name:'Годинник',names:['Крапковий','Звичайний'],values:['dots','plain']},
-                {key:'iconStyle',name:'Іконки',names:['Монохромні','Від програм'],values:['symbolic','original']},
+                {key:'iconStyle',name:'Іконки',names:['Крапкові','Контурні','Від програм'],values:['dots','symbolic','original']},
                 {key:'panelPosition',name:'Панель',names:['Зверху','Знизу'],values:['top','bottom']}
             ]
             ColumnLayout {

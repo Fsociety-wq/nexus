@@ -140,6 +140,16 @@ Item {
                     color: root.preview.theme === 'dark' ? '#f4f4f0' : '#17181b'
                     Layout.fillWidth: true
                 }
+                Repeater {
+                    model: ['org.kde.dolphin','kitty','firefox']
+                    AppIcon {
+                        required property string modelData
+                        desktopId: modelData
+                        iconStyle: root.preview.iconStyle
+                        dark: root.preview.theme === 'dark'
+                        implicitWidth: 32; implicitHeight: 32
+                    }
+                }
                 Rectangle { width: 28; height: 28; radius: 14; color: root.preview.accent }
             }
         }

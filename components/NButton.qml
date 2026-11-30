@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import "../themes"
+import "../services"
 
 Button {
     id: control
@@ -34,7 +35,7 @@ Button {
         spacing: 8
         Image {
             visible: control.glyph !== ''
-            source: control.glyph ? '../assets/icons/' + control.glyph + (Theme.dark ? '-dark.svg' : '-light.svg') : ''
+            source: control.glyph ? '../assets/icons/' + control.glyph + (Settings.values.iconStyle === 'dots' ? '-dots' : '') + (Theme.dark ? '-dark.svg' : '-light.svg') : ''
             sourceSize.width: 18
             sourceSize.height: 18
             Layout.preferredWidth: 18

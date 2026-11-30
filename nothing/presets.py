@@ -9,7 +9,7 @@ STYLE_KEYS = ('theme','accent','panelPosition','panelHeight','animations','reduc
 # Each recipe covers every style field, so switching away from Quiet/Game Focus
 # restores normal widgets and motion instead of inheriting the previous recipe.
 _SPECS = [
-    ('signal','Signal','Графіт, червоний сигнал і крапковий годинник.',['сигнал'],dict(accent='#ef655b',desktopMotif='orbit')),
+    ('signal','Signal','Графіт, червоний сигнал і крапковий годинник.',['сигнал'],dict(accent='#ef655b',desktopMotif='orbit',iconStyle='dots')),
     ('paper','Paper','Світла сітка, чіткі кути й звичайний годинник.',['папір','бумага'],dict(theme='light',accent='#5b638f',desktopMotif='grid',clockStyle='plain',roundness=18)),
     ('quiet','Quiet','Чистий стіл, мінімум деталей і жодної анімації.',['тиша','тихий','minimal','мінімалізм','минимализм'],dict(accent='#b9c1ca',desktopMotif='quiet',clockStyle='plain',showPinnedApps=False,showPanelDate=False,roundness=28,animations='off',reducedMotion=True)),
     ('orbit','Orbit','Холодний акцент, великі заокруглення й виразні переходи.',['орбіта','орбита'],dict(accent='#91caff',roundness=32,animations='enhanced')),

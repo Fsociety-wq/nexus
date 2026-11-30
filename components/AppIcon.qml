@@ -9,8 +9,10 @@ Rectangle {
     id: root
     property string desktopId: ''
     property string appIcon: ''
+    property string iconStyle: Settings.values.iconStyle
+    property bool dark: Theme.dark
     readonly property string symbol: {
-        if (Settings.values.iconStyle === 'original') return '';
+        if (root.iconStyle === 'original') return '';
         const id = desktopId.toLowerCase().replace(/\.desktop$/, '');
         const groups = {
             folder: ['org.kde.dolphin', 'org.gnome.nautilus', 'thunar'],
@@ -40,8 +42,8 @@ Rectangle {
         height: width
         sourceSize.width: width
         sourceSize.height: height
-        source: root.symbol ? '../assets/icons/' + root.symbol + (Theme.dark ? '-dark.svg' : '-light.svg')
+        source: root.symbol ? '../assets/icons/' + root.symbol + (root.iconStyle === 'dots' ? '-dots' : '') + (root.dark ? '-dark.svg' : '-light.svg')
             : (root.appIcon.length > 0 && Quickshell.hasThemeIcon(root.appIcon)) ? Quickshell.iconPath(root.appIcon)
-            : '../assets/icons/grid-' + (Theme.dark ? 'dark' : 'light') + '.svg'
+            : '../assets/icons/grid' + (root.iconStyle === 'dots' ? '-dots' : '') + '-' + (root.dark ? 'dark' : 'light') + '.svg'
     }
 }
