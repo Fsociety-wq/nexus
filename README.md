@@ -2,7 +2,7 @@
 
 An original, modular Qt 6 / QML desktop shell built with **Quickshell** on **Hyprland**. Target: Arch Linux and EndeavourOS. This is a desktop shell, not a distribution, ISO or replacement package manager.
 
-**Status: v0.1.0-preview.7, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
+**Status: v0.1.0-preview.8, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
 
 ## Start alongside KDE
 
@@ -98,11 +98,11 @@ See [docs/INSTALL.md](docs/INSTALL.md). No installation or login-manager modific
 | `tests/` | Automated tests, native QML harness |
 | `docs/` | Setup, verification, design and roadmap |
 
-There is no Python background polling service. The Python launch supervisor waits for the compositor without a polling loop; configuration and app-launch helpers are transient. Qt service bindings are event driven. The clock updates once per minute and the wallpaper repaints only on geometry/theme changes. The notification expiry timer runs only while expiring notifications or a toast exist; companion lifetime is event-driven through pidfd. Noto Sans and DejaVu Sans Mono are requested from system fonts (with Qt fallback); proprietary Nothing fonts and bundled commercial artwork are not used.
+There is no Python background polling service. The Python launch supervisor waits for the compositor without a polling loop; configuration and app-launch helpers are transient. Qt service bindings are event driven. The clock updates once per minute. Static background motifs repaint on geometry/theme changes; local raster backgrounds load on source/geometry changes with a short optional entrance fade, not continuous repaint polling. The notification expiry timer runs only while expiring notifications or a toast exist; companion lifetime is event-driven through pidfd. Noto Sans and DejaVu Sans Mono are requested from system fonts (with Qt fallback); proprietary Nothing fonts and bundled commercial artwork are not used.
 
 ## Next milestones
 
-See [docs/ROADMAP.md](docs/ROADMAP.md). Comprehensive quick settings, wallpaper selection, widget framework, overview, profiles, automatic idle-lock policy and full settings application are **not implemented**. The v0.1 preview adds basic notifications, explicit locking and source/Arch packaging; their live acceptance remains pending. There are no decorative buttons claiming to provide them.
+See [docs/ROADMAP.md](docs/ROADMAP.md). Comprehensive quick settings, widget framework, overview, profiles, automatic idle-lock policy and full settings application are **not implemented**. The v0.1 preview adds basic notifications, explicit locking and source/Arch packaging; their live acceptance remains pending. There are no decorative buttons claiming to provide them.
 
 MIT license for original project code and assets; dependencies retain their own licenses. Nothing Shell is an independent project with no affiliation to Nothing, KDE, Hyprland or the distributions.
 
@@ -143,7 +143,7 @@ The repository distribution can also include `studio/`, the existing Ukrainian d
 See [v0.1 release notes](docs/RELEASE-0.1.md) before installing an independent session. The bundled archive contains only the standalone shell; the repository's Studio source is separate to avoid recursive release bundles.
 
 
-Latest preview artifacts are available under [releases/v0.1.0-preview.7](releases/v0.1.0-preview.7/). This is a source preview; Native Wayland acceptance remains pending.
+Latest preview artifacts are available under [releases/v0.1.0-preview.8](releases/v0.1.0-preview.8/). This is a source preview; Native Wayland acceptance remains pending.
 
 
 ### Visual refinement · preview.2
@@ -231,3 +231,18 @@ The personal tile's delete control asks for confirmation and preserves `style-li
 A new original fullscreen symbol on panels at least 1180 pixels wide toggles the active window using the existing compositor fullscreen action. It stays disabled without an active compositor window; use Super+F / Super+F11 to leave fullscreen when the panel is hidden. Physical click/dispatch behavior still needs live Wayland acceptance.
 
 [Ручні налаштування · знімок реальних QML-компонентів](docs/screenshots/manual-style.png).
+
+
+### Local wallpapers · preview.8
+
+Open **Preferences → Шпалери**. **Вибрати й застосувати** opens a file picker for a local static PNG/JPG, validates its encoded format and dimensions, copies it into this Nothing Shell profile, and applies it. The original file and KDE/Plasma appearance remain untouched. One image is used across connected shell displays; per-output images and video wallpapers are not implemented.
+
+Choose Fill, Fit or Stretch and a 0–80% dim level. A translucent clock backing keeps the desktop clock legible. The dim slider previews locally while dragging and saves on release; keyboard steps also save. **Фоновий мотив** restores the original vector background. If the cached file is missing or Qt cannot decode it, the desktop motif remains as fallback and the wallpaper page reports the problem.
+
+Imports are bounded to 25 MiB, 36 megapixels and 16384 pixels per side. A small standard-library validator checks the [PNG chunk structure](https://www.w3.org/TR/png/) and common 8-bit baseline/progressive JPEG headers; Qt performs actual decoding. This is not a separate full image codec or a guarantee against every corrupt pixel stream. Unsupported formats and animated PNG are rejected. No new Python libraries, downloads or privileged commands are used.
+
+Content-addressed private copies live in `<active-config>/wallpapers/`, capped at 12. Reimporting the same image reuses its copy. **Очистити старі копії** asks for confirmation and removes only inactive managed cache files, preserving the active wallpaper, unrelated files and originals. These copies are a cache, not a photo archive. Picture files/paths, fit and dim settings are excluded from portable appearance recipes; applying a built-in or personal style preserves the current image. Nested tests and standalone sessions retain their separate profiles.
+
+Image loading is asynchronous; requested texture size is bounded to 4096 pixels per dimension. Larger PNGs may still require a full temporary CPU decode before scaling. Live Wayland file-picker, hotplug and GPU memory/frame-time acceptance remain pending; no performance benchmark is claimed.
+
+[Шпалери · знімок реальних QML-компонентів з оригінальним фоном Dotline](docs/screenshots/wallpapers.png). Знімок не є перевіркою живого Wayland-сеансу.

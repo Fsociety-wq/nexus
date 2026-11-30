@@ -9,6 +9,9 @@ import "../components"
 Rectangle {
     id: desktop
     color: Theme.background
+    readonly property bool imageLoaded: wallpaper.loaded
+    readonly property color clockInk: wallpaper.loaded ? '#f4f4f0' : Theme.text
+    readonly property color clockMuted: wallpaper.loaded ? '#e0e0dc' : Theme.muted
     readonly property bool clockVisible: clockBlock.visible
     // Static vector geometry: no continuous wallpaper animation or shader polling.
     Canvas {
@@ -58,6 +61,21 @@ Rectangle {
         x: parent.width * .72
         y: parent.height * .28
     }
+    WallpaperImage {
+        id: wallpaper
+        anchors.fill: parent
+        source: Settings.wallpaperUrl
+        fit: Settings.values.wallpaperFit
+        dim: Settings.values.wallpaperDim
+    }
+    Rectangle {
+        visible: wallpaper.loaded && clockBlock.visible
+        x: clockBlock.x-20; y: clockBlock.y-20
+        width: clockBlock.width+40; height: clockBlock.height+40
+        radius: Theme.corner
+        color: '#b00c0d0f'
+        border.color: '#30ffffff'
+    }
     ColumnLayout {
         id: clockBlock
         visible: Settings.values.showDesktopClock
@@ -66,11 +84,13 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         spacing: 16
         Caption {
+            color: desktop.clockMuted
             text: 'N O T H I N G   /   S H E L L'
             font.family: Theme.mono
             font.pixelSize: 13
         }
         DotClock {
+            ink: desktop.clockInk
             visible: Settings.values.clockStyle !== 'plain'
             text: Qt.formatDateTime(clock.date, PanelLayout.timePattern(Settings.values.clockFormat))
             Layout.preferredWidth: Math.min(400, desktop.width * .38)
@@ -79,12 +99,13 @@ Rectangle {
         Text {
             visible: Settings.values.clockStyle === 'plain'
             text: Qt.formatDateTime(clock.date, PanelLayout.timePattern(Settings.values.clockFormat))
-            color: Theme.text
+            color: desktop.clockInk
             font.family: Theme.mono
             font.pixelSize: Math.min(92, desktop.width * .085)
             font.weight: Font.Light
         }
         Caption {
+            color: desktop.clockMuted
             text: Qt.formatDateTime(clock.date, 'dddd, d MMMM')
             font.pixelSize: 16
         }
@@ -95,6 +116,7 @@ Rectangle {
             radius: 2
         }
         Caption {
+            color: desktop.clockMuted
             text: 'SPACE TO THINK.\nSUPER + SPACE  /  APPLICATIONS'
             font.family: Theme.mono
             lineHeight: 1.7
@@ -107,6 +129,7 @@ Rectangle {
         precision: SystemClock.Minutes
     }
     Caption {
+        color: desktop.clockMuted
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.margins: 30

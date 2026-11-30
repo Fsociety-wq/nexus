@@ -56,6 +56,11 @@ Item {
                     font.family: Theme.mono
                 }
                 NButton {
+                    text: 'Шпалери · власне зображення'
+                    Layout.fillWidth: true
+                    onClicked: root.pageRequested('wallpapers')
+                }
+                NButton {
                     text: 'Сполучення клавіш · Super+F1'
                     Layout.fillWidth: true
                     onClicked: root.pageRequested('shortcuts')

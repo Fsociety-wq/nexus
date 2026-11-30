@@ -21,5 +21,8 @@
   "desktopMotif": "orbit",
   "clockStyle": "dots",
   "iconStyle": "symbolic",
-  "roundness": 26
+  "roundness": 26,
+  "wallpaper": "",
+  "wallpaperFit": "fill",
+  "wallpaperDim": 25
 }

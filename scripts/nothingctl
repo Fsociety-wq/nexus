@@ -11,6 +11,10 @@ def response(data):
         from nothing.appearance import sync
         warning=sync(data['config'])
         if warning:data['warning']=warning
+    if 'config' in data:
+        from nothing import wallpaper
+        data['wallpaperUrl']=wallpaper.url(data['config'])
+        if data['config'].get('wallpaper') and not data['wallpaperUrl']:data['warning']=' '.join(filter(None,[data.get('warning'),'Копія шпалер недоступна. Обери файл повторно або поверни стандартне тло.']))
     data['releaseVersion']=(Path(__file__).resolve().parents[1]/'VERSION').read_text().strip()
     print(json.dumps(data))
 
@@ -19,10 +23,19 @@ def main():
     sub=parser.add_subparsers(dest='command',required=True)
     cfg=sub.add_parser('config');cfg.add_argument('action',choices=['get','set','reset']);cfg.add_argument('key',nargs='?');cfg.add_argument('value',nargs='?')
     style=sub.add_parser('design');style.add_argument('action',choices=['plan','apply','undo','export','presets','preview','save','remove']);style.add_argument('value',nargs='?')
+    wall=sub.add_parser('wallpaper');wall.add_argument('action',choices=['import','clear','cleanup']);wall.add_argument('value',nargs='?')
     run=sub.add_parser('launch');run.add_argument('desktop_id')
     actions=sub.add_parser('session');actions.add_argument('action',choices=['capabilities','lock','logout','suspend','reboot','poweroff']);actions.add_argument('--confirm',action='store_true')
     args=parser.parse_args()
     try:
+        if args.command=='wallpaper':
+            from nothing import wallpaper
+            if args.action=='import':
+                data,size=wallpaper.import_image(args.value);response({'config':data,'imageSize':size})
+            elif args.action=='clear':response({'config':config.change('wallpaper','')})
+            else:
+                count,data=wallpaper.cleanup();response({'config':data,'removed':count})
+            return 0
         if args.command=='design':
             from nothing import design
             if args.action=='presets':

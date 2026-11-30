@@ -1,4 +1,4 @@
-# Nothing Shell 0.1.0-preview.7
+# Nothing Shell 0.1.0-preview.8
 
 This first preview can be launched as an independent Hyprland login session. It also remains testable as a nested window alongside KDE. It is not a stable release candidate: live Wayland, PAM locking, portal/screencast and hardware acceptance remain pending in this restricted development environment.
 
@@ -106,3 +106,14 @@ Tests cover every recipe's validation, uniqueness, preview/apply/undo, capsule r
 - Added a fullscreen control to wide panels, using the existing active-window compositor action; keyboard controls remain available when fullscreen hides the panel.
 
 Tests cover manual keyboard editing, preview-without-apply, save/dialog flow, personal gallery selection, delete cancellation/confirmation, corrupted data, duplicate names, limits and stale previews. Live compositor and physical fullscreen-button behavior remain pending.
+
+
+## preview.8 · Local static wallpapers
+
+- Local PNG/JPG selection through a QML file picker, bounded standard-library header/chunk validation and a content-addressed private profile copy.
+- Fill/Fit/Stretch, dim slider (commit on release or keyboard step), optional desktop clock and a readable backing over photos.
+- Shared per-screen image component with asynchronous loading, bounded requested texture size, EXIF auto-transform and reduced-motion-aware entrance fade. All screens use the same configured image.
+- Original motif fallback, explicit reset and confirmed cleanup of inactive managed cache copies; originals and KDE settings are untouched.
+- Partial-v1 configs gain wallpaper defaults. Personal recipes and capsules exclude photos/paths, and style switching preserves the current wallpaper.
+
+The validator checks PNG structure/CRC and common JPEG header dimensions, not every compressed pixel stream; Qt decode failures fall back to the motif. No new dependency or service is introduced. Tests cover byte limits, dimensions, corrupt/unsupported files, URLs, symlinks, cache limits/cleanup, copy permissions, originals, write failure and actual QML image loading/dim/clear controls. Native Wayland file picker, multi-monitor/GPU behavior remain pending.

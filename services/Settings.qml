@@ -21,10 +21,14 @@ Singleton {
             clockStyle: 'dots',
             iconStyle: 'symbolic',
             roundness: 26,
+            wallpaper: '',
+            wallpaperFit: 'fill',
+            wallpaperDim: 25,
             favorites: [],
             recents: [],
             rememberRecents: true
         })
+    property string wallpaperUrl: ''
     property string releaseVersion: 'development'
     property string error: ''
     property bool loaded: false
@@ -82,8 +86,10 @@ Singleton {
             okay = code === 0 && !data.error && expected && !failure;
             if (!okay)
                 throw new Error(failure || data.error || 'Command failed (' + code + ').');
-            if (data.config)
+            if (data.config) {
                 values = data.config;
+                wallpaperUrl = data.wallpaperUrl || '';
+            }
             error = data.warning || '';
         } catch (e) {
             error = failure || data.error || 'Nothing Shell: ' + e;
