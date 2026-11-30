@@ -1,4 +1,4 @@
-# Nothing Shell 0.1.0-preview.17
+# Nothing Shell 0.1.0-preview.18
 
 This first preview can be launched as an independent Hyprland login session. It also remains testable as a nested window alongside KDE. It is not a stable release candidate: live Wayland, PAM locking, portal/screencast and hardware acceptance remain pending in this restricted development environment.
 
@@ -179,3 +179,7 @@ Input preferences apply explicitly and persist separately from KDE: allowlisted 
 Experimental session-only display mode/scale controls support a single normal SDR output. A 15-second independent transaction worker attempts rollback on timeout, parent/UI exit or apply failure; confirmation uses a private token and compositor-instance match. Multi-monitor, HDR/10-bit, mirrors and rotation are read-only. Recovery is best effort when compositor/device access fails. No saved display mode is automatically applied at login.
 
 Tests cover real helper processes with fake compositor responses, parent-exit rollback, input persistence, native Lua parsing and QML interaction. Live hardware acceptance and sleep-lock integration are still pending.
+
+## preview.18 · Secret NO
+
+Super+Ctrl+N: focused-screen popup with original vector Stirner portrait and large NO, auto-closing after 4.2 seconds or immediately on Escape/click. No sound, flashing, downloads or preferences. Standard reduced-motion behavior is preserved. New shortcut requires a fresh compositor session. QML dismissal/asset loading and configuration checks passed; native Wayland shortcut delivery remains unverified.

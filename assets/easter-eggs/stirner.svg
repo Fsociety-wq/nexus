@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" fill="none">
+<title>Max Stirner — stylized portrait</title>
+<desc>Original vector reinterpretation inspired by Friedrich Engels's 1892 public-domain sketch. Nothing Shell contributors, 2026.</desc>
+<rect width="240" height="300" rx="28" fill="#f4f4f0"/>
+<g stroke="#202124" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M74 112C67 84 86 53 120 50c37-4 64 16 69 47l-5 41-15 35-10 28-10 30 8 17M73 115l-5 26-17 27 17 4-4 14 10 7 1 13c8 14 26 19 43 17l-3 20"/>
+<path d="M71 109c11-10 27-11 38-4M69 125l16 2M104 123l20-4 18 5M66 143l16 2M87 145l18-2M137 130l27-6"/>
+<ellipse cx="77" cy="133" rx="17" ry="15" transform="rotate(-10 77 133)"/>
+<ellipse cx="115" cy="130" rx="19" ry="16" transform="rotate(-8 115 130)"/>
+<path d="M94 131l3-1M73 132l5-1M111 129l5-1M164 123c10-10 20-2 16 13-2 12-6 18-14 20M171 131l-5 10 5 2M71 180l12 2-8 6M80 201c9 5 19 5 25 3M127 174c2 14 0 24-6 36M138 163l-4 15M146 155l-5 22"/>
+<path d="M84 72c21-17 54-19 76-6M106 57c25-10 51-2 66 14M142 58c23 8 36 23 39 42M159 73c14 13 19 27 16 43M172 80c13 18 12 38 7 46M184 98l-4 24M93 63l-9 17M78 82l-3 15M153 184l-10 25M150 199l-13 23"/>
+<path d="M115 235l15 16 20-18M107 231l-17 20-17-7-36 31M157 235l19 11 31 29M92 253l19 16 18-17 18 20 28-25M130 253l-6 27M147 271l-1 15"/>
+<path d="M46 275l27-20M56 283l23-19M176 261l22 18" stroke-width="1.4"/>
+</g>
+</svg>

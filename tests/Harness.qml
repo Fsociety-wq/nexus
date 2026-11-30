@@ -44,8 +44,8 @@ ShellRoot {
             }
             Rectangle {
                 id: card
-                width: 680
-                height: Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'workspaces' ? 380 : 640
+                width: Quickshell.env('NOTHING_SHELL_HARNESS_PAGE')==='stirner'?parent.width*.9:680
+                height: Quickshell.env('NOTHING_SHELL_HARNESS_PAGE')==='stirner'?parent.height*.66:Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'workspaces' ? 380 : 640
                 anchors.centerIn: parent
                 color: Theme.surface
                 radius: 20
@@ -63,7 +63,7 @@ ShellRoot {
                         if (Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'presets') item.browsePresets();
                         if (Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'design') { item.promptField.text = 'Orbit, панель знизу, м’які кути'; item.inspect(); }
                     }
-                    source: Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'appearance' ? '../modules/Appearance.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'music' ? '../modules/MusicPane.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'windows' ? '../modules/WindowSearch.qml' : ['calendar','notes','focus','custom','glyph'].indexOf(Quickshell.env('NOTHING_SHELL_HARNESS_PAGE')) >= 0 ? '../modules/DeskTools.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'wallpapers' ? '../modules/Wallpapers.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'shortcuts' ? '../modules/ShortcutGuide.qml' : ['design','presets','tweaks'].indexOf(Quickshell.env('NOTHING_SHELL_HARNESS_PAGE')) >= 0 ? '../modules/DesignLab.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'settings' ? '../modules/Preferences.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'workspaces' ? '../modules/WorkspacePicker.qml' : '../modules/Launcher.qml'
+                    source: Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'stirner' ? '../modules/StirnerPane.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'appearance' ? '../modules/Appearance.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'music' ? '../modules/MusicPane.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'windows' ? '../modules/WindowSearch.qml' : ['calendar','notes','focus','custom','glyph'].indexOf(Quickshell.env('NOTHING_SHELL_HARNESS_PAGE')) >= 0 ? '../modules/DeskTools.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'wallpapers' ? '../modules/Wallpapers.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'shortcuts' ? '../modules/ShortcutGuide.qml' : ['design','presets','tweaks'].indexOf(Quickshell.env('NOTHING_SHELL_HARNESS_PAGE')) >= 0 ? '../modules/DesignLab.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'settings' ? '../modules/Preferences.qml' : Quickshell.env('NOTHING_SHELL_HARNESS_PAGE') === 'workspaces' ? '../modules/WorkspacePicker.qml' : '../modules/Launcher.qml'
                 }
             }
         }

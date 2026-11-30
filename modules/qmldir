@@ -26,3 +26,4 @@ WifiPane 1.0 WifiPane.qml
 BluetoothPane 1.0 BluetoothPane.qml
 WifiPanel 1.0 WifiPanel.qml
 DevicesPane 1.0 DevicesPane.qml
+StirnerPane 1.0 StirnerPane.qml

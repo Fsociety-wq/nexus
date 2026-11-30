@@ -1,7 +1,7 @@
 {
-  "version": "0.1.0-preview.17",
-  "archive": "nothing-shell-0.1.0-preview.17.tar.gz",
-  "sha256": "a8548cf628a7974dea98c1062204b30af0d7de2d5400a5ad11249d75d845ec2a",
+  "version": "0.1.0-preview.18",
+  "archive": "nothing-shell-0.1.0-preview.18.tar.gz",
+  "sha256": "975aa2beb0b06d408342497681c9af096f13007c5b196a911307b3e26c26aa39",
   "channel": "preview",
   "nativeAcceptance": "pending"
 }

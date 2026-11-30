@@ -2,7 +2,7 @@
 
 An original, modular Qt 6 / QML desktop shell built with **Quickshell** on **Hyprland**. Target: Arch Linux and EndeavourOS. This is a desktop shell, not a distribution, ISO or replacement package manager.
 
-**Status: v0.1.0-preview.17, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
+**Status: v0.1.0-preview.18, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
 
 ## Start alongside KDE
 
@@ -143,7 +143,7 @@ The repository distribution can also include `studio/`, the existing Ukrainian d
 See [v0.1 release notes](docs/RELEASE-0.1.md) before installing an independent session. The bundled archive contains only the standalone shell; the repository's Studio source is separate to avoid recursive release bundles.
 
 
-Latest preview artifacts are available under [releases/v0.1.0-preview.17](releases/v0.1.0-preview.17/). This is a source preview; Native Wayland acceptance remains pending.
+Latest preview artifacts are available under [releases/v0.1.0-preview.18](releases/v0.1.0-preview.18/). This is a source preview; Native Wayland acceptance remains pending.
 
 
 ### Visual refinement · preview.2
@@ -356,3 +356,11 @@ A separate, short-lived Python worker takes a mode/scale/position snapshot befor
 Uses the official [Hyprland monitor API](https://wiki.hypr.land/0.57.0/configuring/core/monitors/) and `hyprctl -j monitors` data. Only validated names, advertised modes and bounded numeric values enter Lua. Commands are fixed argv, never prompt text or shell strings. Requests are refused outside a marked Nothing Shell session.
 
 Verified: Lua accepted by installed Hyprland's config verifier; input persistence/failure rollback; mode allowlists and unsupported-monitor guards; actual helper/worker processes using a controlled compositor fixture; timeout and failed-apply rollback; worker recovery after its parent exits; QML input apply and Keep flow. **No real display or input device was changed during these checks.** Native hardware validation remains pending. Recovery and limits: [screen/input notes](docs/SCREEN-INPUT.md).
+
+### Secret NO · preview.18
+
+**Super+Ctrl+N** opens a short-lived Max Stirner easter egg on the focused screen: our original stylized vector portrait and a large **NO**, covering roughly half the screen width. Escape, a click or the 4.2-second timer dismisses it. The chord is not repeating or enabled on locked screens, and pressing it again toggles the existing popup rather than stacking surfaces. There is no sound, strobing, network request or saved setting. Standard shell reveal transitions respect reduced motion and eco mode.
+
+The portrait is a vector reinterpretation inspired by the public-domain [1892 Engels sketch](https://commons.wikimedia.org/wiki/File:Max_stirner.jpg); [asset attribution](assets/easter-eggs/ATTRIBUTION.md) is shipped with the app. This is a playful stylization rather than a photograph. A fresh Nothing Shell compositor session is needed for the new binding/environment command.
+
+Verified: portrait loading, exact NO label, Escape/click/auto dismissal under reduced motion in actual QML; fixed scoped IPC command and native configuration parsing. Live Wayland key routing still needs native acceptance. [Offscreen preview](docs/screenshots/stirner-preview18.png).

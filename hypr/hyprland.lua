@@ -59,6 +59,8 @@ if windowsCommand then hl.bind('SUPER + Tab',hl.dsp.exec_cmd(windowsCommand),{de
 local designCommand=os.getenv('NOTHING_SHELL_DESIGN_COMMAND')
 if designCommand then hl.bind('SUPER + SHIFT + SPACE',hl.dsp.exec_cmd(designCommand)) end
 if preferencesCommand then hl.bind('SUPER + comma',hl.dsp.exec_cmd(preferencesCommand)) end
+local stirner=os.getenv('NOTHING_SHELL_STIRNER_COMMAND')
+if stirner then hl.bind('SUPER + CTRL + N',hl.dsp.exec_cmd(stirner),{description='Nothing Shell easter egg'}) end
 local recovery=os.getenv('NOTHING_SHELL_RECOVERY_COMMAND')
 if recovery then hl.bind('SUPER + CTRL + R',hl.dsp.exec_cmd(recovery)) end
 hl.bind('SUPER + Return',hl.dsp.exec_cmd('kitty'))

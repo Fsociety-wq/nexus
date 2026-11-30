@@ -14,7 +14,7 @@ def build_environment(root: Path,nested: bool,environ: Mapping[str,str]|None=Non
     root=root.absolute();env['NOTHING_SHELL_ROOT']=str(root)
     quickshell=shutil.which('quickshell',path=env.get('PATH')) or 'quickshell'
     env['NOTHING_SHELL_QS_COMMAND']=shlex.join([quickshell,'--no-duplicate','-p',str(root)])
-    for key,method in [('NOTHING_SHELL_LAUNCHER_COMMAND','launcher'),('NOTHING_SHELL_PREFERENCES_COMMAND','preferences'),('NOTHING_SHELL_DESIGN_COMMAND','style'),('NOTHING_SHELL_SESSION_COMMAND','session'),('NOTHING_SHELL_SHORTCUTS_COMMAND','shortcuts'),('NOTHING_SHELL_WINDOWS_COMMAND','windows')]:
+    for key,method in [('NOTHING_SHELL_LAUNCHER_COMMAND','launcher'),('NOTHING_SHELL_PREFERENCES_COMMAND','preferences'),('NOTHING_SHELL_DESIGN_COMMAND','style'),('NOTHING_SHELL_SESSION_COMMAND','session'),('NOTHING_SHELL_SHORTCUTS_COMMAND','shortcuts'),('NOTHING_SHELL_WINDOWS_COMMAND','windows'),('NOTHING_SHELL_STIRNER_COMMAND','stirner')]:
         env[key]=shlex.join([quickshell,'ipc','-p',str(root),'call','nothing',method])
     env['NOTHING_SHELL_SERVICES_COMMAND']=shlex.join(['python3',str(root/'scripts/session-services')])
     env['NOTHING_SHELL_LOCK_COMMAND']=shlex.join(['hyprlock','--config',str(root/'session/hyprlock.conf')])

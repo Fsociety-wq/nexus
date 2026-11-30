@@ -29,6 +29,7 @@ ShellRoot {
         function launcher(): void {
             root.toggle('launcher', Quickshell.screens.find(s => Hyprland.monitorFor(s)?.focused) || root.activeScreen);
         }
+        function stirner(): void {root.toggle('stirner',Quickshell.screens.find(s=>Hyprland.monitorFor(s)?.focused) || root.activeScreen);}
         function session(): void { root.toggle('session', root.activeScreen); }
         function windows(): void { root.toggle('windows',Quickshell.screens.find(s => Hyprland.monitorFor(s)?.focused) || root.activeScreen); }
         function shortcuts(): void { root.toggle('shortcuts', Quickshell.screens.find(s => Hyprland.monitorFor(s)?.focused) || root.activeScreen); }
@@ -131,8 +132,8 @@ ShellRoot {
         }
         Surface {
             id: card
-            width: Math.min(680, parent.width - 40)
-            height: Math.min(root.displayPage === 'workspaces' ? 380 : 680, parent.height - 80)
+            width: root.displayPage==='stirner'?parent.width*.9:Math.min(680, parent.width - 40)
+            height: root.displayPage==='stirner'?parent.height*.66:Math.min(root.displayPage === 'workspaces' ? 380 : 680, parent.height - 80)
             anchors.centerIn: parent
             focus: true
             Keys.onEscapePressed: root.back()
@@ -149,7 +150,7 @@ ShellRoot {
                 anchors.fill: parent
                 anchors.margins: 24
                 active: popup.visible
-                moduleSource: root.displayPage === 'launcher' ? '../modules/Launcher.qml' : root.displayPage === 'settings' ? '../modules/Preferences.qml' : root.displayPage === 'workspaces' ? '../modules/WorkspacePicker.qml' : root.displayPage === 'session' ? '../modules/SessionPanel.qml' : root.displayPage === 'notifications' ? '../modules/NotificationCenter.qml' : root.displayPage === 'design' ? '../modules/Appearance.qml' : root.displayPage === 'style-editor' ? '../modules/DesignLab.qml' : root.displayPage === 'advanced' ? '../modules/AdvancedPreferences.qml' : root.displayPage === 'shortcuts' ? '../modules/ShortcutGuide.qml' : root.displayPage === 'wallpapers' ? '../modules/Wallpapers.qml' : root.displayPage === 'devices' ? '../modules/DevicesPane.qml' : root.displayPage === 'wifi' ? '../modules/WifiPanel.qml' : root.displayPage === 'music' ? '../modules/MusicPane.qml' : root.displayPage === 'calendar' ? '../modules/DeskTools.qml' : root.displayPage === 'windows' ? '../modules/WindowSearch.qml' : '../modules/StatusPanel.qml'
+                moduleSource: root.displayPage === 'stirner' ? '../modules/StirnerPane.qml' : root.displayPage === 'launcher' ? '../modules/Launcher.qml' : root.displayPage === 'settings' ? '../modules/Preferences.qml' : root.displayPage === 'workspaces' ? '../modules/WorkspacePicker.qml' : root.displayPage === 'session' ? '../modules/SessionPanel.qml' : root.displayPage === 'notifications' ? '../modules/NotificationCenter.qml' : root.displayPage === 'design' ? '../modules/Appearance.qml' : root.displayPage === 'style-editor' ? '../modules/DesignLab.qml' : root.displayPage === 'advanced' ? '../modules/AdvancedPreferences.qml' : root.displayPage === 'shortcuts' ? '../modules/ShortcutGuide.qml' : root.displayPage === 'wallpapers' ? '../modules/Wallpapers.qml' : root.displayPage === 'devices' ? '../modules/DevicesPane.qml' : root.displayPage === 'wifi' ? '../modules/WifiPanel.qml' : root.displayPage === 'music' ? '../modules/MusicPane.qml' : root.displayPage === 'calendar' ? '../modules/DeskTools.qml' : root.displayPage === 'windows' ? '../modules/WindowSearch.qml' : '../modules/StatusPanel.qml'
                 onCloseRequested: root.page = ''
                 canGoBack:root.navigation.length>0
                 onBackRequested:root.back()
