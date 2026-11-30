@@ -12,6 +12,7 @@ ScrollView {
     ColumnLayout {
         width: root.availableWidth
         spacing: 14
+        NButton { text: 'Nothing Studio · ефекти та шпалери'; glyph: 'settings'; Layout.fillWidth: true; enabled: !Apps.launching; onClicked: Apps.launch(Apps.entries.find(app=>Apps.idOf(app)==='nothing-studio')) }
         Caption { text: 'ШВИДКИЙ КАСТОМ'; font.family: Theme.mono }
         GridLayout {
             columns: 2; Layout.fillWidth: true

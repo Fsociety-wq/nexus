@@ -17,6 +17,7 @@ DEFAULTS: dict[str, Any] = {
     'panelHeight': 60, 'animations': 'balanced', 'reducedMotion': False, 'doNotDisturb': False,
     'showPinnedApps': True, 'showDesktopClock': True, 'showPanelDate': True, 'clockFormat': '24h',
     'desktopMotif': 'orbit', 'clockStyle': 'dots', 'iconStyle': 'symbolic', 'roundness': 26,
+    'glyphEnabled': False, 'glyphStyle': 'arcs', 'glyphColor': 'white', 'glyphSize': 260, 'glyphOpacity': 55,
     'performance': 'balanced', 'showFocusWidget': False,
     'wallpaper': '', 'wallpaperFit': 'fill', 'wallpaperDim': 25,
     'favorites': ['kitty', 'org.kde.dolphin', 'firefox'], 'recents': [], 'rememberRecents': True,
@@ -36,14 +37,16 @@ def validate(data: Any) -> dict[str, Any]:
     unknown=set(data)-set(DEFAULTS)
     if unknown: raise ConfigError('Unknown setting: '+', '.join(sorted(unknown)))
     result=copy.deepcopy(DEFAULTS);result.update(data)
-    for key,choices in {'performance': ('balanced','eco'), 'theme': ('dark','light'), 'panelPosition': ('top','bottom'), 'animations': ('off','balanced','enhanced'), 'clockFormat': ('24h','12h'), 'desktopMotif': ('orbit','grid','quiet'), 'clockStyle': ('dots','plain'), 'iconStyle': ('dots','symbolic','original'), 'wallpaperFit': ('fill','fit','stretch')}.items():
+    for key,choices in {'glyphStyle': ('arcs','bars','matrix'), 'glyphColor': ('white','accent'), 'performance': ('balanced','eco'), 'theme': ('dark','light'), 'panelPosition': ('top','bottom'), 'animations': ('off','balanced','enhanced'), 'clockFormat': ('24h','12h'), 'desktopMotif': ('orbit','grid','quiet'), 'clockStyle': ('dots','plain'), 'iconStyle': ('dots','symbolic','original'), 'wallpaperFit': ('fill','fit','stretch')}.items():
         if result[key] not in choices: raise ConfigError(f'Invalid {key}.')
     if not isinstance(result['accent'],str) or not re.fullmatch(r'#[0-9a-fA-F]{6}',result['accent']): raise ConfigError('Accent must be #RRGGBB.')
     if type(result['panelHeight']) is not int or not 48<=result['panelHeight']<=80: raise ConfigError('Panel height must be 48–80.')
     if type(result['roundness']) is not int or not 12<=result['roundness']<=32: raise ConfigError('Roundness must be 12–32.')
     if not isinstance(result['wallpaper'],str) or result['wallpaper'] and not re.fullmatch(r'[a-f0-9]{64}\.(png|jpg)',result['wallpaper']): raise ConfigError('Invalid wallpaper cache identifier.')
     if type(result['wallpaperDim']) is not int or not 0<=result['wallpaperDim']<=80: raise ConfigError('Wallpaper dim must be 0–80.')
-    for key in ('showFocusWidget','reducedMotion','rememberRecents','showPinnedApps','showDesktopClock','showPanelDate','doNotDisturb'):
+    for key,low,high in [('glyphSize',140,420),('glyphOpacity',10,80)]:
+        if type(result[key]) is not int or not low<=result[key]<=high:raise ConfigError('Invalid '+key+'.')
+    for key in ('glyphEnabled','showFocusWidget','reducedMotion','rememberRecents','showPinnedApps','showDesktopClock','showPanelDate','doNotDisturb'):
         if type(result[key]) is not bool: raise ConfigError(f'{key} must be boolean.')
     for key,limit in [('favorites',24),('recents',20)]:
         items=result[key]

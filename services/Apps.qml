@@ -5,7 +5,7 @@ import "Search.js" as Search
 
 Singleton {
     id: root
-    readonly property var entries: DesktopEntries.applications.values
+    readonly property var entries: DesktopEntries.applications.values.filter(app => app.id.replace(/\.desktop$/, '')!=='nothing-studio').concat([{id:'nothing-studio.desktop',name:'Nothing Studio · Кастомізація',genericName:'Desktop customization',comment:'Ефекти, шпалери, свята й оформлення',icon:'preferences-desktop-theme',categories:['Settings','Utility'],keywords:['studio','кастом','шпалери','ефекти'],noDisplay:false}])
     readonly property var pinned: Settings.values.favorites.map(id => entries.find(app => idOf(app) === id)).filter(app => app && !app.noDisplay)
     property string error: ''
     property bool launching: false
@@ -69,7 +69,7 @@ Singleton {
         const id = idOf(entry);
         error = '';
         launching = true;
-        Settings.execute(['launch', id], (okay, data, message) => {
+        Settings.execute(id === 'nothing-studio' ? ['studio','open'] : ['launch', id], (okay, data, message) => {
             error = okay ? '' : message;
             launching = false;
             if (okay)

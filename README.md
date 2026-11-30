@@ -2,7 +2,7 @@
 
 An original, modular Qt 6 / QML desktop shell built with **Quickshell** on **Hyprland**. Target: Arch Linux and EndeavourOS. This is a desktop shell, not a distribution, ISO or replacement package manager.
 
-**Status: v0.1.0-preview.12, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
+**Status: v0.1.0-preview.13, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
 
 ## Start alongside KDE
 
@@ -143,7 +143,7 @@ The repository distribution can also include `studio/`, the existing Ukrainian d
 See [v0.1 release notes](docs/RELEASE-0.1.md) before installing an independent session. The bundled archive contains only the standalone shell; the repository's Studio source is separate to avoid recursive release bundles.
 
 
-Latest preview artifacts are available under [releases/v0.1.0-preview.12](releases/v0.1.0-preview.12/). This is a source preview; Native Wayland acceptance remains pending.
+Latest preview artifacts are available under [releases/v0.1.0-preview.13](releases/v0.1.0-preview.13/). This is a source preview; Native Wayland acceptance remains pending.
 
 
 ### Visual refinement · preview.2
@@ -298,3 +298,15 @@ Clock → **Плитки** exposes theme, dot-icon and clock toggles, accent swa
 Eco mode immediately disables shell motion and caps wallpaper decoding at 2048 px per dimension, versus 4096 in normal mode. It preserves the selected animation preset for switching back. The next Nothing Shell compositor session also disables its shadows and animations; no CPU governor, monitor refresh rate, system service or application settings are changed. This reduces enabled effects but is not a measured FPS/RAM improvement claim. Reduced-motion preferences take priority. Popup transitions explicitly set their animation endpoints to handle rapid direction changes reliably.
 
 Inspired by Nothing's widget and quick-settings approach ([official Nothing OS overview](https://intl.nothing.tech/nothing-os)); implementation and artwork are original. There is no phone hardware Glyph integration or generative AI in this feature. Offscreen preview: [focus ring](docs/screenshots/focus-preview12.png). Actual Wayland focus, tiling and compositor performance still require native acceptance.
+
+### Audio light and integrated Studio · preview.13
+
+Clock → **Світло** enables our original desktop light visualizer, inspired by [Nothing's Glyph Interface](https://support.nothing.tech/hc/en-us/articles/7456213120273-What-is-the-Glyph-Interface). Choose arcs, bars or dot matrix, monochrome/accent color, size and opacity. The effect is on the desktop background; it does not cover applications or control physical phone LEDs.
+
+Install optional `cava` on Arch (`sudo pacman -S --needed cava`) for audio reaction. CAVA is configured with explicit PipeWire input and `source=auto`, the output monitor described in its [official configuration](https://github.com/karlstav/cava/blob/master/example_files/config). It analyzes the default system output, including application sounds, without a microphone fallback. Eight frequency bands arrive at up to 20 fps, with smoothing and repaint only when values change. No audio files or network requests are made. Only a private temporary CAVA configuration is written, removed when the helper exits. Missing dependencies, unavailable streams and stalled data have visible errors and a manual retry; there is no automatic crash loop. Disable the effect to terminate capture. Eco/reduced-motion/off modes also stop the capture process. It is disabled by default and is intentionally excluded from appearance capsules and presets.
+
+**Nothing Studio · Кастомізація** now ships inside the shell payload. Find it in Applications, Settings, quick tiles or the light panel. It opens as a normal separate Qt application using its existing single-instance mechanism, with the native Hyprland effect backend requested explicitly. Its existing wallpapers, GIFs, seasonal effects and theme tools are included. Optional dependencies are `python-pyside6`; native overlay layers additionally require `layer-shell-qt`, Qt development tools, C++ and pkgconf as reported by the Studio checker. Nothing auto-launches at login. Studio settings remain separate from shell settings and KDE files are not overwritten.
+
+The shell archive excludes `studio/assets/nothing-shell` to avoid recursive self-bundling. Studio's shell-install page explains the managed integration instead of trying to install another nested copy. User-local installation and rollback now include the Studio source/resources. Its startup log is `studio.log` beside the shell settings, with rotation before launches over 1 MiB. Studio launch uses a fixed Python argv, never a shell string.
+
+Verified: real CAVA FFT on synthetic PCM without an audio device; real QML data/lifecycle using a controlled CAVA fixture; process cleanup, validation and migration; offscreen Studio startup. Actual PipeWire routing, desktop layering and GPU cost still require live Wayland acceptance. The [offscreen light preview](docs/screenshots/glyph-preview13.png) uses synthetic test levels.

@@ -9,6 +9,11 @@ SYSTEM_ENTRY=Path('/usr/share/wayland-sessions/nothing-shell.desktop')
 class NothingShellPage(QWidget):
     def __init__(self,panel):
         super().__init__();self.panel=panel;self.process=None;self.test_process=None;self.operation=''
+        if os.environ.get('NOTHING_SHELL_INTEGRATED_STUDIO')=='1':
+            layout=QVBoxLayout(self)
+            label=QLabel('Студія вбудована в Nothing Shell і оновлюється разом з оболонкою. Налаштування оболонки доступні через її панель. Шпалери, ефекти й власні налаштування Студії зберігаються окремо.')
+            label.setWordWrap(True);layout.addWidget(label);layout.addStretch()
+            return
         self.state=Path(QStandardPaths.writableLocation(QStandardPaths.StandardLocation.GenericDataLocation))/'seasonal-overlay'
         layout=QVBoxLayout(self)
         title=QLabel('Nothing Shell');title.setStyleSheet('font-size:28px;font-weight:600');layout.addWidget(title)

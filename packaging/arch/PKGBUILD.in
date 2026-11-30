@@ -5,6 +5,7 @@ pkgdesc='Independent Quickshell desktop on Hyprland — preview'
 arch=('any')
 license=('MIT')
 depends=('hyprland>=0.57' 'quickshell>=0.3.2' 'qt6-wayland' 'python' 'glib2' 'dbus' 'hyprlock' 'polkit-kde-agent' 'xdg-desktop-portal' 'xdg-desktop-portal-hyprland' 'xdg-desktop-portal-gtk' 'kitty' 'dolphin')
+optdepends=('cava: sound-reactive desktop light' 'python-pyside6: integrated customization Studio' 'layer-shell-qt: native Studio effect layers on Hyprland' 'gcc: build Studio native layer bridge' 'pkgconf: build Studio native layer bridge')
 source=('@ARCHIVE@')
 sha256sums=('@SHA256@')
 package() {

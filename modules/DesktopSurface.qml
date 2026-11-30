@@ -123,6 +123,12 @@ Rectangle {
             font.pixelSize: 10
         }
     }
+    AudioGlyph {
+        visible: Settings.values.glyphEnabled
+        width: Math.min(Settings.values.glyphSize,desktop.width*.34); height: width
+        anchors.right: parent.right; anchors.rightMargin: 32
+        anchors.top: parent.top; anchors.topMargin: Settings.values.panelHeight+36
+    }
     FocusDial {
         visible: Settings.values.showFocusWidget
         width: Math.min(220, desktop.width * .25); height: width

@@ -10,11 +10,12 @@ if not re.fullmatch(r'[0-9A-Za-z.+-]+',version):sys.exit('Invalid release versio
 out=Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'dist';out.mkdir(parents=True,exist_ok=True)
 name='nothing-shell-'+version;archive=out/(name+'.tar.gz')
 entries=[]
-for relative in (*PAYLOAD,'tests','test-shell.qml','functional-test.qml','recovery-test.qml','panel-test.qml','session-test.qml','visual-test.qml','wallpaper-test.qml','desk-test.qml','window-test.qml','customization-test.qml'):
+for relative in (*PAYLOAD,'tests','test-shell.qml','functional-test.qml','recovery-test.qml','panel-test.qml','session-test.qml','visual-test.qml','wallpaper-test.qml','desk-test.qml','window-test.qml','customization-test.qml','glyph-test.qml'):
     source=ROOT/relative
     if not source.exists():continue
     for path in sorted(source.rglob('*')) if source.is_dir() else [source]:
         if any(part in ('__pycache__','.dev','.git','dist') for part in path.relative_to(ROOT).parts) or path.suffix=='.pyc':continue
+        if relative=='studio' and path.relative_to(ROOT).parts[:3]==('studio','assets','nothing-shell'):continue
         if path.is_symlink():sys.exit('Symlink is not allowed in a release: '+str(path))
         if path.is_file():entries.append(path)
 with archive.open('wb') as raw,gzip.GzipFile(filename='',mode='wb',fileobj=raw,mtime=0) as compressed,tarfile.open(fileobj=compressed,mode='w') as tar:

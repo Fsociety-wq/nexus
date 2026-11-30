@@ -8,3 +8,4 @@ WallpaperHarness 1.0 WallpaperHarness.qml
 DeskHarness 1.0 DeskHarness.qml
 WindowHarness 1.0 WindowHarness.qml
 CustomizationHarness 1.0 CustomizationHarness.qml
+GlyphHarness 1.0 GlyphHarness.qml

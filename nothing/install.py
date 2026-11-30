@@ -3,7 +3,7 @@ from __future__ import annotations
 import hashlib,json,os,re,shutil,sys,tempfile,uuid
 from pathlib import Path
 
-PAYLOAD=('VERSION','packaging','shell.qml','shell','components','modules','services','config','themes','assets','hypr','session','scripts','nothing','README.md','LICENSE','docs')
+PAYLOAD=('VERSION','packaging','shell.qml','shell','components','modules','services','config','themes','assets','hypr','session','scripts','nothing','studio','README.md','LICENSE','docs')
 
 def sha(path: Path) -> str:return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -28,7 +28,7 @@ def install(source: Path,prefix: Path) -> Path:
         staging.mkdir()
         for item in PAYLOAD:
             origin=source/item;target=staging/item
-            if origin.is_dir():shutil.copytree(origin,target,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
+            if origin.is_dir():shutil.copytree(origin,target,ignore=lambda folder,names: [name for name in names if name=='__pycache__' or name.endswith('.pyc') or Path(folder)==source/'studio/assets' and name=='nothing-shell'])
             else:shutil.copy2(origin,target)
         staging.rename(release);created.append(release)
         for path,mode in targets.items():

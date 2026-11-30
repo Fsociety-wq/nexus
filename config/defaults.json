@@ -26,5 +26,10 @@
   "wallpaperFit": "fill",
   "wallpaperDim": 25,
   "performance": "balanced",
-  "showFocusWidget": false
+  "showFocusWidget": false,
+  "glyphEnabled": false,
+  "glyphStyle": "arcs",
+  "glyphColor": "white",
+  "glyphSize": 260,
+  "glyphOpacity": 55
 }

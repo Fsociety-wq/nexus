@@ -10,6 +10,7 @@ import "../components"
 
 ShellRoot {
     id: root
+    readonly property bool glyphRunning: GlyphAudio.wanted
     readonly property bool timerRunning: FocusTimer.running
     property string page: ''
     property string displayPage: ''

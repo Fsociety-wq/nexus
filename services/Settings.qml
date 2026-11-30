@@ -21,6 +21,7 @@ Singleton {
             clockStyle: 'dots',
             iconStyle: 'symbolic',
             roundness: 26,
+            glyphEnabled: false, glyphStyle: 'arcs', glyphColor: 'white', glyphSize: 260, glyphOpacity: 55,
             performance: 'balanced',
             showFocusWidget: false,
             wallpaper: '',
@@ -84,7 +85,7 @@ Singleton {
             data = parsed;
             if (data.releaseVersion)
                 releaseVersion = data.releaseVersion;
-            const expected = request.args[0] === 'launch' ? data.launched === true : request.args[0] === 'design' ? !data.error : request.args[0] === 'notes' ? !!data.notes : !!data.config;
+            const expected = request.args[0] === 'studio' ? data.launched === true : request.args[0] === 'launch' ? data.launched === true : request.args[0] === 'design' ? !data.error : request.args[0] === 'notes' ? !!data.notes : !!data.config;
             okay = code === 0 && !data.error && expected && !failure;
             if (!okay)
                 throw new Error(failure || data.error || 'Command failed (' + code + ').');

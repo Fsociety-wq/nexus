@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Read-only dependency diagnostics. Never installs packages or changes services."""
+import importlib.util
 import argparse,json,os,re,shutil,subprocess,sys
 from pathlib import Path
 REQUIRED={'Hyprland':'hyprland (>=0.57, Lua API)','hyprctl':'hyprland','quickshell':'quickshell (>=0.3.2)','python3':'python','dbus-run-session':'dbus','kitty':'kitty','gio':'glib2'}
-OPTIONAL={'playerctl':'playerctl (media shortcuts)','dolphin':'dolphin','wpctl':'wireplumber','brightnessctl':'brightnessctl','hyprlock':'hyprlock (before using this as a daily session)','xdg-desktop-portal-hyprland':'xdg-desktop-portal-hyprland'}
+OPTIONAL={'PySide6':'python-pyside6 (integrated customization Studio)','cava':'cava (optional sound-reactive desktop light)','playerctl':'playerctl (media shortcuts)','dolphin':'dolphin','wpctl':'wireplumber','brightnessctl':'brightnessctl','hyprlock':'hyprlock (before using this as a daily session)','xdg-desktop-portal-hyprland':'xdg-desktop-portal-hyprland'}
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--json',action='store_true');parser.add_argument('--session',action='store_true');args=parser.parse_args()
     required={name:{'found':bool(shutil.which(name)),'package':package} for name,package in REQUIRED.items()}
@@ -13,7 +14,7 @@ def main():
         from nothing.session_services import service_plan
         for item in service_plan():companions[item['name']]={'found':item['available'],'package':'polkit-kde-agent / xdg-desktop-portal and backends'}
         for name in ('gdbus','hyprlock'):companions[name]={'found':bool(shutil.which(name)),'package':'glib2 / hyprlock'}
-    optional={name:bool(shutil.which(name) or name=='xdg-desktop-portal-hyprland' and Path('/usr/lib/xdg-desktop-portal-hyprland').exists()) for name in OPTIONAL}
+    optional={name:bool(name=='PySide6' and importlib.util.find_spec('PySide6') or shutil.which(name) or name=='xdg-desktop-portal-hyprland' and Path('/usr/lib/xdg-desktop-portal-hyprland').exists()) for name in OPTIONAL}
     warnings=[]
     if required['Hyprland']['found']:
         result=subprocess.run(['Hyprland','--version'],capture_output=True,text=True,timeout=10)

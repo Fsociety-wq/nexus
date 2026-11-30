@@ -4,7 +4,7 @@ from . import config
 
 def lua(data):
     data=config.validate(data)
-    enabled='false' if data['reducedMotion'] or data['animations']=='off' else 'true'
+    enabled='false' if data['performance']=='eco' or data['reducedMotion'] or data['animations']=='off' else 'true'
     speed=4 if data['animations']=='enhanced' else 2.4
     accent=data['accent'][1:]+'ff'
     return (f"hl.config({{animations={{enabled={enabled}}},decoration={{rounding={data['roundness']//2}}},"

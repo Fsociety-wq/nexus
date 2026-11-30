@@ -1,4 +1,4 @@
-# Nothing Shell 0.1.0-preview.12
+# Nothing Shell 0.1.0-preview.13
 
 This first preview can be launched as an independent Hyprland login session. It also remains testable as a nested window alongside KDE. It is not a stable release candidate: live Wayland, PAM locking, portal/screencast and hardware acceptance remain pending in this restricted development environment.
 
@@ -147,3 +147,9 @@ Recorded Lua action/option checks, native config parsing, pure query tests and r
 ## preview.12 · Focus, tiles and lighter effects
 
 Session-local focus countdown, optional desktop dot-ring, panel completion indicator, quick appearance/accent/DND tiles, safe favorite-app tiles and fixed active-window actions. Clock → Фокус / Плитки, or Settings → Фокус і швидкі плитки. Eco mode caps wallpaper decode dimensions and disables interface motion immediately; compositor shadow/motion changes apply next login. Existing preferences remain intact, including the chosen animation preset. Countdown state is not persisted and completion is visual. Timer, migration, real QML tile interactions and session environment are tested; native Wayland focus/tiling and performance measurements remain pending.
+
+## preview.13 · Audio-reactive desktop light and bundled Studio
+
+Original arcs/bars/dot-matrix visualizer, output-monitor CAVA/PipeWire integration (8 bands, max 20 fps), smoothing, size/opacity/color controls, disabled by default. Capture stops when disabled, in eco mode or with reduced/no motion. No microphone fallback, audio storage or network. Error/retry UI for missing or stalled backends. Tested with synthetic PCM and controlled QML process fixtures; live PipeWire routing remains unverified.
+
+The customization Studio is shipped with the shell and discoverable in Applications, Settings, quick tiles and the light panel. It opens in its own normal Qt window, with a fixed argv, separate preferences and existing single-instance handling. The shell-install archive is excluded from its own embedded payload to prevent recursion. Native effect backend support remains subject to its dependency checker and live session tests. Existing KDE settings are preserved.

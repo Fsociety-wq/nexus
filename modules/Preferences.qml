@@ -56,9 +56,15 @@ Item {
                     font.family: Theme.mono
                 }
                 NButton {
-                    text: 'Фокус і швидкі плитки'
+                    text: 'Світло, фокус і швидкі плитки'
                     Layout.fillWidth: true
                     onClicked: root.pageRequested('calendar')
+                }
+                NButton {
+                    text: 'Nothing Studio · усі інструменти кастому'
+                    Layout.fillWidth: true
+                    enabled: !Apps.launching
+                    onClicked: Apps.launch(Apps.entries.find(app => Apps.idOf(app)==='nothing-studio'))
                 }
                 NButton {
                     text: 'Шпалери · власне зображення'

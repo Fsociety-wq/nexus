@@ -25,10 +25,18 @@ def main():
     style=sub.add_parser('design');style.add_argument('action',choices=['plan','apply','undo','export','presets','preview','save','remove']);style.add_argument('value',nargs='?')
     wall=sub.add_parser('wallpaper');wall.add_argument('action',choices=['import','clear','cleanup']);wall.add_argument('value',nargs='?')
     note=sub.add_parser('notes');note.add_argument('action',choices=['get','set','restore']);note.add_argument('value',nargs='?')
+    studio=sub.add_parser('studio');studio.add_argument('action',choices=['open'])
     run=sub.add_parser('launch');run.add_argument('desktop_id')
     actions=sub.add_parser('session');actions.add_argument('action',choices=['capabilities','lock','logout','suspend','reboot','poweroff']);actions.add_argument('--confirm',action='store_true')
     args=parser.parse_args()
     try:
+        if args.command=='studio':
+            from nothing.studio import open_studio
+            open_studio(Path(__file__).resolve().parents[1])
+            try:data=config.recent('nothing-studio')
+            except (config.ConfigError,OSError) as exc:
+                response({'launched':True,'warning':str(exc)});return 0
+            response({'launched':True,'config':data});return 0
         if args.command=='notes':
             from nothing import notes
             if args.action=='get':response({'notes':notes.read()})
