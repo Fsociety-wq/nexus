@@ -8,3 +8,5 @@ singleton FocusTimer 1.0 FocusTimer.qml
 singleton GlyphAudio 1.0 GlyphAudio.qml
 MediaController 1.0 MediaController.qml
 singleton Media 1.0 Media.qml
+NetworkController 1.0 NetworkController.qml
+BluetoothController 1.0 BluetoothController.qml

@@ -2,7 +2,7 @@
 
 An original, modular Qt 6 / QML desktop shell built with **Quickshell** on **Hyprland**. Target: Arch Linux and EndeavourOS. This is a desktop shell, not a distribution, ISO or replacement package manager.
 
-**Status: v0.1.0-preview.15, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
+**Status: v0.1.0-preview.16, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
 
 ## Start alongside KDE
 
@@ -143,7 +143,7 @@ The repository distribution can also include `studio/`, the existing Ukrainian d
 See [v0.1 release notes](docs/RELEASE-0.1.md) before installing an independent session. The bundled archive contains only the standalone shell; the repository's Studio source is separate to avoid recursive release bundles.
 
 
-Latest preview artifacts are available under [releases/v0.1.0-preview.15](releases/v0.1.0-preview.15/). This is a source preview; Native Wayland acceptance remains pending.
+Latest preview artifacts are available under [releases/v0.1.0-preview.16](releases/v0.1.0-preview.16/). This is a source preview; Native Wayland acceptance remains pending.
 
 
 ### Visual refinement · preview.2
@@ -330,3 +330,17 @@ The main Appearance route presents six curated choices, an actual miniature of t
 This is an interface simplification, **not a daily-driver readiness claim**. Wi-Fi/Bluetooth setup, display/input configuration, verified lock-before-sleep and complete native-session acceptance still need work. The current system panel reports network status; it does not configure Wi-Fi. Keep KDE available.
 
 Verified: guided preview/apply/undo through real QML controls, settings navigation, Back signal, absence of reset on home, short-window scrolling, plus existing launcher/panel/session regression checks. [Settings](docs/screenshots/settings-preview15.png) · [Appearance](docs/screenshots/appearance-preview15.png) are offscreen captures, not live Wayland acceptance.
+
+### Everyday connections · preview.16
+
+Settings → **Звук і підключення** now groups Sound, Wi-Fi and Bluetooth. The panel network button opens Wi-Fi directly. Wi-Fi uses Quickshell's native [Networking API](https://quickshell.org/docs/v0.3.2/types/Quickshell.Networking/Networking/) and NetworkManager on the system bus; no nmcli commands, shell strings, sudo, systemctl or daemon configuration are used. The UI can enable/disable Wi-Fi, find visible networks, connect open/OWE or saved profiles, enter WPA/WPA2/WPA3-Personal credentials and disconnect. Hardware blocks, missing services, unsupported profile types, failed authentication, disappearing adapters and timeouts have explicit states.
+
+Passwords are passed directly to `connectWithPsk()` and cleared from the input on submit/cancel/page destruction. The shell does not persist them, send them through argv or log them; NetworkManager may save credentials in its profile, as its API documents. Ordinary WPA-PSK validates 8–63 ASCII characters or 64 hexadecimal digits. SAE accepts nonempty passwords up to this UI's 1024-character bound. Corporate/hidden networks and VPN need a profile editor; an installed `nm-connection-editor` is opened through the safe GIO application launcher. No profiles are automatically deleted.
+
+Wi-Fi scanning is enabled while the Wi-Fi view is visible and its adapter is enabled; its previous scanner state is restored on unload. Search and a 60-row display cap keep crowded lists manageable. A request is serialized per panel; the 30-second UI timeout does not forcibly cancel NetworkManager's own work. Closing the page does not undo an already requested connection.
+
+Bluetooth uses Quickshell's native [BlueZ adapter/device APIs](https://quickshell.org/docs/v0.3.2/types/Quickshell.Bluetooth/BluetoothDevice/). Enable/disable an adapter, choose among multiple adapters and connect/disconnect **already paired** devices, with battery information where reported. No discovery, automatic trust, forgetting or new pairing is performed. New pairing/PIN flows remain incomplete in the shell; an installed Blueman manager can be opened explicitly. Requests wait for real state changes, with a 15-second error timeout.
+
+Optional Arch packages: `networkmanager`, `bluez`, `nm-connection-editor`, `blueman`. Their system services and authorization policy must already be configured by the user/distribution. This release never installs packages, enables services or changes current network state by itself. Nested sessions share the host system bus; manual radio/connection actions affect the real computer.
+
+Verified: native-shaped fake adapters/networks exercised through actual QML controls, password masking/clearing, open/known/PSK paths, NoSecrets retry, scanner visibility, hardware blocks, pending-operation guards, timeout and disconnected-adapter handling. **Real NetworkManager/BlueZ operations remain unverified in the socket-restricted environment.** Sleep locking, full pairing and complete native-session acceptance remain release blockers; daily-driver readiness is not claimed.

@@ -1,4 +1,4 @@
-# Nothing Shell 0.1.0-preview.15
+# Nothing Shell 0.1.0-preview.16
 
 This first preview can be launched as an independent Hyprland login session. It also remains testable as a nested window alongside KDE. It is not a stable release candidate: live Wayland, PAM locking, portal/screencast and hardware acceptance remain pending in this restricted development environment.
 
@@ -165,3 +165,9 @@ Focus tools now scroll on short windows; audio-light capture stops if every scre
 A focused settings home replaces the large mixed list. Appearance is now a guided selection → preview → explicit Apply flow, with six featured styles, all recipes through the gallery and guarded undo after an apply. Details/phrase editing, Studio and reset remain in advanced paths. Back navigation is available between shell pages. Main launcher/session/status labels are Ukrainian. No personal settings are migrated away or reset.
 
 This does not resolve the native-session reliability gaps: Wi-Fi/Bluetooth configuration, display/input settings and lock-before-sleep still require implementation/testing. Daily-driver readiness is not claimed. UI tests exercise the real preview/apply/undo flow and basic navigation; live Wayland acceptance remains pending.
+
+## preview.16 · Everyday connections
+
+Native NetworkManager Wi-Fi controls: visible networks/search, radio, open/known/Personal-PSK connections, direct password handling, disconnect, error/timeout and hardware-block states. Scanning follows panel visibility. Native BlueZ controls cover adapter power and already-paired devices only; full PIN/pairing remains incomplete, with optional external manager integration. No service/package installation or automatic connection changes occur. Network profiles and credentials remain NetworkManager's responsibility.
+
+Actual QML fixture tests cover controller guards and user flows without touching real radios. Real system-bus authorization and hardware behavior remain unverified. This is not a daily-driver readiness claim.

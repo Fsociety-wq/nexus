@@ -42,6 +42,7 @@ ShellRoot {
                         if (GlyphAudio.levels[5]!==1) return;
                         Settings.setValue('reducedMotion',true);
                     } else if (stage===4) {
+                        if (GlyphAudio.capturing) return;
                         check(!GlyphAudio.wanted && !GlyphAudio.capturing,'reduced motion stops capture');
                         Settings.setValue('glyphEnabled',false);Settings.setValue('reducedMotion',false);
                     } else {

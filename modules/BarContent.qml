@@ -173,7 +173,7 @@ Surface {
             visible: !bar.narrow
             glyph: 'network'
             text: bar.width > 1600 ? bar.systemStatus.network : ''
-            onClicked: bar.openRequested('status')
+            onClicked: bar.openRequested('wifi')
             Accessible.name: bar.systemStatus.network
         }
         NButton {
