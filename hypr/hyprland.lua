@@ -13,6 +13,16 @@ hl.config({
     misc={disable_hyprland_logo=true,disable_splash_rendering=true,force_default_wallpaper=0},
     layers={allow_new_top_layers_over_existing_fullscreen=false},
 })
+-- Only launcher-validated input enums and bounded numbers; no arbitrary Lua eval.
+local kb=os.getenv('NOTHING_SHELL_KB_LAYOUT') or 'us,ua'
+local layouts={['us,ua']=true,us=true,ua=true,['us,gb']=true,['us,de']=true,['us,pl']=true}
+if not layouts[kb] then kb='us,ua' end
+local switching=os.getenv('NOTHING_SHELL_KB_SWITCH') or 'grp:alt_shift_toggle'
+local switches={['grp:alt_shift_toggle']=true,['grp:ctrl_shift_toggle']=true,['grp:caps_toggle']=true}
+if not switches[switching] then switching='grp:alt_shift_toggle' end
+local pointer=tonumber(os.getenv('NOTHING_SHELL_POINTER_SPEED') or '0') or 0
+pointer=math.max(-1,math.min(1,pointer))
+hl.config({input={kb_layout=kb,kb_options=switching,sensitivity=pointer,touchpad={natural_scroll=os.getenv('NOTHING_SHELL_NATURAL_SCROLL')~='0',tap_to_click=os.getenv('NOTHING_SHELL_TAP')~='0'}}})
 hl.curve('nothingEase',{type='bezier',points={{0.2,0.8},{0.2,1}}})
 -- Only validated enum/hex/integer values are exported by the launcher.
 local motion=os.getenv('NOTHING_SHELL_ANIMATIONS') or 'balanced'

@@ -12,3 +12,4 @@ GlyphHarness 1.0 GlyphHarness.qml
 MediaHarness 1.0 MediaHarness.qml
 UsabilityHarness 1.0 UsabilityHarness.qml
 ConnectionsHarness 1.0 ConnectionsHarness.qml
+DevicesHarness 1.0 DevicesHarness.qml

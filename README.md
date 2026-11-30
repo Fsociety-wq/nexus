@@ -2,7 +2,7 @@
 
 An original, modular Qt 6 / QML desktop shell built with **Quickshell** on **Hyprland**. Target: Arch Linux and EndeavourOS. This is a desktop shell, not a distribution, ISO or replacement package manager.
 
-**Status: v0.1.0-preview.16, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
+**Status: v0.1.0-preview.17, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
 
 ## Start alongside KDE
 
@@ -143,7 +143,7 @@ The repository distribution can also include `studio/`, the existing Ukrainian d
 See [v0.1 release notes](docs/RELEASE-0.1.md) before installing an independent session. The bundled archive contains only the standalone shell; the repository's Studio source is separate to avoid recursive release bundles.
 
 
-Latest preview artifacts are available under [releases/v0.1.0-preview.16](releases/v0.1.0-preview.16/). This is a source preview; Native Wayland acceptance remains pending.
+Latest preview artifacts are available under [releases/v0.1.0-preview.17](releases/v0.1.0-preview.17/). This is a source preview; Native Wayland acceptance remains pending.
 
 
 ### Visual refinement · preview.2
@@ -344,3 +344,15 @@ Bluetooth uses Quickshell's native [BlueZ adapter/device APIs](https://quickshel
 Optional Arch packages: `networkmanager`, `bluez`, `nm-connection-editor`, `blueman`. Their system services and authorization policy must already be configured by the user/distribution. This release never installs packages, enables services or changes current network state by itself. Nested sessions share the host system bus; manual radio/connection actions affect the real computer.
 
 Verified: native-shaped fake adapters/networks exercised through actual QML controls, password masking/clearing, open/known/PSK paths, NoSecrets retry, scanner visibility, hardware blocks, pending-operation guards, timeout and disconnected-adapter handling. **Real NetworkManager/BlueZ operations remain unverified in the socket-restricted environment.** Sleep locking, full pairing and complete native-session acceptance remain release blockers; daily-driver readiness is not claimed.
+
+### Screen checks and input settings · preview.17
+
+Settings → **Екран і введення** adds two straightforward tabs. Input settings include a bounded set of keyboard-layout pairs, Alt+Shift/Ctrl+Shift/Caps Lock switching, pointer sensitivity, touchpad natural scrolling and tap-to-click. Changes apply explicitly through validated Hyprland Lua and persist in `input.json` beside shell settings. The isolated session launcher exports only allowlisted values, with independently validated Lua-side defaults. Super+Space remains reserved for the launcher. KDE and `~/.config/hypr` are not modified.
+
+The screen page lists active monitor details and offers advertised resolution/refresh modes plus scale for **one ordinary unrotated, unmirrored 8-bit SDR output**. Multiple outputs, HDR/wide-gamut, 10-bit and rotated/mirrored configurations are read-only. No custom modes, output disabling, position editing or automatic saved-mode restoration is provided. Screen changes are session-only.
+
+A separate, short-lived Python worker takes a mode/scale/position snapshot before the request, checks the observed compositor state, and gives 15 seconds to Keep or Revert. A private per-profile lock permits one pending transaction. Confirmation is tied to its random token and original compositor instance. If the UI/helper exits or the deadline passes, the worker attempts to restore the snapshot independently. It also attempts rollback on apply errors. If the compositor/socket is broken or the worker is forcibly killed, restoration cannot be guaranteed; the UI reports failed recovery when possible. The worker ends after the transaction and does not become a background daemon.
+
+Uses the official [Hyprland monitor API](https://wiki.hypr.land/0.57.0/configuring/core/monitors/) and `hyprctl -j monitors` data. Only validated names, advertised modes and bounded numeric values enter Lua. Commands are fixed argv, never prompt text or shell strings. Requests are refused outside a marked Nothing Shell session.
+
+Verified: Lua accepted by installed Hyprland's config verifier; input persistence/failure rollback; mode allowlists and unsupported-monitor guards; actual helper/worker processes using a controlled compositor fixture; timeout and failed-apply rollback; worker recovery after its parent exits; QML input apply and Keep flow. **No real display or input device was changed during these checks.** Native hardware validation remains pending. Recovery and limits: [screen/input notes](docs/SCREEN-INPUT.md).

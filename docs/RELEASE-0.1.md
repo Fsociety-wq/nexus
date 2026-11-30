@@ -1,4 +1,4 @@
-# Nothing Shell 0.1.0-preview.16
+# Nothing Shell 0.1.0-preview.17
 
 This first preview can be launched as an independent Hyprland login session. It also remains testable as a nested window alongside KDE. It is not a stable release candidate: live Wayland, PAM locking, portal/screencast and hardware acceptance remain pending in this restricted development environment.
 
@@ -171,3 +171,11 @@ This does not resolve the native-session reliability gaps: Wi-Fi/Bluetooth confi
 Native NetworkManager Wi-Fi controls: visible networks/search, radio, open/known/Personal-PSK connections, direct password handling, disconnect, error/timeout and hardware-block states. Scanning follows panel visibility. Native BlueZ controls cover adapter power and already-paired devices only; full PIN/pairing remains incomplete, with optional external manager integration. No service/package installation or automatic connection changes occur. Network profiles and credentials remain NetworkManager's responsibility.
 
 Actual QML fixture tests cover controller guards and user flows without touching real radios. Real system-bus authorization and hardware behavior remain unverified. This is not a daily-driver readiness claim.
+
+## preview.17 · Screen and input settings
+
+Input preferences apply explicitly and persist separately from KDE: allowlisted layouts/switches, pointer sensitivity and touchpad options. The launcher validates the saved profile again on startup and never evaluates environment-provided Lua.
+
+Experimental session-only display mode/scale controls support a single normal SDR output. A 15-second independent transaction worker attempts rollback on timeout, parent/UI exit or apply failure; confirmation uses a private token and compositor-instance match. Multi-monitor, HDR/10-bit, mirrors and rotation are read-only. Recovery is best effort when compositor/device access fails. No saved display mode is automatically applied at login.
+
+Tests cover real helper processes with fake compositor responses, parent-exit rollback, input persistence, native Lua parsing and QML interaction. Live hardware acceptance and sleep-lock integration are still pending.

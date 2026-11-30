@@ -1,0 +1,7 @@
+#!/usr/bin/env python3
+import sys,json
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from nothing.display_preview import run
+try:run(json.loads(sys.argv[1]))
+except (ValueError,OSError,RuntimeError) as exc:print(json.dumps({'error':str(exc)}),flush=True);sys.exit(1)

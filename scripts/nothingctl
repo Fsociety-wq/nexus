@@ -26,10 +26,23 @@ def main():
     wall=sub.add_parser('wallpaper');wall.add_argument('action',choices=['import','clear','cleanup']);wall.add_argument('value',nargs='?')
     note=sub.add_parser('notes');note.add_argument('action',choices=['get','set','restore']);note.add_argument('value',nargs='?')
     studio=sub.add_parser('studio');studio.add_argument('action',choices=['open'])
+    device=sub.add_parser('devices');device.add_argument('action',choices=['get','input','preview','status','keep','revert']);device.add_argument('value',nargs='?')
     run=sub.add_parser('launch');run.add_argument('desktop_id')
     actions=sub.add_parser('session');actions.add_argument('action',choices=['capabilities','lock','logout','suspend','reboot','poweroff']);actions.add_argument('--confirm',action='store_true')
     args=parser.parse_args()
     try:
+        if args.command=='devices':
+            from nothing import devices,display_preview
+            if args.action=='get':
+                result={'input':devices.input_read(),'available':False,'monitors':[]}
+                try:result['monitors']=devices.monitor_list();result['available']=True
+                except (RuntimeError,ValueError,OSError) as exc:result['message']=str(exc)
+                response({'devices':result})
+            elif args.action=='input':response({'devices':{'input':devices.input_apply(json.loads(args.value or '{}'))}})
+            elif args.action=='preview':response({'devices':display_preview.begin(Path(__file__).resolve().parents[1],json.loads(args.value or '{}'))})
+            elif args.action=='status':response({'devices':display_preview.status(args.value)})
+            else:response({'devices':display_preview.decide(args.value,args.action)})
+            return 0
         if args.command=='studio':
             from nothing.studio import open_studio
             open_studio(Path(__file__).resolve().parents[1])

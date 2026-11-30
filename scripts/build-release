@@ -10,7 +10,7 @@ if not re.fullmatch(r'[0-9A-Za-z.+-]+',version):sys.exit('Invalid release versio
 out=Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'dist';out.mkdir(parents=True,exist_ok=True)
 name='nothing-shell-'+version;archive=out/(name+'.tar.gz')
 entries=[]
-for relative in (*PAYLOAD,'tests','test-shell.qml','functional-test.qml','recovery-test.qml','panel-test.qml','session-test.qml','visual-test.qml','wallpaper-test.qml','desk-test.qml','window-test.qml','customization-test.qml','glyph-test.qml','media-test.qml','usability-test.qml','connections-test.qml'):
+for relative in (*PAYLOAD,'tests','test-shell.qml','functional-test.qml','recovery-test.qml','panel-test.qml','session-test.qml','visual-test.qml','wallpaper-test.qml','desk-test.qml','window-test.qml','customization-test.qml','glyph-test.qml','media-test.qml','usability-test.qml','connections-test.qml','devices-test.qml'):
     source=ROOT/relative
     if not source.exists():continue
     for path in sorted(source.rglob('*')) if source.is_dir() else [source]:

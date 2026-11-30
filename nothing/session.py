@@ -36,6 +36,19 @@ def build_environment(root: Path,nested: bool,environ: Mapping[str,str]|None=Non
     location=Path(env.get('NOTHING_SHELL_CONFIG_HOME') or env.get('NEXUS_CONFIG_HOME') or Path(env.get('XDG_CONFIG_HOME',str(Path.home()/'.config')))/'nothing-shell')/'settings.json'
     try:appearance=config.read(location)
     except config.ConfigError:appearance=config.DEFAULTS
+    from .devices import checked_input,INPUT_DEFAULTS
+    try:
+        input_file=location.parent/'input.json'
+        if input_file.is_symlink() or input_file.exists() and input_file.stat().st_size>4096:raise ValueError('Invalid input settings')
+        import json
+        input_values=checked_input(json.loads(input_file.read_text())) if input_file.exists() else INPUT_DEFAULTS
+    except (OSError,ValueError):input_values=INPUT_DEFAULTS
+    from .devices import SWITCHES
+    env['NOTHING_SHELL_KB_LAYOUT']=input_values['keyboardLayout']
+    env['NOTHING_SHELL_KB_SWITCH']=SWITCHES[input_values['keyboardSwitch']]
+    env['NOTHING_SHELL_POINTER_SPEED']=str(input_values['pointerSpeed']/100)
+    env['NOTHING_SHELL_NATURAL_SCROLL']='1' if input_values['naturalScroll'] else '0'
+    env['NOTHING_SHELL_TAP']='1' if input_values['tapToClick'] else '0'
     env['NOTHING_SHELL_ANIMATIONS']='off' if appearance['reducedMotion'] or appearance['performance']=='eco' else appearance['animations']
     env['NOTHING_SHELL_PERFORMANCE']=appearance['performance']
     env['NOTHING_SHELL_ACCENT']=appearance['accent'][1:]
