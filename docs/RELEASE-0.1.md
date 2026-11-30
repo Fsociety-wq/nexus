@@ -1,4 +1,4 @@
-# Nothing Shell 0.1.0-preview.11
+# Nothing Shell 0.1.0-preview.12
 
 This first preview can be launched as an independent Hyprland login session. It also remains testable as a nested window alongside KDE. It is not a stable release candidate: live Wayland, PAM locking, portal/screencast and hardware acceptance remain pending in this restricted development environment.
 
@@ -143,3 +143,7 @@ Recorded Lua action/option checks, native config parsing, pure query tests and r
 ## preview.11 · Dot-matrix icons
 
 23 original circle-based symbols in two contrast variants. The manual style editor previews application icons before applying; dotted, outline and application-original modes remain selectable. Signal includes the new pack. Existing preferences and user files are preserved. Configuration/capsule round trips and Qt SVG rendering are covered by tests. Live compositor appearance remains unverified.
+
+## preview.12 · Focus, tiles and lighter effects
+
+Session-local focus countdown, optional desktop dot-ring, panel completion indicator, quick appearance/accent/DND tiles, safe favorite-app tiles and fixed active-window actions. Clock → Фокус / Плитки, or Settings → Фокус і швидкі плитки. Eco mode caps wallpaper decode dimensions and disables interface motion immediately; compositor shadow/motion changes apply next login. Existing preferences remain intact, including the chosen animation preset. Countdown state is not persisted and completion is visual. Timer, migration, real QML tile interactions and session environment are tested; native Wayland focus/tiling and performance measurements remain pending.

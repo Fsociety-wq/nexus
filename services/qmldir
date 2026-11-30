@@ -4,3 +4,4 @@ singleton Desktop 1.0 Desktop.qml
 singleton SystemStatus 1.0 SystemStatus.qml
 singleton Notices 1.0 Notices.qml
 singleton Notes 1.0 Notes.qml
+singleton FocusTimer 1.0 FocusTimer.qml

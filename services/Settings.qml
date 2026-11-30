@@ -21,6 +21,8 @@ Singleton {
             clockStyle: 'dots',
             iconStyle: 'symbolic',
             roundness: 26,
+            performance: 'balanced',
+            showFocusWidget: false,
             wallpaper: '',
             wallpaperFit: 'fill',
             wallpaperDim: 25,

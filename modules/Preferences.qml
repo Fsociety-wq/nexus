@@ -56,6 +56,11 @@ Item {
                     font.family: Theme.mono
                 }
                 NButton {
+                    text: 'Фокус і швидкі плитки'
+                    Layout.fillWidth: true
+                    onClicked: root.pageRequested('calendar')
+                }
+                NButton {
                     text: 'Шпалери · власне зображення'
                     Layout.fillWidth: true
                     onClicked: root.pageRequested('wallpapers')
@@ -214,6 +219,7 @@ Item {
                     text: 'These preferences are stored only for Nothing Shell. Window animations are configured separately by Hyprland.'
                     Layout.fillWidth: true
                 }
+
                 Caption {
                     text: Settings.error
                     visible: Settings.error !== ''

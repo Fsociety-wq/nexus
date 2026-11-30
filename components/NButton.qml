@@ -19,7 +19,7 @@ Button {
     ToolTip.delay: 600
     opacity: enabled ? 1 : .42
     scale: down && Theme.motion ? .96 : 1
-    Behavior on scale { NumberAnimation { duration: Theme.duration; easing.type: Easing.OutCubic } }
+    Behavior on scale { NumberAnimation { duration: Theme.duration; easing.type: Theme.easing } }
     background: Rectangle {
         radius: Theme.smallCorner
         color: control.selected ? Theme.hover : control.down ? Theme.border : control.hovered ? Theme.hover : 'transparent'

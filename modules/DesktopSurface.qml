@@ -123,6 +123,12 @@ Rectangle {
             font.pixelSize: 10
         }
     }
+    FocusDial {
+        visible: Settings.values.showFocusWidget
+        width: Math.min(220, desktop.width * .25); height: width
+        anchors.right: parent.right; anchors.rightMargin: Math.max(32,desktop.width*.08)
+        anchors.verticalCenter: parent.verticalCenter
+    }
     SystemClock {
         id: clock
         enabled: Settings.values.showDesktopClock

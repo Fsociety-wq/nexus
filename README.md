@@ -2,7 +2,7 @@
 
 An original, modular Qt 6 / QML desktop shell built with **Quickshell** on **Hyprland**. Target: Arch Linux and EndeavourOS. This is a desktop shell, not a distribution, ISO or replacement package manager.
 
-**Status: v0.1.0-preview.11, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
+**Status: v0.1.0-preview.12, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
 
 ## Start alongside KDE
 
@@ -143,7 +143,7 @@ The repository distribution can also include `studio/`, the existing Ukrainian d
 See [v0.1 release notes](docs/RELEASE-0.1.md) before installing an independent session. The bundled archive contains only the standalone shell; the repository's Studio source is separate to avoid recursive release bundles.
 
 
-Latest preview artifacts are available under [releases/v0.1.0-preview.11](releases/v0.1.0-preview.11/). This is a source preview; Native Wayland acceptance remains pending.
+Latest preview artifacts are available under [releases/v0.1.0-preview.12](releases/v0.1.0-preview.12/). This is a source preview; Native Wayland acceptance remains pending.
 
 
 ### Visual refinement · preview.2
@@ -288,3 +288,13 @@ The Signal recipe includes dotted icons; existing saved icon preferences are pre
 The offline style prompt also understands “крапкові іконки” and “dotted icons”.
 Recognized applications and shell buttons use the selected pack; unknown applications retain their own icons.
 No animation timer, network request or background polling is added. Native Wayland visual acceptance remains pending.
+
+### Focus ring and customization tiles · preview.12
+
+Click the panel clock → **Фокус** for a session-local countdown with 5/15/25/50-minute presets, pause/resume, reset, a 48-dot ring and a completion indicator in the panel. Enable its desktop widget in the same page. Closing the page does not stop the countdown; restarting the shell resets it. Sleep is accounted for using a wall-clock deadline; system-clock changes can affect the countdown. Completion is visual, without sound or automatic DND changes.
+
+Clock → **Плитки** exposes theme, dot-icon and clock toggles, accent swatches, DND, animation presets and favorites with app icons. Favorites use the existing safe GIO launcher. Window tiles control floating/tiling, split direction, pseudo-tiling, maximize and true fullscreen through a fixed dispatcher allowlist; unavailable outside Hyprland. They operate on the active application, without modifying other Hyprland configurations.
+
+Eco mode immediately disables shell motion and caps wallpaper decoding at 2048 px per dimension, versus 4096 in normal mode. It preserves the selected animation preset for switching back. The next Nothing Shell compositor session also disables its shadows and animations; no CPU governor, monitor refresh rate, system service or application settings are changed. This reduces enabled effects but is not a measured FPS/RAM improvement claim. Reduced-motion preferences take priority. Popup transitions explicitly set their animation endpoints to handle rapid direction changes reliably.
+
+Inspired by Nothing's widget and quick-settings approach ([official Nothing OS overview](https://intl.nothing.tech/nothing-os)); implementation and artwork are original. There is no phone hardware Glyph integration or generative AI in this feature. Offscreen preview: [focus ring](docs/screenshots/focus-preview12.png). Actual Wayland focus, tiling and compositor performance still require native acceptance.

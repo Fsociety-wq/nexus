@@ -21,8 +21,8 @@ Item {
         asynchronous: true
         cache: true
         fillMode: root.fit === 'fit' ? Image.PreserveAspectFit : root.fit === 'stretch' ? Image.Stretch : Image.PreserveAspectCrop
-        sourceSize.width: Math.min(4096,Math.max(1,Math.ceil(root.width*Math.max(1,Screen.devicePixelRatio))))
-        sourceSize.height: Math.min(4096,Math.max(1,Math.ceil(root.height*Math.max(1,Screen.devicePixelRatio))))
+        sourceSize.width: Math.min(Theme.imageLimit,Math.max(1,Math.ceil(root.width*Math.max(1,Screen.devicePixelRatio))))
+        sourceSize.height: Math.min(Theme.imageLimit,Math.max(1,Math.ceil(root.height*Math.max(1,Screen.devicePixelRatio))))
     }
     Rectangle { anchors.fill: parent; color: '#000000'; opacity: Math.max(0,Math.min(80,root.dim))/100 }
 }

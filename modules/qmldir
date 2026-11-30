@@ -16,3 +16,5 @@ CalendarPane 1.0 CalendarPane.qml
 QuickNotes 1.0 QuickNotes.qml
 DeskTools 1.0 DeskTools.qml
 WindowSearch 1.0 WindowSearch.qml
+FocusPane 1.0 FocusPane.qml
+CustomTiles 1.0 CustomTiles.qml

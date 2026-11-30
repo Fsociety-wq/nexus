@@ -36,7 +36,8 @@ def build_environment(root: Path,nested: bool,environ: Mapping[str,str]|None=Non
     location=Path(env.get('NOTHING_SHELL_CONFIG_HOME') or env.get('NEXUS_CONFIG_HOME') or Path(env.get('XDG_CONFIG_HOME',str(Path.home()/'.config')))/'nothing-shell')/'settings.json'
     try:appearance=config.read(location)
     except config.ConfigError:appearance=config.DEFAULTS
-    env['NOTHING_SHELL_ANIMATIONS']='off' if appearance['reducedMotion'] else appearance['animations']
+    env['NOTHING_SHELL_ANIMATIONS']='off' if appearance['reducedMotion'] or appearance['performance']=='eco' else appearance['animations']
+    env['NOTHING_SHELL_PERFORMANCE']=appearance['performance']
     env['NOTHING_SHELL_ACCENT']=appearance['accent'][1:]
     env['NOTHING_SHELL_ROUNDNESS']=str(appearance['roundness']//2)
     return env

@@ -213,7 +213,7 @@ Surface {
             Accessible.name: 'Session and power'
         }
         NButton {
-            text: Qt.formatDateTime(clock.date, PanelLayout.panelTimePattern(Settings.values.clockFormat, Settings.values.showPanelDate, bar.compact))
+            text: (FocusTimer.running ? (bar.width>=900 ? '◉ ' + FocusTimer.display + ' · ' : '◉ ') : FocusTimer.finished ? '✓ ' : '') + Qt.formatDateTime(clock.date, PanelLayout.panelTimePattern(Settings.values.clockFormat, Settings.values.showPanelDate, bar.compact))
             hint: Qt.formatDateTime(clock.date, 'dddd, d MMMM yyyy') + ' · Календар і нотатки'
             objectName: 'nothing-clock'
             onClicked: bar.openRequested('calendar')

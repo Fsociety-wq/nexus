@@ -14,8 +14,11 @@ Singleton {
     readonly property color accent: Settings.values.accent
     readonly property int corner: Settings.values.roundness ?? 26
     readonly property int smallCorner: Math.max(8, Math.round(corner * .54))
-    readonly property bool motion: !Settings.values.reducedMotion && Settings.values.animations !== 'off'
+    readonly property bool eco: Settings.values.performance === 'eco'
+    readonly property int imageLimit: eco ? 2048 : 4096
+    readonly property int easing: Settings.values.animations === 'enhanced' ? Easing.OutQuart : Easing.OutCubic
+    readonly property bool motion: !eco && !Settings.values.reducedMotion && Settings.values.animations !== 'off'
     readonly property string sans: 'Noto Sans'
     readonly property string mono: 'DejaVu Sans Mono'
-    readonly property int duration: Settings.values.reducedMotion || Settings.values.animations === 'off' ? 0 : Settings.values.animations === 'enhanced' ? 240 : 150
+    readonly property int duration: !motion ? 0 : Settings.values.animations === 'enhanced' ? 240 : 150
 }

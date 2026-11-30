@@ -20,6 +20,8 @@ local accent=os.getenv('NOTHING_SHELL_ACCENT') or 'ef655b'
 if not accent:match('^%x%x%x%x%x%x$') then accent='ef655b' end
 local rounding=tonumber(os.getenv('NOTHING_SHELL_ROUNDNESS') or '13') or 13
 rounding=math.max(6,math.min(16,math.floor(rounding)))
+local eco=os.getenv('NOTHING_SHELL_PERFORMANCE')=='eco'
+if eco then hl.config({decoration={shadow={enabled=false}}}) end
 local speed=motion=='enhanced' and 4 or 2.4
 hl.config({animations={enabled=motion~='off'},decoration={rounding=rounding},general={col={active_border='rgba('..accent..'ff)'}}})
 hl.animation({leaf='windows',enabled=true,speed=speed,bezier='nothingEase',style='popin 97%'})

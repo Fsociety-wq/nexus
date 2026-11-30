@@ -24,5 +24,7 @@
   "roundness": 26,
   "wallpaper": "",
   "wallpaperFit": "fill",
-  "wallpaperDim": 25
+  "wallpaperDim": 25,
+  "performance": "balanced",
+  "showFocusWidget": false
 }
