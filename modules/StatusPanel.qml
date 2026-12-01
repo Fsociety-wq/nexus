@@ -25,18 +25,9 @@ Item {
             palette.highlight:Theme.accent;palette.button:Theme.hover;palette.text:Theme.text;palette.buttonText:Theme.text;palette.base:Theme.background
             ColumnLayout {
                 width:scroll.availableWidth;spacing:14
-                ColumnLayout {
-                    visible:root.tab==='sound';Layout.fillWidth:true;spacing:14
-                    Caption {text:'Гучність звуку';font.pixelSize:14}
-                    RowLayout {
-                        Layout.fillWidth:true
-                        NButton {text:SystemStatus.muted?'Увімкнути звук':'Без звуку';enabled:SystemStatus.audioReady;onClicked:SystemStatus.toggleMute()}
-                        Slider {Layout.fillWidth:true;from:0;to:1;stepSize:.05;value:SystemStatus.volume;enabled:SystemStatus.audioReady;onMoved:SystemStatus.setVolume(value);Accessible.name:'Гучність звуку'}
-                        Caption {text:SystemStatus.audioReady?Math.round(SystemStatus.volume*100)+'%':'Недоступно'}
-                    }
-                    Caption {text:SystemStatus.network+(SystemStatus.connection?' · '+SystemStatus.connection:'');Layout.fillWidth:true}
-                    Caption {text:SystemStatus.hasBattery?'Заряд · '+SystemStatus.batteryPercent+'%':'Акумулятор недоступний';Layout.fillWidth:true}
-                }
+                Loader {active:root.tab==='sound';source:'SoundPane.qml';Layout.fillWidth:true}
+                Caption {visible:root.tab==='sound';text:SystemStatus.network+(SystemStatus.connection?' · '+SystemStatus.connection:'');Layout.fillWidth:true}
+                Caption {visible:root.tab==='sound' && SystemStatus.hasBattery;text:'Заряд · '+SystemStatus.batteryPercent+'%';Layout.fillWidth:true}
                 Loader {active:root.tab==='wifi';source:'WifiPane.qml';Layout.fillWidth:true}
                 Loader {active:root.tab==='bluetooth';source:'BluetoothPane.qml';Layout.fillWidth:true}
                 Caption {text:Apps.error;visible:Apps.error!=='';color:Theme.accent;Layout.fillWidth:true}

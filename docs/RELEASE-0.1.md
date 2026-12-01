@@ -1,4 +1,4 @@
-# Nothing Shell 0.1.0-preview.18
+# Nothing Shell 0.1.0-preview.19
 
 This first preview can be launched as an independent Hyprland login session. It also remains testable as a nested window alongside KDE. It is not a stable release candidate: live Wayland, PAM locking, portal/screencast and hardware acceptance remain pending in this restricted development environment.
 
@@ -183,3 +183,9 @@ Tests cover real helper processes with fake compositor responses, parent-exit ro
 ## preview.18 · Secret NO
 
 Super+Ctrl+N: focused-screen popup with original vector Stirner portrait and large NO, auto-closing after 4.2 seconds or immediately on Escape/click. No sound, flashing, downloads or preferences. Standard reduced-motion behavior is preserved. New shortcut requires a fresh compositor session. QML dismissal/asset loading and configuration checks passed; native Wayland shortcut delivery remains unverified.
+
+## preview.19 · Everyday sound controls
+
+Native output/microphone selection, level/mute and a collapsed-by-default application playback mixer. Preferred-device hints are distinguished from confirmed current defaults; request timeout and disconnect states are explicit. Input selection/level never unmutes a microphone automatically. The controls do not capture or meter audio. Stream metadata is bound only for an expanded mixer, and writes are capped at 100%.
+
+Actual QML fixture tests cover routing, microphone and playback controls, stale drag targets, missing nodes and server failures. Real PipeWire/WirePlumber behavior and hardware routing remain pending acceptance. No system service or real audio state was modified by development tests.

@@ -14,3 +14,4 @@ UsabilityHarness 1.0 UsabilityHarness.qml
 ConnectionsHarness 1.0 ConnectionsHarness.qml
 DevicesHarness 1.0 DevicesHarness.qml
 StirnerHarness 1.0 StirnerHarness.qml
+AudioHarness 1.0 AudioHarness.qml

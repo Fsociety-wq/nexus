@@ -14,3 +14,4 @@ DotRecord 1.0 DotRecord.qml
 MediaCard 1.0 MediaCard.qml
 SettingsLink 1.0 SettingsLink.qml
 StylePreview 1.0 StylePreview.qml
+AudioLevel 1.0 AudioLevel.qml

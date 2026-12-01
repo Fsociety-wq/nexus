@@ -2,7 +2,7 @@
 
 An original, modular Qt 6 / QML desktop shell built with **Quickshell** on **Hyprland**. Target: Arch Linux and EndeavourOS. This is a desktop shell, not a distribution, ISO or replacement package manager.
 
-**Status: v0.1.0-preview.18, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
+**Status: v0.1.0-preview.19, standalone-session implementation with native integration verification pending.** The QML modules, configuration, GIO launching and Hyprland Lua configuration can be exercised independently. A complete live Wayland session must still pass the acceptance checklist below before this is called a verified foundation. Do not use this development build as your only desktop session.
 
 ## Start alongside KDE
 
@@ -143,7 +143,7 @@ The repository distribution can also include `studio/`, the existing Ukrainian d
 See [v0.1 release notes](docs/RELEASE-0.1.md) before installing an independent session. The bundled archive contains only the standalone shell; the repository's Studio source is separate to avoid recursive release bundles.
 
 
-Latest preview artifacts are available under [releases/v0.1.0-preview.18](releases/v0.1.0-preview.18/). This is a source preview; Native Wayland acceptance remains pending.
+Latest preview artifacts are available under [releases/v0.1.0-preview.19](releases/v0.1.0-preview.19/). This is a source preview; Native Wayland acceptance remains pending.
 
 
 ### Visual refinement · preview.2
@@ -364,3 +364,15 @@ Verified: Lua accepted by installed Hyprland's config verifier; input persistenc
 The portrait is a vector reinterpretation inspired by the public-domain [1892 Engels sketch](https://commons.wikimedia.org/wiki/File:Max_stirner.jpg); [asset attribution](assets/easter-eggs/ATTRIBUTION.md) is shipped with the app. This is a playful stylization rather than a photograph. A fresh Nothing Shell compositor session is needed for the new binding/environment command.
 
 Verified: portrait loading, exact NO label, Escape/click/auto dismissal under reduced motion in actual QML; fixed scoped IPC command and native configuration parsing. Live Wayland key routing still needs native acceptance. [Offscreen preview](docs/screenshots/stirner-preview18.png).
+
+### Sound devices and microphone controls · preview.19
+
+Settings → **Звук і підключення → Звук** now offers output/input device selection, separate output and microphone level/mute, and an expandable application-playback mixer. It uses Quickshell's native [PipeWire API](https://quickshell.org/docs/v0.3.2/types/Quickshell.Services.Pipewire/Pipewire/) with no command subprocesses or audio sampling. Device labels are plain text; source metadata and volume changes are not written into shell history/config. Existing network/battery summaries remain below the controls.
+
+Selection requests set `preferredDefaultAudioSink`/`preferredDefaultAudioSource` and wait for actual default-node changes before reporting success. WirePlumber/session policy may reject or override a preference; an unconfirmed request has a six-second timeout. Existing applications may keep their own routes. Preferences and persistence are managed by the audio server/session manager, not by saving transient node IDs in the shell.
+
+Mute acts only on the selected node; microphone mute is a software control, not a hardware privacy switch. Other inputs and application-specific capture routes are separate. This page does not record, listen to, meter or upload microphone audio. Adjusting volume or selecting a device never automatically unmutes it. Volume writes are limited to 0–100%; existing higher backend volumes are shown but not automatically changed.
+
+The mixer includes playback streams only, with a 40-row cap. Hardware/control metadata is tracked while the sound page is visible; playback-stream metadata is tracked only when its mixer is expanded. Missing servers, transient null defaults, unready/removed nodes, failed selection and stale slider drags are handled without targeting a replacement device. No timers run except during an outstanding route request.
+
+Verified through real QML controls with native-shaped PipeWire fixtures: dropdown delegates, output/source preference confirmation, mute, microphone mute, keyboard volume, limits, separate playback/capture streams, stale targets, timeout and server/device disconnects. **Live PipeWire routing remains unverified in this sandbox.** Nested sessions share the host audio server, so manual controls there affect the real computer. This release does not claim full daily-driver readiness.
